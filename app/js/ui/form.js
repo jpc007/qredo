@@ -72,7 +72,7 @@ function buildChecks(container, codes, group, prefix) {
 /** Prépare listes déroulantes, cases à cocher et suggestions. */
 export function setupForm(form, onChange) {
   // Date de naissance : flèches jour / mois / année (au lieu du calendrier du téléphone)
-  setupDateSpinner($('[data-field="dob"]', form), { showAge: true });
+  setupDateSpinner($('[data-field="dob"]', form), { showAge: true, lockable: true });
 
   fillSelect($('#sel-sex'), null, SEXES, 'sex');
 

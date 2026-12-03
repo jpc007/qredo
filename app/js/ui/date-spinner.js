@@ -8,31 +8,59 @@
 //       14    juin    1975
 //        ▼      ▼       ▼
 //
-// - Un appui = ±1 ; appui maintenu = défilement de plus en plus rapide.
+// - Un appui = ±1 ; appui maintenu (immobile) = défilement rapide.
 // - Le jour et l'année peuvent aussi être tapés au clavier.
-// - Même code sur Android, iPhone et ordinateur (page web).
-// La valeur est rangée dans un champ caché (AAAA-MM-JJ) : le reste de
-// l'appli (enregistrement, QR) ne voit aucune différence.
+// SÉCURITÉ (personnes âgées, défilement de la page au doigt) :
+// - une flèche ne réagit qu'à un VRAI appui : si le doigt glisse, c'est
+//   un défilement de la page, rien ne change ;
+// - date remplie = VERROUILLÉE : affichée en clair avec « ✏️ Modifier » ;
+// - après un changement : « ↶ Annuler » pendant quelques secondes.
+// Même code sur Android, iPhone et ordinateur (page web).
+// La valeur est rangée dans un champ caché (AAAA-MM-JJ).
 // =====================================================================
 
 import { getLocale, onLanguageChange, t } from '../i18n/i18n.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const daysIn = (y, m) => new Date(y, m, 0).getDate(); // m : 1-12
+const MOVE_TOLERANCE = 10; // px : au-delà, c'est un défilement de la page
+const HOLD_DELAY = 500; // ms immobile avant le défilement rapide
+const UNDO_DELAY = 8000; // ms pendant lesquels « Annuler » reste proposé
 
 /**
  * Transforme un champ caché en sélecteur à flèches.
- * @param {HTMLInputElement} input champ caché (data-field), valeur AAAA-MM-JJ ou vide
- * @param {{defaultYear?: number, minYear?: number, maxYear?: number, showAge?: boolean}} opts
+ * @param {HTMLInputElement} input champ caché, valeur AAAA-MM-JJ ou vide
+ * @param {{defaultYear?: number, minYear?: number, maxYear?: number, showAge?: boolean, lockable?: boolean}} opts
+ *   lockable : une date remplie s'affiche verrouillée (bouton « Modifier »)
  */
 export function setupDateSpinner(input, opts = {}) {
   const thisYear = new Date().getFullYear();
   const minYear = opts.minYear ?? 1900;
   const maxYear = opts.maxYear ?? thisYear;
-  const defaultYear = opts.defaultYear ?? 1960; // point de départ : 1962 = 2 clics
+  const defaultYear = opts.defaultYear ?? 1960; // point de départ : 1962 = 3 appuis
   let date = null; // { y, m, d } ou null (vide)
+  let unlocked = !opts.lockable;
+  let undoValue = null; // valeur avant la série de changements en cours
+  let undoTimer = null;
 
   // ------------------------- Construction -------------------------
+  const wrap = document.createElement('div');
+  wrap.className = 'dspin-wrap';
+
+  // Affichage verrouillé : « 14 juin 1975 · 51 ans   ✏️ Modifier »
+  const locked = document.createElement('div');
+  locked.className = 'dspin-locked';
+  const lockedText = document.createElement('span');
+  lockedText.className = 'dspin-locked__text';
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'btn dspin-locked__edit';
+  editBtn.addEventListener('click', () => {
+    unlocked = true;
+    render();
+  });
+  locked.append(lockedText, editBtn);
+
   const box = document.createElement('div');
   box.className = 'dspin';
   const cols = {};
@@ -70,45 +98,78 @@ export function setupDateSpinner(input, opts = {}) {
     box.append(col);
     cols[part] = { value, label, up, down };
   }
+
   const footer = document.createElement('div');
   footer.className = 'dspin__footer';
   const age = document.createElement('span');
   age.className = 'dspin__age';
+  const undo = document.createElement('button');
+  undo.type = 'button';
+  undo.className = 'dspin__undo';
+  undo.addEventListener('click', () => {
+    const v = undoValue;
+    hideUndo();
+    setIso(v ?? '');
+  });
+  const done = document.createElement('button');
+  done.type = 'button';
+  done.className = 'btn dspin__done';
+  done.addEventListener('click', () => {
+    unlocked = false;
+    hideUndo();
+    render();
+  });
   const clear = document.createElement('button');
   clear.type = 'button';
   clear.className = 'dspin__clear';
   clear.addEventListener('click', () => set(null));
-  footer.append(age, clear);
-  input.after(box, footer);
+  footer.append(age, undo, done, clear);
+
+  wrap.append(locked, box, footer);
+  input.after(wrap);
 
   // --------------------------- Flèches ----------------------------
+  // Un pas seulement si le doigt se pose ET se relève sans bouger.
+  // Appui maintenu immobile 0,5 s : défilement rapide.
+  // Le doigt glisse : défilement de la page, la date ne change pas.
   function arrow(text, part, dir) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'dspin__arrow';
     b.textContent = text;
-    b.dataset.dir = dir;
     let timer = null;
     let count = 0;
+    let origin = null; // { x, y } du doigt posé, null = aucun appui en cours
+    let repeating = false;
     const stop = () => {
       clearTimeout(timer);
       timer = null;
+      origin = null;
+      repeating = false;
     };
     const repeat = () => {
+      repeating = true;
       count++;
       step(part, dir);
-      // de plus en plus vite : 0,4 s puis 0,12 s puis 0,05 s
-      timer = setTimeout(repeat, count < 8 ? 120 : 50);
+      timer = setTimeout(repeat, count < 8 ? 140 : 60); // de plus en plus vite
     };
     b.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
-      e.preventDefault(); // pas de sélection de texte ni de loupe sur appui long
-      b.setPointerCapture?.(e.pointerId);
+      origin = { x: e.clientX, y: e.clientY };
       count = 0;
-      step(part, dir);
-      timer = setTimeout(repeat, 400);
+      repeating = false;
+      timer = setTimeout(repeat, HOLD_DELAY);
     });
-    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, stop);
+    b.addEventListener('pointermove', (e) => {
+      if (origin && Math.hypot(e.clientX - origin.x, e.clientY - origin.y) > MOVE_TOLERANCE) stop();
+    });
+    b.addEventListener('pointerup', () => {
+      const wasTap = origin && !repeating;
+      stop();
+      if (wasTap) step(part, dir);
+    });
+    // Le navigateur a pris la main pour faire défiler la page : on annule
+    for (const ev of ['pointercancel', 'pointerleave']) b.addEventListener(ev, stop);
     b.addEventListener('contextmenu', (e) => e.preventDefault());
     // Clavier (Tab + Entrée / Espace) : un pas
     b.addEventListener('click', (e) => {
@@ -118,9 +179,8 @@ export function setupDateSpinner(input, opts = {}) {
   }
 
   // --------------------------- Logique ----------------------------
-  function start() {
-    return { y: defaultYear, m: 1, d: 1 };
-  }
+  const start = () => ({ y: defaultYear, m: 1, d: 1 });
+  const iso = (v) => (v ? `${v.y}-${pad(v.m)}-${pad(v.d)}` : '');
 
   function step(part, dir) {
     if (!date) {
@@ -154,27 +214,63 @@ export function setupDateSpinner(input, opts = {}) {
 
   /** Change la date (ou null), corrige les impossibles (31 février), prévient le formulaire. */
   function set(v, notify = true) {
+    const before = input.value;
     if (v) {
       const y = Math.min(maxYear, Math.max(minYear, v.y));
       const m = Math.min(12, Math.max(1, v.m));
       const d = Math.min(daysIn(y, m), Math.max(1, v.d));
       date = { y, m, d };
     } else date = null;
-    const iso = date ? `${date.y}-${pad(date.m)}-${pad(date.d)}` : '';
-    render();
-    if (notify && input.value !== iso) {
-      input.value = iso;
+    const value = iso(date);
+    if (notify && before !== value) {
+      if (opts.lockable && before) offerUndo(before);
+      input.value = value;
       input.dispatchEvent(new Event('input', { bubbles: true })); // enregistrement + QR
     }
+    render();
   }
 
-  /** Relit le champ caché (dossier chargé, import…). */
+  function setIso(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    set(m ? { y: +m[1], m: +m[2], d: +m[3] } : null);
+  }
+
+  /** « ↶ Annuler » : revient à la date d'avant la série de changements. */
+  function offerUndo(previous) {
+    if (undoValue === null) undoValue = previous; // début d'une série
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndo, UNDO_DELAY);
+  }
+  function hideUndo() {
+    clearTimeout(undoTimer);
+    undoValue = null;
+    render();
+  }
+
+  /** Relit le champ caché (dossier chargé, import…) : la date revient verrouillée. */
   function sync() {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value || '');
+    clearTimeout(undoTimer);
+    undoValue = null;
+    if (opts.lockable) unlocked = false;
     set(m ? { y: +m[1], m: +m[2], d: +m[3] } : null, false);
   }
 
+  function formatLong(v) {
+    return new Intl.DateTimeFormat(getLocale(), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(v.y, v.m - 1, v.d));
+  }
+
+  function ageOf(v) {
+    const now = new Date();
+    let a = now.getFullYear() - v.y;
+    if (now.getMonth() + 1 < v.m || (now.getMonth() + 1 === v.m && now.getDate() < v.d)) a--;
+    return a >= 0 ? a : null;
+  }
+
   function render() {
+    const isLocked = opts.lockable && date && !unlocked;
+    locked.hidden = !isLocked;
+    box.hidden = !!isLocked;
     const months = new Intl.DateTimeFormat(getLocale(), { month: 'short' });
     cols.d.value.value = date ? pad(date.d) : '––';
     cols.m.value.textContent = date ? months.format(new Date(2000, date.m - 1, 1)).replace('.', '') : '––';
@@ -189,14 +285,18 @@ export function setupDateSpinner(input, opts = {}) {
       cols[part].down.setAttribute('aria-label', `${t(key)} −1`);
       if (part !== 'm') cols[part].value.setAttribute('aria-label', t(key));
     }
+    const a = date && opts.showAge ? ageOf(date) : null;
+    age.textContent = a !== null && !isLocked ? t('date.age', { age: a }) : '';
+    lockedText.textContent = date ? formatLong(date) + (a !== null ? ` · ${t('date.ageShort', { age: a })}` : '') : '';
+    editBtn.textContent = t('date.edit');
     clear.textContent = t('date.clear');
-    clear.hidden = !date;
-    age.textContent = '';
-    if (date && opts.showAge) {
-      const now = new Date();
-      let a = now.getFullYear() - date.y;
-      if (now.getMonth() + 1 < date.m || (now.getMonth() + 1 === date.m && now.getDate() < date.d)) a--;
-      if (a >= 0) age.textContent = t('date.age', { age: a });
+    clear.hidden = !date || isLocked;
+    done.textContent = t('date.done');
+    done.hidden = !(opts.lockable && date && unlocked);
+    undo.hidden = undoValue === null;
+    if (undoValue !== null) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(undoValue);
+      undo.textContent = t('date.undo', { date: m ? formatLong({ y: +m[1], m: +m[2], d: +m[3] }) : '—' });
     }
   }
 

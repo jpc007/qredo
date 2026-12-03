@@ -24,6 +24,8 @@ import {
 import { SAMPLES } from './data/sample-dossier.js';
 import { clearDocuments, getDocumentImages, listDocuments, onDocumentsChange, replaceAllDocuments } from './core/documents.js';
 import { setupDocuments } from './ui/documents.js';
+import { refreshSections, setupSections } from './ui/sections.js';
+import { setupLock } from './ui/lock.js';
 import { addMedRow, fillForm, readForm, refreshMedRows, setupForm } from './ui/form.js';
 import { setupMedCamera } from './ui/med-camera.js';
 import { drugDbMeta, loadDrugDb } from './core/drug-db.js';
@@ -36,7 +38,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.1.1';
+export const APP_VERSION = '1.2.0';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -184,6 +186,7 @@ function loadIntoForm(d) {
   fillForm(form, state);
   saveDossier(state);
   refresh();
+  refreshSections();
 }
 
 // ---------------------------------------------------------------------
@@ -372,7 +375,10 @@ setupDocuments({
   onSaveFolder: () => backupToFile({ folder: true }),
   onRestoreFolder: restoreFromFolder,
 });
-onDocumentsChange(() => renderUpdatedBanner()); // "sauvegarde à jour / modifiée depuis"
+onDocumentsChange(() => {
+  renderUpdatedBanner(); // "sauvegarde à jour / modifiée depuis"
+  refreshSections(); // résumé de la rubrique Documents
+});
 $('btn-export').addEventListener('click', () => backupToFile());
 $('btn-save').addEventListener('click', () => backupToFile());
 $('btn-backup-where').addEventListener('click', () => backupToFile({ choose: true }));
@@ -494,6 +500,11 @@ fillForm(form, state);
 refresh();
 window.addEventListener('resize', debounce(refresh, 200));
 
+// Rubriques repliables + liseré latéral de raccourcis, puis cadenas (lecture seule)
+const panelCard = (key) => document.querySelector(`#panel h2[data-i18n="${key}"]`)?.closest('.card');
+setupSections({ form, panelCards: [panelCard('qr.title'), panelCard('wallpaper.title'), panelCard('transfer.title')] });
+setupLock({ form, toast });
+
 // Heure fiable : synchronisation avec l'heure UTC du serveur
 syncClock().then(() => renderUpdatedBanner());
 document.addEventListener('visibilitychange', () => {
@@ -591,7 +602,7 @@ function armBackTrap() {
 function closeOpenOverlay() {
   const ov = [...document.querySelectorAll('.overlay')].find((o) => !o.hidden);
   if (!ov) return false;
-  (ov.querySelector('#btn-scan-close, #btn-medscan-close, #btn-doc-close') || ov).click();
+  (ov.querySelector('#btn-scan-close, #btn-medscan-close, #btn-doc-close, #btn-crop-cancel') || ov).click();
   return true;
 }
 

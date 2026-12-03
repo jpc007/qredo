@@ -8,7 +8,7 @@
 // Ajouter ici tout nouveau fichier de l'application (APP_FILES).
 // =====================================================================
 
-const CACHE_VERSION = 'qredo-v1.1.1';
+const CACHE_VERSION = 'qredo-v1.2.0';
 
 const APP_FILES = [
   './',
@@ -23,6 +23,8 @@ const APP_FILES = [
   './js/core/idb.js',
   './js/core/documents.js',
   './js/ui/documents.js',
+  './js/ui/sections.js',
+  './js/ui/lock.js',
   './js/core/drug-db.js',
   './js/core/device.js',
   './js/ui/med-camera.js',

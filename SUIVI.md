@@ -99,6 +99,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.0.8 | **Date de naissance à flèches** ▲/▼ (jour, mois, année) au lieu du calendrier du téléphone : départ en 1960, appui maintenu = défilement rapide, jour et année tapables, âge affiché (3 déc. 2026) |
 | 1.1.0 | **Mes documents médicaux** : photographier (appareil photo du téléphone) ou importer radios, ECG, analyses… ; type, date, note ; vignettes, plein écran avec zoom ; photos réduites (2000 px, ~100–600 Ko) gardées dans l'appli (IndexedDB) ; **dossier QREDO** sur le téléphone (fiche + `documents/*.jpg`) pour sauvegarder et **restaurer** (3 déc. 2026). Étape suivante : détection du cadre + coins réglables |
 | 1.1.1 | Consigne à l'écran : choisir **Documents** pour le dossier QREDO (Android refuse la racine et Download). Testé sur Pixel 10 : `Documents/QREDO/QREDO-sauvegarde.json` + `documents/*.jpg` |
+| 1.2.0 | **Liseré latéral** de raccourcis (icônes des rubriques, bulle + vibration en glissant, ≤ 14 % de la largeur, taille adaptée à l'écran) ; **rubriques repliables** avec résumé (« ✓ 3 » / « vide ») ; **cadenas** 🔒 (dossier en lecture seule, texte lisible) ; **date sécurisée** (flèches = vrai appui seulement, date verrouillée « ✏️ Modifier », « ↶ Annuler ») ; titres plus visibles (3 déc. 2026) |
 
 ---
 

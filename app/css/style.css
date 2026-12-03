@@ -1141,3 +1141,199 @@ select:focus {
 .doc-view__bar {
   justify-content: center;
 }
+
+/* =================== Rubriques repliables (ui/sections.js) =================== */
+.card { scroll-margin-top: calc(var(--topbar-h, 64px) + 10px); }
+.card--collapsible { padding: 0; gap: 0; overflow: hidden; }
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card__head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem; /* titres bien visibles (personnes âgées) */
+  line-height: 1.25;
+}
+.card__head:active { background: #f6f8fb; }
+.card__summary {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e8f5e9;
+  color: var(--ok);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.card__summary.is-empty { background: #f1f3f7; color: var(--muted); font-weight: 600; }
+.card__chevron::before {
+  content: '▾';
+  display: inline-block;
+  color: var(--red);
+  font-size: 1.2rem;
+  transition: transform 0.15s;
+}
+.card.is-collapsed .card__chevron::before { transform: rotate(-90deg); }
+.card__body {
+  display: grid;
+  gap: 12px;
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.card--alert .card__head h2 { color: var(--red-dark); }
+/* Rubrique atteinte par le liseré : bref surlignage pour se repérer */
+.card.is-flash { animation: card-flash 0.9s ease-out; }
+@keyframes card-flash {
+  0% { box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.55); }
+  100% { box-shadow: var(--shadow); }
+}
+.sections-all { display: flex; gap: 8px; justify-content: flex-end; }
+.sections-all .btn--small { margin-top: 0; }
+
+/* ======================= Liseré latéral de raccourcis ======================= */
+body.has-rail .layout { padding-right: calc(var(--rail-w, 0px) + 10px); }
+.rail {
+  position: fixed;
+  z-index: 18;
+  top: var(--rail-top, 72px);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  right: max(4px, env(safe-area-inset-right)); /* décalé du bord : pas de « Retour » par erreur */
+  width: var(--rail-w, 40px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(29, 36, 51, 0.08);
+  opacity: 0.45; /* filigrane au repos */
+  transition: opacity 0.25s;
+  touch-action: none; /* glisser le doigt le long du liseré ne fait pas défiler la page */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rail.is-awake { opacity: 0.95; background: rgba(255, 255, 255, 0.92); }
+.rail[hidden] { display: none !important; }
+.rail__item {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: var(--rail-font, 18px);
+  line-height: 1;
+  border-radius: 999px;
+  pointer-events: none; /* le liseré entier gère le toucher */
+}
+.rail__item.is-current { background: var(--red-soft); }
+.rail__item.is-target { background: var(--red); transform: scale(1.25); }
+.rail-bubble {
+  position: fixed;
+  z-index: 19;
+  right: calc(var(--rail-w, 40px) + 18px);
+  transform: translateY(-50%);
+  max-width: 70vw;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.has-rail .fab { right: calc(var(--rail-w, 0px) + 14px); }
+
+/* ============================ Cadenas (ui/lock.js) ============================ */
+.topbar__lock {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+body.is-locked .topbar__lock { background: #fff; }
+.lock-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: #fff8e1;
+  border-left: 5px solid var(--warn);
+  color: #5d4300;
+  font-weight: 600;
+}
+/* Verrouillé : champs non modifiables mais texte parfaitement lisible (pas grisé) */
+body.is-locked .form input:disabled,
+body.is-locked .form select:disabled,
+body.is-locked .form textarea:disabled {
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  opacity: 1;
+  background: #f8f9fc;
+}
+body.is-locked .form .btn--ghost,
+body.is-locked .form .btn--icon,
+body.is-locked .form .dspin,
+body.is-locked .form .dspin__footer,
+body.is-locked .dspin-locked__edit,
+body.is-locked #btn-doc-photo,
+body.is-locked #btn-doc-import,
+body.is-locked #btn-doc-folder-restore,
+body.is-locked #btn-doc-edit,
+body.is-locked #btn-doc-delete {
+  display: none !important;
+}
+
+/* ===================== Date verrouillée (ui/date-spinner.js) ===================== */
+.dspin-wrap { display: grid; gap: 8px; }
+.dspin-locked {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.dspin-locked[hidden] { display: none; }
+.dspin-locked__text { flex: 1; color: var(--ink); font-size: 1.15rem; font-weight: 700; }
+.dspin-locked__edit { min-height: 44px; padding: 6px 14px; text-align: center; }
+.dspin__done { min-height: 40px; padding: 4px 16px; text-align: center; color: var(--ok); border-color: var(--ok); }
+.dspin__undo {
+  border: none;
+  background: #fff3e0;
+  color: #8a4b00;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dspin__footer { flex-wrap: wrap; }
+body.has-rail .privacy { margin-right: calc(var(--rail-w, 0px) + 10px); }
+/* Téléphone : barre du haut sur une ligne ; « Installer » (avant installation) passe dessous */
+@media (max-width: 520px) {
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .topbar__title p { display: none; }
+  #btn-install { order: 10; flex-basis: 100%; min-height: 40px; padding: 6px 12px; text-align: center; }
+}
+/* Un champ ne s'étire pas en hauteur pour s'aligner sur son voisin (ex. Sexe à côté de la date) */
+label, .field { align-content: start; }

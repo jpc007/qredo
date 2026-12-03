@@ -38,6 +38,8 @@
         <span aria-hidden="true">💾</span>
         <span class="topbar__save-label" data-i18n="save.button">Sauvegarder</span>
       </button>
+      <!-- Cadenas : dossier en lecture seule (ui/lock.js) -->
+      <button id="btn-lock" class="topbar__lock" type="button" aria-pressed="false">🔓</button>
       <!-- Menu "⋮" : choix de la langue -->
       <div class="menu">
         <button
@@ -66,6 +68,9 @@
     <main class="layout">
       <!-- ========================== FORMULAIRE ========================== -->
       <form id="dossier-form" class="form" autocomplete="off" novalidate>
+        <div id="lock-banner" class="lock-banner" role="status" data-i18n="lock.banner" hidden>
+          🔒 Dossier verrouillé : touchez le cadenas en haut pour modifier.
+        </div>
         <div id="updated-banner" class="updated-banner" role="status"></div>
 
         <section class="card">
