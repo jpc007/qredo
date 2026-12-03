@@ -208,6 +208,12 @@ export function t(key, params = {}) {
   return text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match));
 }
 
+/** Texte dans une langue donnée, quelle que soit celle de l'interface (ex. synthèse anglaise du PDF). */
+export function tl(lang, key, params = {}) {
+  const text = DICTIONARIES[lang]?.[key] ?? DICTIONARIES[REFERENCE][key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match));
+}
+
 /** Le même texte dans toutes les langues (français d'abord). */
 export function translationsOf(key) {
   return LANGUAGES.map((l) => DICTIONARIES[l.code][key]).filter(Boolean);

@@ -511,6 +511,32 @@
           </div>
         </section>
 
+        <!-- ======= ENVOYER MON DOSSIER MÉDICAL (PDF complet par e-mail) — dossier déverrouillé seulement ======= -->
+        <section id="send-card" class="card card--send">
+          <h2 data-i18n="send.title">📤 Envoyer mon dossier médical</h2>
+          <p class="hint" data-i18n="send.hint">
+            Un PDF complet (synthèse en anglais, tout votre dossier, vos photos) est préparé dans le téléphone, puis
+            envoyé avec votre messagerie.
+          </p>
+          <label
+            ><span data-i18n="send.emailLabel">Adresse e-mail du destinataire</span>
+            <input
+              id="send-email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              data-i18n-placeholder="send.emailPlaceholder"
+            />
+          </label>
+          <p class="hint hint--warn" data-i18n="send.warning"></p>
+          <button id="btn-send" class="btn btn--primary btn--block" type="button" data-i18n="send.button">
+            📤 Envoyer mon dossier médical
+          </button>
+          <button id="btn-send-pdf" class="btn btn--block" type="button" data-i18n="send.download">📄 Enregistrer le PDF</button>
+        </section>
+
         <section class="card">
           <h2 data-i18n="transfer.title">🔄 Transférer / sauvegarder</h2>
           <div class="btn-col">
@@ -681,6 +707,16 @@
       <h2 id="dlg-medlang-title" data-i18n="medlang.question">Dans quelle langue connaissez-vous vos médicaments et vos maladies ?</h2>
       <p data-i18n="medlang.hint"></p>
       <div id="medlang-choices" class="dialog__actions"></div>
+    </dialog>
+
+    <!-- ================== DOSSIER PRÊT : OUVRIR LA MESSAGERIE ================== -->
+    <dialog id="dlg-send" class="dialog" aria-labelledby="dlg-send-title">
+      <h2 id="dlg-send-title" data-i18n="send.readyTitle">📄 Votre dossier est prêt</h2>
+      <p id="send-ready-text"></p>
+      <div class="dialog__actions">
+        <button id="btn-send-open" class="btn btn--primary" type="button" data-i18n="send.open">📧 Ouvrir la messagerie</button>
+        <button id="btn-send-cancel" class="btn" type="button" data-i18n="common.cancel">Annuler</button>
+      </div>
     </dialog>
 
     <!-- Message temporaire -->

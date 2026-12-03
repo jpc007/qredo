@@ -435,6 +435,7 @@ label small {
 
 input[type='text'],
 input[type='tel'],
+input[type='email'],
 input[type='date'],
 input[type='number'],
 select {
@@ -1489,3 +1490,7 @@ html[lang='zh'] body { line-height: 1.55; }
 .rare-status:empty { display: none; }
 .rare-status__ok { color: var(--ok); font-weight: 700; }
 .rare-status a { color: #1565c0; font-weight: 600; }
+
+/* Envoyer mon dossier médical : seulement quand le dossier est déverrouillé */
+.card--send { border-top: 5px solid #1565c0; }
+body.is-locked #send-card { display: none !important; }

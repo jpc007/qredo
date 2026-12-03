@@ -32,6 +32,7 @@ import { refreshSections, setupSections } from './ui/sections.js';
 import { setupLock } from './ui/lock.js';
 import { setupLatinGuard } from './ui/latin-guard.js';
 import { setupRareDisease } from './ui/rare-disease.js';
+import { setupSendDossier } from './ui/send-dossier.js';
 import { addMedRow, fillForm, readForm, refreshMedRows, setupForm } from './ui/form.js';
 import { setupMedCamera } from './ui/med-camera.js';
 import { drugDbMeta, loadDrugDb } from './core/drug-db.js';
@@ -44,7 +45,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.8.1';
+export const APP_VERSION = '1.9.0';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -569,8 +570,10 @@ document.fonts?.ready.then(() => refresh());
 
 // Rubriques repliables + liseré latéral de raccourcis, puis cadenas (lecture seule)
 const panelCard = (key) => document.querySelector(`#panel h2[data-i18n="${key}"]`)?.closest('.card');
-setupSections({ form, panelCards: [panelCard('qr.title'), panelCard('wallpaper.title'), panelCard('transfer.title')] });
+setupSections({ form, panelCards: [panelCard('qr.title'), panelCard('wallpaper.title'), panelCard('send.title'), panelCard('transfer.title')] });
 setupLock({ form, toast });
+// Envoyer mon dossier médical : PDF complet (synthèse anglaise + dossier + photos) par e-mail
+setupSendDossier({ getState: () => state, toast, flush: () => onFormChange.flush() });
 // Maladie rare : liste Orphanet intégrée (suggestions, code ORPHA, lien vers la fiche)
 setupRareDisease();
 // Champs à taper : lettres latines uniquement (le QR est en ASCII)
