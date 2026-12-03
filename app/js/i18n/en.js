@@ -451,7 +451,7 @@ export default {
   'docs.folderSave': '📁 Save to a QREDO folder (record + documents)',
   'docs.folderRestore': '📂 Restore from a QREDO folder',
   'docs.folderSet': '✓ Backup: QREDO folder chosen. The 💾 button saves the record and photos there.',
-  'docs.folderNone': 'To avoid losing your photos, save them to a QREDO folder (for example in Documents).',
+  'docs.folderNone': 'To avoid losing your photos, save them to a QREDO folder: tap the button below, open “Documents”, then “Use this folder” (Android refuses the root and Download).',
   'docs.folderUnsupported': 'This browser cannot save a folder: photos stay in the app. Use an up-to-date Chrome to back them up.',
   'docs.folderNotFound': 'No QREDO backup in this folder. Choose the QREDO folder (or the one containing it).',
   'docs.editTitle': 'Medical document',

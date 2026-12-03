@@ -453,7 +453,7 @@ export default {
   'docs.folderSave': '📁 Guardar en una carpeta QREDO (ficha + documentos)',
   'docs.folderRestore': '📂 Restaurar desde una carpeta QREDO',
   'docs.folderSet': '✓ Copia de seguridad: carpeta QREDO elegida. El botón 💾 guarda allí la ficha y las fotos.',
-  'docs.folderNone': 'Para no perder sus fotos, guárdelas en una carpeta QREDO (por ejemplo en Documentos).',
+  'docs.folderNone': 'Para no perder sus fotos, guárdelas en una carpeta QREDO: toque el botón de abajo, abra «Documents» y luego «Usar esta carpeta» (Android rechaza la raíz y Download).',
   'docs.folderUnsupported': 'Este navegador no puede guardar una carpeta: las fotos se quedan en la aplicación. Use Chrome actualizado para guardarlas.',
   'docs.folderNotFound': 'No hay copia QREDO en esta carpeta. Elija la carpeta QREDO (o la que la contiene).',
   'docs.editTitle': 'Documento médico',

@@ -451,7 +451,7 @@ export default {
   'docs.folderSave': '📁 Salva in una cartella QREDO (scheda + documenti)',
   'docs.folderRestore': '📂 Ripristina da una cartella QREDO',
   'docs.folderSet': '✓ Backup: cartella QREDO scelta. Il pulsante 💾 vi salva la scheda e le foto.',
-  'docs.folderNone': 'Per non perdere le foto, salvale in una cartella QREDO (per esempio in Documenti).',
+  'docs.folderNone': 'Per non perdere le foto, salvale in una cartella QREDO: tocca il pulsante qui sotto, apri «Documents», poi «Usa questa cartella» (Android rifiuta la radice e Download).',
   'docs.folderUnsupported': 'Questo browser non può salvare una cartella: le foto restano nell’app. Usa Chrome aggiornato per salvarle.',
   'docs.folderNotFound': 'Nessun backup QREDO in questa cartella. Scegli la cartella QREDO (o quella che la contiene).',
   'docs.editTitle': 'Documento medico',

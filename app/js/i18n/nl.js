@@ -453,7 +453,7 @@ export default {
   'docs.folderSave': '📁 Opslaan in een QREDO-map (dossier + documenten)',
   'docs.folderRestore': '📂 Herstellen uit een QREDO-map',
   'docs.folderSet': '✓ Back-up: QREDO-map gekozen. De knop 💾 slaat daar het dossier en de foto’s op.',
-  'docs.folderNone': 'Om uw foto’s niet te verliezen, slaat u ze op in een QREDO-map (bijvoorbeeld in Documenten).',
+  'docs.folderNone': 'Om uw foto’s niet te verliezen, slaat u ze op in een QREDO-map: tik op de knop hieronder, open “Documents” en dan “Deze map gebruiken” (Android weigert de hoofdmap en Download).',
   'docs.folderUnsupported': 'Deze browser kan geen map opslaan: de foto’s blijven in de app. Gebruik een recente Chrome om ze te back-uppen.',
   'docs.folderNotFound': 'Geen QREDO-back-up in deze map. Kies de QREDO-map (of de map waarin ze staat).',
   'docs.editTitle': 'Medisch document',

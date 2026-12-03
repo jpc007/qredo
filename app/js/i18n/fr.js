@@ -455,7 +455,7 @@ export default {
   'docs.folderSave': '📁 Enregistrer dans un dossier QREDO (fiche + documents)',
   'docs.folderRestore': '📂 Restaurer depuis un dossier QREDO',
   'docs.folderSet': '✓ Sauvegarde : dossier QREDO choisi. Le bouton 💾 y enregistre la fiche et les photos.',
-  'docs.folderNone': 'Pour ne pas perdre vos photos, enregistrez-les dans un dossier QREDO (par exemple dans Documents).',
+  'docs.folderNone': 'Pour ne pas perdre vos photos, enregistrez-les dans un dossier QREDO : touchez le bouton ci-dessous, ouvrez « Documents », puis « Utiliser ce dossier » (Android refuse la racine et Download).',
   'docs.folderUnsupported': 'Ce navigateur ne sait pas enregistrer un dossier : les photos restent dans l’appli. Utilisez Chrome à jour pour les sauvegarder.',
   'docs.folderNotFound': 'Aucune sauvegarde QREDO dans ce dossier. Choisissez le dossier QREDO (ou celui qui le contient).',
   'docs.editTitle': 'Document médical',

@@ -454,7 +454,7 @@ export default {
   'docs.folderSave': '📁 In einem QREDO-Ordner sichern (Akte + Dokumente)',
   'docs.folderRestore': '📂 Aus einem QREDO-Ordner wiederherstellen',
   'docs.folderSet': '✓ Sicherung: QREDO-Ordner gewählt. Die Taste 💾 speichert dort Akte und Fotos.',
-  'docs.folderNone': 'Damit Ihre Fotos nicht verloren gehen, sichern Sie sie in einem QREDO-Ordner (z. B. in Dokumente).',
+  'docs.folderNone': 'Damit Ihre Fotos nicht verloren gehen, sichern Sie sie in einem QREDO-Ordner: Taste unten antippen, „Documents“ öffnen, dann „Diesen Ordner verwenden“ (Android lehnt das Hauptverzeichnis und Download ab).',
   'docs.folderUnsupported': 'Dieser Browser kann keinen Ordner speichern: Die Fotos bleiben in der App. Nutzen Sie ein aktuelles Chrome zum Sichern.',
   'docs.folderNotFound': 'Keine QREDO-Sicherung in diesem Ordner. Wählen Sie den QREDO-Ordner (oder den übergeordneten).',
   'docs.editTitle': 'Medizinisches Dokument',
