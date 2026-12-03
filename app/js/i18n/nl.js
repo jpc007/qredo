@@ -501,4 +501,14 @@ export default {
   'date.done': '✓ OK',
   'date.undo': '↶ Ongedaan maken (terug naar {date})',
   'date.ageShort': '{age} jaar',
+  // Cadrage des documents (ui/crop-editor.js)
+  'crop.title': 'Document bijsnijden',
+  'crop.hintFound': 'Voorgesteld kader. Verplaats de 4 hoeken indien nodig.',
+  'crop.hintManual': 'Plaats de 4 hoeken rond het document.',
+  'crop.validate': '✓ Kader bevestigen',
+  'crop.keepFull': '🔲 Hele foto behouden',
+  'crop.cancel': '✕ Annuleren',
+  'crop.contrast': '◐ Sterker contrast',
+  'crop.working': 'Afbeelding wordt voorbereid…',
+  'crop.error': 'Het bijsnijden is niet gelukt. U kunt de hele foto behouden.',
 };

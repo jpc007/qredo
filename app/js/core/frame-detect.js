@@ -679,11 +679,11 @@ function contrastCurve(canvas) {
   let hi = 255;
   for (let acc = 0; lo < 255 && (acc += hist[lo]) < cut; lo++);
   for (let acc = 0; hi > 0 && (acc += hist[hi]) < cut; hi--);
-  if (hi - lo < 85) {
-    // image très terne : on n'étire pas plus de 3 fois (sinon le grain ressort)
-    const mid = (hi + lo) / 2;
-    lo = Math.max(0, Math.round(mid - 42.5));
-    hi = Math.min(255, Math.round(mid + 42.5));
+  if (hi - lo < 128) {
+    // image très terne : on n'étire pas plus de 2 fois (sinon le grain ressort)
+    const mid = clamp((hi + lo) / 2, 64, 191);
+    lo = Math.round(mid - 64);
+    hi = Math.round(mid + 64);
   }
   const lut = new Uint8ClampedArray(256);
   for (let v = 0; v < 256; v++) {

@@ -499,4 +499,14 @@ export default {
   'date.done': '✓ OK',
   'date.undo': '↶ Undo (back to {date})',
   'date.ageShort': '{age} years old',
+  // Cadrage des documents (ui/crop-editor.js)
+  'crop.title': 'Frame the document',
+  'crop.hintFound': 'Suggested frame. Move the 4 corners if needed.',
+  'crop.hintManual': 'Place the 4 corners around the document.',
+  'crop.validate': '✓ Confirm the frame',
+  'crop.keepFull': '🔲 Keep the whole photo',
+  'crop.cancel': '✕ Cancel',
+  'crop.contrast': '◐ Stronger contrast',
+  'crop.working': 'Preparing the image…',
+  'crop.error': 'The framing could not be done. You can keep the whole photo.',
 };

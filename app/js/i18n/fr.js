@@ -503,4 +503,14 @@ export default {
   'date.done': '✓ OK',
   'date.undo': '↶ Annuler (revenir au {date})',
   'date.ageShort': '{age} ans',
+  // Cadrage des documents (ui/crop-editor.js)
+  'crop.title': 'Cadrer le document',
+  'crop.hintFound': 'Cadre proposé. Déplacez les 4 coins si besoin.',
+  'crop.hintManual': 'Placez les 4 coins autour du document.',
+  'crop.validate': '✓ Valider le cadrage',
+  'crop.keepFull': '🔲 Garder la photo entière',
+  'crop.cancel': '✕ Annuler',
+  'crop.contrast': '◐ Contraste renforcé',
+  'crop.working': 'Préparation de l’image…',
+  'crop.error': 'Le cadrage n’a pas pu être fait. Vous pouvez garder la photo entière.',
 };

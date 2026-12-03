@@ -501,4 +501,14 @@ export default {
   'date.done': '✓ OK',
   'date.undo': '↶ Anular (voltar a {date})',
   'date.ageShort': '{age} anos',
+  // Cadrage des documents (ui/crop-editor.js)
+  'crop.title': 'Enquadrar o documento',
+  'crop.hintFound': 'Enquadramento proposto. Desloque os 4 cantos se necessário.',
+  'crop.hintManual': 'Coloque os 4 cantos à volta do documento.',
+  'crop.validate': '✓ Validar o enquadramento',
+  'crop.keepFull': '🔲 Manter a foto inteira',
+  'crop.cancel': '✕ Cancelar',
+  'crop.contrast': '◐ Contraste reforçado',
+  'crop.working': 'A preparar a imagem…',
+  'crop.error': 'Não foi possível fazer o enquadramento. Pode manter a foto inteira.',
 };

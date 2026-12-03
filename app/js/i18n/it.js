@@ -499,4 +499,14 @@ export default {
   'date.done': '✓ OK',
   'date.undo': '↶ Annulla (torna al {date})',
   'date.ageShort': '{age} anni',
+  // Cadrage des documents (ui/crop-editor.js)
+  'crop.title': 'Inquadrare il documento',
+  'crop.hintFound': 'Riquadro proposto. Sposti i 4 angoli se necessario.',
+  'crop.hintManual': 'Metta i 4 angoli intorno al documento.',
+  'crop.validate': '✓ Confermare il riquadro',
+  'crop.keepFull': '🔲 Tenere la foto intera',
+  'crop.cancel': '✕ Annullare',
+  'crop.contrast': '◐ Contrasto rinforzato',
+  'crop.working': 'Preparazione dell’immagine…',
+  'crop.error': 'Non è stato possibile ritagliare. Può tenere la foto intera.',
 };

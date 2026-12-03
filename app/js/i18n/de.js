@@ -502,4 +502,14 @@ export default {
   'date.done': '✓ OK',
   'date.undo': '↶ Rückgängig (zurück zum {date})',
   'date.ageShort': '{age} Jahre',
+  // Cadrage des documents (ui/crop-editor.js)
+  'crop.title': 'Dokument zuschneiden',
+  'crop.hintFound': 'Vorgeschlagener Rahmen. Verschieben Sie bei Bedarf die 4 Ecken.',
+  'crop.hintManual': 'Setzen Sie die 4 Ecken um das Dokument.',
+  'crop.validate': '✓ Zuschnitt bestätigen',
+  'crop.keepFull': '🔲 Ganzes Foto behalten',
+  'crop.cancel': '✕ Abbrechen',
+  'crop.contrast': '◐ Stärkerer Kontrast',
+  'crop.working': 'Bild wird vorbereitet…',
+  'crop.error': 'Der Zuschnitt war nicht möglich. Sie können das ganze Foto behalten.',
 };

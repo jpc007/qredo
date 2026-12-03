@@ -100,6 +100,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.1.0 | **Mes documents médicaux** : photographier (appareil photo du téléphone) ou importer radios, ECG, analyses… ; type, date, note ; vignettes, plein écran avec zoom ; photos réduites (2000 px, ~100–600 Ko) gardées dans l'appli (IndexedDB) ; **dossier QREDO** sur le téléphone (fiche + `documents/*.jpg`) pour sauvegarder et **restaurer** (3 déc. 2026). Étape suivante : détection du cadre + coins réglables |
 | 1.1.1 | Consigne à l'écran : choisir **Documents** pour le dossier QREDO (Android refuse la racine et Download). Testé sur Pixel 10 : `Documents/QREDO/QREDO-sauvegarde.json` + `documents/*.jpg` |
 | 1.2.0 | **Liseré latéral** de raccourcis (icônes des rubriques, bulle + vibration en glissant, ≤ 14 % de la largeur, taille adaptée à l'écran) ; **rubriques repliables** avec résumé (« ✓ 3 » / « vide ») ; **cadenas** 🔒 (dossier en lecture seule, texte lisible) ; **date sécurisée** (flèches = vrai appui seulement, date verrouillée « ✏️ Modifier », « ↶ Annuler ») ; titres plus visibles (3 déc. 2026) |
+| 1.2.1 | **Cadrage des documents** : après la photo, 4 coins proposés sur les bords détectés (détecteur léger maison, quelques ms, sans bibliothèque), réglables au doigt avec loupe ; image redressée, option « contraste renforcé » ; « garder la photo entière » (3 déc. 2026) |
 
 ---
 

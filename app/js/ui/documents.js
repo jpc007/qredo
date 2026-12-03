@@ -21,6 +21,7 @@ import {
 import { canUseFolder, hasBackupFolder } from '../core/storage.js';
 import { getLocale, onLanguageChange, t } from '../i18n/i18n.js';
 import { setupDateSpinner } from './date-spinner.js';
+import { openCropEditor } from './crop-editor.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -55,10 +56,13 @@ export function setupDocuments({ toast, onSaveFolder, onRestoreFolder }) {
   $('btn-doc-photo').addEventListener('click', () => $('doc-file-camera').click());
   $('btn-doc-import').addEventListener('click', () => $('doc-file-import').click());
   for (const id of ['doc-file-camera', 'doc-file-import']) {
-    $(id).addEventListener('change', (e) => {
+    $(id).addEventListener('change', async (e) => {
       const file = e.target.files[0];
       e.target.value = ''; // permet de reprendre la même photo
-      if (file) openEditor({ file });
+      if (!file) return;
+      // Cadrage : coins proposés, ajustables, image redressée (ou photo entière)
+      const framed = await openCropEditor(file);
+      if (framed) openEditor({ file: framed });
     });
   }
 
