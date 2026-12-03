@@ -1,13 +1,62 @@
 # QREDO – Suivi du projet et reprise
 
-_État des lieux au 26 novembre 2026 – application **v1.0.6** (POC)_
+_État des lieux au **3 décembre 2026** (soir) – application **v1.9.0** en ligne (POC)_
 
-> **À lire en premier lors d'une reprise.** Les tâches détaillées sont dans [TODO.md](TODO.md),
-> le fonctionnement technique dans [README.md](README.md).
+> **À lire en premier lors d'une reprise.** Tâches détaillées : [TODO.md](TODO.md) ; fonctionnement technique :
+> [README.md](README.md) ; historique complet des versions : plus bas.
 
 ---
 
-## ⚠️ Prochaine étape majeure : passage sur le serveur définitif
+## 🔁 Reprise – où on en est (3 décembre 2026)
+
+**En ligne :** <https://jpc007.github.io/qredo/> – v1.9.0 (tout est poussé sur `main`). Point de retour Git : étiquette
+`v1.3.2` (avant police/icônes).
+
+**Fait le 3 décembre (v1.0.7 → v1.9.0), en résumé :**
+- Sauvegarde : fichier unique `QREDO-sauvegarde.json` **contenant aussi les photos** (fichier maître v2), dossier
+  `Documents/QREDO`, restauration guidée (bandeau « fiche vide »), question « Quitter QREDO ? », consigne « Remplacer ».
+- Incident du Dr Bodson analysé (adb sur son S25) : données effacées par « Effacer les données de navigation » de
+  Chrome → avertissement dans l'appli et le mode d'emploi.
+- Interface : date à flèches sécurisée, liseré latéral de raccourcis, rubriques repliables, cadenas (lecture seule +
+  rappel au toucher), police Roboto intégrée, icônes dessinées, disquette seule.
+- Documents médicaux (photos) + **cadrage automatique** (détecteur maison, coins réglables).
+- Langues : **arabe** (droite à gauche) et **chinois** ; seconde langue des noms médicaux (FR/NL/DE/EN, langue du
+  pays proposée, redemandée en revenant sur arabe/chinois) ; saisie en lettres latines contrôlée.
+- Rubriques **Maladie rare** (liste Orphanet intégrée hors ligne, 7 968 maladies, code ORPHA dans le QR) et
+  **Grossesse en cours** ; « Cirrhose » sans « du foie ».
+- **📤 Envoyer mon dossier médical** (v1.9.0) : PDF complet (synthèse anglaise + dossier dans la langue de l'appli +
+  photos) envoyé via le menu Partager d'Android (adresse copiée à coller dans « À »).
+- **Modes d'emploi FR / EN / NL** (Word + PDF, 29 p.) avec captures réelles sur l'émulateur Android.
+
+### 📌 À faire en priorité à la reprise
+1. **Mode d'emploi** : ajouter **uniquement** le chapitre « Créer et envoyer mon dossier médical en PDF »
+   (v1.9.0) dans `tools/manual/content/fr.mjs` (+ `en.mjs`, `nl.mjs`), refaire les captures de cette partie
+   (`node capture-emulator.mjs` – ajouter les écrans de la carte « Envoyer » et de la fenêtre « Votre dossier est
+   prêt »), puis régénérer Word + PDF (voir pense-bête en bas).
+2. **Présentation** : l'utilisateur la **refait lui-même** avec Claude Desktop (« version 10 »). Dossier de travail :
+   `documentation/Présentation/` (page HTML animée, PPTX avec voix off, storyboard, `audio/`). À intégrer les
+   nouveautés (envoi PDF, Orphanet, arabe/chinois, cadrage…).
+   - ⚠️ La présentation utilise `documentation/qredo-fond-ecran-1082x2426.png`, **volontairement non publié** (son QR
+     contient « Jean-Pierre », né le 20/01/1968 : possiblement des données réelles). Le régénérer avec le patient de
+     test fictif avant toute publication de la présentation.
+   - `documentation/Présentation.lol` = archive zip du même dossier (non publiée, doublon de 16 Mo).
+3. **Tester l'envoi du PDF avec Gmail sur un vrai téléphone** (Pixel ou Samsung du Dr Bodson ; sur l'émulateur, Gmail
+   n'a pas de compte).
+4. **Publication GitHub** : la publication échoue presque à chaque premier essai (« No artifacts named
+   github-pages ») → relancer (`gh run rerun`) ; corriger `.github/workflows/pages.yml` (versions des actions).
+5. Relectures par des natifs : arabe et chinois (termes listés dans TODO.md).
+
+### 🖥️ Outils de travail sur ce PC
+- **Émulateur Android** : `%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe -avd Louisia_Demo` (Pixel 8, Android 16,
+  Chrome 133). Chrome y est réglé sans écrans d'accueil ; un raccourci QREDO (plein écran) est sur l'écran d'accueil.
+- **Appli en local pour l'émulateur** : servir `app/` sur le port 5599 (Go Live sur 5599 ou petit serveur Node), puis
+  `adb -s emulator-5554 reverse tcp:5599 tcp:5599`, ouvrir le raccourci QREDO.
+- **Pixel 10 de l'utilisateur** : série 62110DLCR003QH ; **Samsung S25 Ultra du Dr Bodson** : RZCY12P9LTW (débogage USB
+  activé le 3/12 : penser à lui faire réactiver le « Blocage automatique »).
+
+---
+
+## ⚠️ Étape majeure à venir : passage sur le serveur définitif
 
 Le POC tourne aujourd'hui sur **GitHub Pages, sur un compte personnel** (`jpc007`). C'est suffisant pour
 tester, mais **pas pour durer** : on va passer **bientôt sur un serveur réel** dédié au projet.
@@ -48,7 +97,7 @@ tester, mais **pas pour durer** : on va passer **bientôt sur un serveur réel**
 
 ---
 
-## Ce que fait l'application (v1.0.6)
+## Ce que fait l'application (description du 26 novembre, v1.0.6 – voir la reprise ci-dessus et l'historique pour la suite)
 
 **Principe** : le patient remplit son dossier (en français ou dans l'une des 7 langues) ; l'appli produit un
 **QR code en anglais médical** (ASCII, ≤ 900 octets visés) à mettre en **fond d'écran de verrouillage**. Un
@@ -83,7 +132,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 
 ---
 
-## Historique des versions (26 novembre 2026)
+## Historique des versions
 
 | Version | Contenu |
 | --- | --- |
@@ -141,7 +190,10 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 python tools\sam\build-drug-db.py
 # Téléphone Android branché (adb) :
 powershell -ExecutionPolicy Bypass -File tools\phone-dev.ps1
-# Régénérer la documentation :
+# Modes d'emploi FR/EN/NL (émulateur démarré, appli servie sur 5599, adb reverse) :
+cd tools\manual ; node capture-emulator.mjs ; node build-manual-ml.mjs
+foreach ($l in 'FR','EN','NL') { powershell -ExecutionPolicy Bypass -File export-pdf.ps1 -Docx QREDO-Mode-emploi-$l.docx }
+# Ancienne documentation (guide iPhone) :
 cd tools\manual ; npm install ; node capture-screenshots.mjs ; node capture-screenshots.mjs --iphone
 node build-manual.mjs ; node build-iphone-guide.mjs
 powershell -ExecutionPolicy Bypass -File export-pdf.ps1

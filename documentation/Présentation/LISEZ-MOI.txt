@@ -1,0 +1,11 @@
+QREDO – Présentation (6:00)
+
+1. Page web animée : ouvrez QREDO-presentation.html dans Chrome ou Edge, puis cliquez sur « Lancer la présentation ».
+   - Fonctionne sans Internet : polices et animations sont dans le fichier.
+   - Les captures sont lues dans ..\images et ..\qredo-fond-ecran-1082x2426.png : gardez le dossier Présentation à sa place dans documentation.
+   - Touches : Espace = pause, flèches = scène précédente/suivante, F = plein écran. Passer la souris en bas de l'écran affiche les boutons.
+2. PowerPoint : QREDO-presentation.pptx, transitions Morph, voix off intégrée et avance automatique.
+   Lancez le diaporama depuis le début (F5). Le texte de la voix off se trouve aussi dans les notes de chaque diapositive.
+3. QREDO-storyboard-voix-off.txt : déroulé minuté, images utilisées et texte de chaque scène.
+4. Voix off : fichiers audio\s01.mp3 … s15.mp3 (voix française Kokoro, gratuite et locale).
+   Pour une autre voix (Microsoft Denise, gratuite) : pip install edge-tts, puis python regenerer_voix_edge.py

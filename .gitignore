@@ -20,3 +20,6 @@ MinimumlRequierement/
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Archive zip de la présentation (doublon)
+documentation/*.lol

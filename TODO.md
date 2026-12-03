@@ -1,6 +1,6 @@
 # QREDO – Mémo : à faire / à ne pas oublier
 
-_Dernière mise à jour : 26 novembre 2026 (POC v0.9.0)_
+_Dernière mise à jour : 3 décembre 2026 (POC v1.9.0) – voir aussi « Reprise » en tête de SUIVI.md_
 
 ---
 
@@ -134,6 +134,9 @@ complet dépasse la limite de lisibilité (900 octets). Le patient de test Dupon
 ---
 
 ## 📋 À faire (POC)
+
+- [ ] **Mode d'emploi – chapitre PDF** : ajouter UNIQUEMENT la partie « Créer et envoyer mon dossier médical en PDF » (carte 📤, adresse e-mail, fenêtre « Votre dossier est prêt », menu Partager / Gmail, adresse à coller dans « À », avertissement e-mail non chiffré) dans les 3 langues, avec captures, puis régénérer Word + PDF.
+- [ ] **Présentation** : refaite par l'utilisateur avec Claude Desktop (« version 10 ») dans `documentation/Présentation/`. Régénérer `documentation/qredo-fond-ecran-1082x2426.png` avec le patient de test fictif avant de la publier (l'image actuelle n'est pas publiée : données possiblement réelles).
 
 - [ ] **Liste Orphanet** : la régénérer une fois par an (`python tools/orpha/build-orpha-db.py`, télécharge la nomenclature Orphadata en 7 langues, CC BY 4.0 – garder la mention « Orphanet »). Noms arabes / chinois : non fournis par Orphanet ; en interface arabe ou chinoise, la recherche se fait dans la seconde langue (lettres latines).
 - [ ] **Consigne d'urgence des maladies rares** : pour l'instant lien vers la fiche Orphanet (en ligne) ; à revoir avec le serveur (résumé validé par le Dr Bodson ?).

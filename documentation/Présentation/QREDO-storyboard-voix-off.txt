@@ -1,0 +1,74 @@
+QREDO – Storyboard et texte de la voix off
+Durée totale : 6:00
+
+01. 0:00 – 0:21  Une urgence  (Accroche)
+    Images : ../qredo-fond-ecran-1082x2426.png
+    Voix off : Une chute dans la rue. Une personne inconsciente. Son téléphone est verrouillé. Le secouriste ne connaît ni son nom, ni ses allergies, ni ses médicaments. Pourtant, chaque seconde compte. Et si tout ce qu'il doit savoir était là, sur l'écran de verrouillage, dans un simple QR code ?
+
+02. 0:21 – 0:46  QREDO en bref  (Le principe)
+    Images : fr/01-accueil.png
+    Voix off : Voici QREDO, votre dossier médical d'urgence en un QR code. Allergies, maladies, médicaments, personnes à prévenir : tout est rassemblé dans un QR code placé sur l'écran de verrouillage. QREDO est gratuit, sans compte et sans publicité. Vos données restent sur votre téléphone : rien n'est envoyé sur Internet. Et une fois installée, l'application fonctionne même sans connexion.
+
+03. 0:46 – 1:06  Installer en trente secondes  (Installation)
+    Images : common/install-dialog.png, common/home-icon.png
+    Voix off : L'installation est immédiate. Dans Chrome, on ouvre l'adresse de l'application, on touche Installer, et l'icône QREDO apparaît sur l'écran d'accueil. Pas de magasin d'applications, rien à télécharger. Sur iPhone, c'est le même principe depuis Safari.
+
+04. 1:06 – 1:28  Se repérer d'un geste  (Navigation)
+    Images : fr/03-liseré.png, fr/02-menu-langue.png
+    Voix off : Chaque rubrique s'ouvre et se ferme d'un appui. Sur le côté, le liseré des raccourcis permet de glisser le doigt pour aller directement à une rubrique. L'interface existe en neuf langues, de l'arabe au chinois. Le QR code, lui, reste toujours en anglais médical, pour être compris par n'importe quel soignant.
+
+05. 1:28 – 1:48  Une seconde langue  (Interface multilingue)
+    Images : common/ar-seconde-langue.png, common/ar-listes-bilingues.png
+    Voix off : Si l'application est en arabe, en chinois, en italien, en portugais ou en espagnol, QREDO demande dans quelle langue vous connaissez vos médicaments et vos maladies : celle de votre médecin et de votre pharmacie. Les listes s'affichent alors dans les deux langues.
+
+06. 1:48 – 2:06  Identité  (Remplir son dossier)
+    Images : fr/04-identite.png, fr/05-date-fleches.png
+    Voix off : On commence par l'identité. La date de naissance se règle avec de grandes flèches, faciles à toucher, puis elle se verrouille pour éviter les erreurs. Tout est enregistré automatiquement, à chaque modification.
+
+07. 2:06 – 2:23  Allergies et maladies  (Remplir son dossier)
+    Images : fr/06-allergies.png, fr/07-maladies.png
+    Voix off : Viennent ensuite les allergies, avec leur gravité : grave, modérée ou légère. Puis les maladies, les implants et le handicap, à cocher simplement dans une liste. On ne remplit que ce qui nous concerne.
+
+08. 2:23 – 2:48  Maladie rare : l'ORPHAcode  (Le point fort)
+    Images : fr/08-maladie-rare.png
+    Voix off : Pour les maladies rares, QREDO intègre la liste officielle Orphanet : près de huit mille maladies, consultables sans connexion. On tape les premières lettres, et la maladie est reconnue avec son code ORPHA, par exemple ORPHA cinq cent cinquante-huit pour le syndrome de Marfan. Ce code part dans le QR code. Le médecin urgentiste, même s'il ne connaît pas la maladie, retrouve immédiatement la fiche Orphanet et la conduite à tenir.
+
+09. 2:48 – 3:13  Médicaments  (Base officielle SAM)
+    Images : fr/09-medicaments.png
+    Voix off : Pour les médicaments, on tape simplement le nom écrit sur la boîte, par exemple Sintrom. Grâce à la base officielle belge des médicaments, QREDO affiche la molécule correspondante, et c'est elle qui va dans le QR code, comprise par tous les médecins. On peut même scanner le code-barres de la boîte. Et un avis signale les associations de médicaments à surveiller.
+
+10. 3:13 – 3:32  Volontés et contacts  (Remplir son dossier)
+    Images : fr/12-volontes.png, fr/13-contacts.png
+    Voix off : QREDO permet aussi d'indiquer ses volontés : directives anticipées, refus de transfusion ou refus de réanimation. Et bien sûr, les personnes à prévenir, la personne de confiance, le médecin traitant et les assurances.
+
+11. 3:32 – 3:52  Documents médicaux  (Photos)
+    Images : fr/14-cadrage.png, fr/16-documents.png
+    Voix off : Radiographies, électrocardiogrammes, comptes rendus : on les photographie directement dans l'application. QREDO détecte le document, le redresse et le recadre. Ces photos restent sur le téléphone et dans la sauvegarde. Elles ne vont pas dans le QR code.
+
+12. 3:52 – 4:08  Votre QR code vital  (Le cœur de QREDO)
+    Images : fr/17-qr-code.png, fr/18-qr-plein-ecran.png
+    Voix off : Le QR code se met à jour tout seul à chaque modification. Une jauge indique sa taille, pour qu'il reste facile à lire sur un écran. D'un appui, on l'affiche en grand, pour le montrer à un soignant.
+
+13. 4:08 – 4:28  Sur l'écran de verrouillage  (Toujours visible)
+    Images : fr/19-fond-ecran.png, ../qredo-fond-ecran-1082x2426.png
+    Voix off : Ensuite, QREDO prépare un fond d'écran au format de votre téléphone. On le télécharge, puis on le définit comme écran de verrouillage. Le QR code est désormais visible en permanence, sans déverrouiller le téléphone, et même en mode avion.
+
+14. 4:28 – 4:46  Sauvegarde et cadenas  (Sécurité)
+    Images : fr/21-consigne-sauvegarde.png, fr/22-cadenas.png
+    Voix off : La disquette crée un fichier de sauvegarde, avec la fiche et les photos, pour tout retrouver sur un nouveau téléphone. Et le cadenas passe le dossier en lecture seule : on peut le montrer à un médecin sans risque de modification.
+
+15. 4:46 – 5:05  Fiche vide ? On restaure  (Nouveau téléphone)
+    Images : fr/24-fiche-vide.png, fr/23-quitter.png
+    Voix off : Nouveau téléphone, ou données du navigateur effacées ? QREDO le détecte et propose aussitôt de restaurer la sauvegarde : la fiche et les photos reviennent. Et en quittant l'application, il vous rappelle de sauvegarder si ce n'est pas fait.
+
+16. 5:05 – 5:24  Carte portefeuille et partage  (Pour soi et ses proches)
+    Images : fr/20-transferer.png, 21-carte.png
+    Voix off : QREDO imprime aussi une carte au format carte bancaire, avec votre QR code, à glisser dans votre portefeuille. Et pour offrir QREDO à un proche, il suffit de lui montrer le QR code de l'application, ou de partager le lien.
+
+17. 5:24 – 5:46  Côté secouriste  (Quatre secondes)
+    Images : ../qredo-fond-ecran-1082x2426.png
+    Voix off : Et pour le secouriste ? Il appuie une fois sur le bouton du téléphone pour allumer l'écran. Il vise le QR code avec son propre appareil photo. La fiche s'affiche aussitôt, en texte, en anglais médical, sans Internet et sans code. Allergies, maladies, médicaments, contacts, et l'heure de la dernière mise à jour.
+
+18. 5:46 – 6:00  QREDO  (Conclusion)
+    Images : fr/01-accueil.png
+    Voix off : QREDO. Gratuit, sans compte, et vos données restent chez vous. Quelques minutes pour remplir votre dossier. Quelques secondes pour vous sauver la vie.

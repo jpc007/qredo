@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QREDO – Présentation</title>
+<style>/*FONTS*/</style>
+<style>
+/* Scène 16:9 (1920×1080 virtuels) mise à l'échelle de la fenêtre ; texte à gauche, téléphones réels à droite */
+:root{
+  --night:#0E1520; --night2:#18233A; --red:#D32F2F; --red-deep:#A61E1E; --white:#F4F6FA; --mute:#9AA8BC; --line:#2A3850; --ok:#3BD67A;
+  --f-d:"Archivo","Helvetica Neue",Arial,sans-serif; --f-b:"IBM Plex Sans","Segoe UI",Roboto,sans-serif; --f-m:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#05080D;overflow:hidden;font-family:var(--f-b);color:var(--white)}
+#vp{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;
+  background:radial-gradient(1200px 800px at 75% 40%,#1F2E4A 0%,transparent 60%),linear-gradient(160deg,var(--night2),var(--night) 60%,#090D14)}
+#stage.accent{background:radial-gradient(1200px 800px at 75% 40%,#4A1C22 0%,transparent 60%),linear-gradient(160deg,#241826,var(--night) 60%,#090D14)}
+#stage{transition:background 1s}
+.grain{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);pointer-events:none}
+
+/* en-tête */
+.brand{position:absolute;left:96px;top:64px;display:flex;align-items:center;gap:16px;font:900 34px var(--f-d);letter-spacing:.08em}
+.brand i{width:46px;height:46px;border-radius:10px;background:var(--red);position:relative}
+.brand i::before,.brand i::after{content:"";position:absolute;background:#fff;border-radius:2px}
+.brand i::before{left:19px;top:9px;width:8px;height:28px}.brand i::after{left:9px;top:19px;width:28px;height:8px}
+.chap{position:absolute;right:96px;top:74px;font:500 20px var(--f-m);color:var(--mute);letter-spacing:.1em}
+
+/* scènes */
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none}
+.scene.on{opacity:1}
+.txt{position:absolute;left:96px;top:250px;width:820px}
+.kicker{font:500 22px var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--red);opacity:0;transform:translateY(20px)}
+.accent .kicker{color:#FF6B6B}
+h2{font:900 92px/1 var(--f-d);letter-spacing:-.02em;margin-top:22px;text-wrap:balance}
+h2 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(2deg)}
+.pts{list-style:none;padding:0;margin-top:48px;display:grid;gap:22px}
+.pts li{font:500 32px/1.25 var(--f-b);display:flex;gap:20px;align-items:center;opacity:0;transform:translateX(-30px)}
+.pts li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(211,47,47,.2)}
+.sub{margin-top:36px;font:400 28px/1.45 var(--f-b);color:var(--mute);max-width:760px;opacity:0}
+
+/* téléphones */
+.phones{position:absolute;right:120px;top:120px;height:880px;display:flex;gap:56px;align-items:center;perspective:2000px}
+.phone{position:relative;height:840px;aspect-ratio:540/1200;background:#05070B;border-radius:56px;padding:14px;
+  box-shadow:0 60px 120px -30px rgba(0,0,0,.7),inset 0 0 0 2px #2B3445;opacity:0;transform:translateY(120px) rotateY(-18deg)}
+.phone.lockp{aspect-ratio:1082/2426}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}
+.phone img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 30%}
+.phone .cam{position:absolute;top:24px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#000;z-index:3;box-shadow:0 0 0 3px #111}
+.L-duo .phone:nth-child(2){height:760px}
+.L-duo .phone.cardimg{height:auto;width:600px;aspect-ratio:716/476;border-radius:26px;padding:0;background:#fff;margin-left:-160px;align-self:flex-end;margin-bottom:60px}
+.phone.cardimg .scr{border-radius:26px;background:#fff}.phone.cardimg .cam{display:none}.phone.cardimg img{object-fit:contain}
+
+/* scène 1 : accroche */
+.L-lock .phones{right:50%;transform:translateX(50%)}
+.L-lock .txt{top:auto;bottom:120px;left:96px;width:700px}
+.L-lock h2{font-size:84px}
+.pulse{position:absolute;inset:-30px;border-radius:80px;border:3px solid var(--red);opacity:0}
+
+/* scène scan */
+.L-scan .phones{right:auto;left:120px}
+.L-scan .txt{left:auto;right:96px;width:780px;top:200px}
+.finder{position:absolute;inset:16% 10% 34% 10%;z-index:4;opacity:0}
+.finder b{position:absolute;width:70px;height:70px;border:6px solid var(--ok)}
+.finder b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.finder b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 18px 0 0}
+.finder b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 18px}
+.finder b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 18px 0}
+.beam{position:absolute;left:4%;right:4%;height:6px;top:0;background:var(--ok);box-shadow:0 0 30px 8px var(--ok);border-radius:3px}
+.term{margin-top:40px;background:#070B11;border:1px solid var(--line);border-radius:18px;padding:28px 32px;font:500 25px/1.7 var(--f-m);opacity:0}
+.term div{white-space:pre;opacity:0}
+.term div b{color:#FF7A7A;font-weight:500}
+.term .hdr{color:var(--mute);font-size:18px;letter-spacing:.12em;margin-bottom:8px}
+
+/* fin */
+.L-end .phones{opacity:.25;right:80px}
+.L-end .txt{top:300px}
+.L-end h2{font-size:200px;letter-spacing:.02em}
+.url{margin-top:30px;font:500 40px var(--f-m);color:#FF7A7A;opacity:0}
+.credit{margin-top:60px;font:400 24px var(--f-b);color:var(--mute);opacity:0}
+
+/* barre de progression */
+.bar{position:absolute;left:96px;right:96px;bottom:44px;height:6px;background:rgba(255,255,255,.08);border-radius:3px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:3px;width:0}
+.bar u{position:absolute;top:-4px;width:2px;height:14px;background:rgba(255,255,255,.25)}
+.clock{position:absolute;right:96px;bottom:62px;font:500 18px var(--f-m);color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* écran de départ + contrôles */
+#start{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,8,13,.82);backdrop-filter:blur(6px)}
+#start div{text-align:center}
+#start h1{font:900 120px var(--f-d);letter-spacing:.06em}
+#start p{color:var(--mute);font-size:30px;margin:18px 0 50px}
+#start button{font:600 34px var(--f-b);padding:26px 60px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+#ctl{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:30;opacity:0;transition:opacity .3s}
+body:hover #ctl,#ctl:focus-within{opacity:1}
+#ctl button{font:500 15px var(--f-b);padding:9px 14px;border-radius:10px;border:1px solid #33415A;background:rgba(14,21,32,.9);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #FF7A7A;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <div class="grain"></div>
+  <div class="brand"><i></i>QREDO</div>
+  <div class="chap" id="chap"></div>
+  <div id="scenes"></div>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <div class="clock" id="clock">0:00 / 6:00</div>
+  <div id="start"><div><h1>QREDO</h1><p>Mon dossier médical d'urgence en un QR code · 6 minutes</p><button id="go" type="button">▶ Lancer la présentation</button></div></div>
+</div></div>
+<div id="ctl">
+  <button id="bPrev" type="button">⏮ Scène préc.</button><button id="bPlay" type="button">⏸ Pause</button><button id="bNext" type="button">Scène suiv. ⏭</button>
+  <button id="bMute" type="button">🔊 Effets</button><button id="bFs" type="button">⛶ Plein écran</button>
+</div>
+
+<script>/*GSAP*/</script>
+<script>
+const SCENES = /*SCENES*/[];
+const IMG = "../images/";
+
+// ---------- construction des scènes ----------
+const root=document.getElementById('scenes'), stage=document.getElementById('stage');
+const total=SCENES.reduce((a,s)=>a+s.dur,0);
+let acc=0; SCENES.forEach(s=>{s.t0=acc;acc+=s.dur});
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+SCENES.forEach((s,i)=>{
+  const el=document.createElement('section'); el.className='scene L-'+s.layout+(s.imgs.length>1?' L-duo':''); el.id=s.id;
+  const words=s.title.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');
+  const pts=(s.points||[]).map(p=>`<li>${esc(p)}</li>`).join('');
+  const lines=(s.lines||[]).map(l=>{const k=l.split('  ');return `<div><b>${esc(k[0])}</b>  ${esc(k.slice(1).join('  '))}</div>`}).join('');
+  const phones=s.imgs.map(f=>`<div class="phone${f.includes('qredo-fond-ecran')?' lockp':''}${f.includes('21-carte')?' cardimg':''}"><div class="cam"></div><div class="scr"><img src="${IMG+f}" alt=""></div>${s.layout==='lock'?'<div class="pulse"></div>':''}${s.layout==='scan'?'<div class="finder"><b></b><b></b><b></b><b></b><div class="beam"></div></div>':''}</div>`).join('');
+  el.innerHTML=`<div class="txt"><div class="kicker">${esc(s.kicker)}</div><h2>${words}</h2>
+    ${pts?`<ul class="pts">${pts}</ul>`:''}${(!pts&&s.sub)?`<p class="sub">${esc(s.sub)}</p>`:''}
+    ${lines?`<div class="term"><div class="hdr">CE QUE LIT LE SECOURISTE</div>${lines}</div>`:''}
+    ${s.layout==='end'?'<div class="url">jpc007.github.io/qredo</div><div class="credit">QR Electronic Data Organiser · Idée originale : Dr L. Bodson</div>':''}
+    </div><div class="phones">${phones}</div>`;
+  root.appendChild(el);
+  const u=document.createElement('u'); u.style.left=(s.t0/total*100)+'%'; document.getElementById('bar').appendChild(u);
+});
+
+// ---------- mise à l'échelle ----------
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+
+// ---------- sons synthétisés ----------
+let ac=null,sfxOn=true;
+function A(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}return ac}
+function tone(f1,f2,d,type='sine',v=.05,delay=0){if(!sfxOn||!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function whoosh(v=.18){if(!sfxOn||!ac)return;const n=ac.sampleRate*.7,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*i/n),2);
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=b;f.type='bandpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2600,t+.6);g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start(t)}
+const SFX={whoosh:()=>whoosh(),pop:()=>tone(520,780,.09,'triangle',.05),tick:()=>tone(1400,1200,.04,'square',.025),
+  scan:()=>tone(700,1500,1.6,'sine',.03),ok:()=>{tone(1320,1320,.12,'square',.04);tone(1760,1760,.18,'square',.04,.13)},
+  boom:()=>{tone(90,40,1.2,'sine',.25);whoosh(.12)},chime:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,f,.9,'sine',.05,i*.12))}};
+
+// ---------- animation d'une scène ----------
+let tl=null,cur=-1,voice=new Audio(),playing=false,t0=0,base=0;
+function buildTL(i){
+  const s=SCENES[i],el=document.getElementById(s.id),q=x=>el.querySelectorAll(x);
+  const t=gsap.timeline({paused:true});
+  t.call(()=>{stage.classList.toggle('accent',!!s.accent);document.getElementById('chap').textContent=String(i+1).padStart(2,'0')+' / '+SCENES.length;
+               i===SCENES.length-1?SFX.chime():s.layout==='lock'?SFX.boom():SFX.whoosh()},null,0);
+  t.set(el,{opacity:1},0);
+  t.fromTo(q('.phone'),{opacity:0,y:140,rotateY:-22},{opacity:1,y:0,rotateY:i%2?8:-8,duration:1.1,ease:'power3.out',stagger:.25},.1);
+  t.fromTo(q('.kicker'),{opacity:0,y:20},{opacity:1,y:0,duration:.6},.3);
+  t.fromTo(q('h2 span'),{opacity:0,y:60,rotate:2},{opacity:1,y:0,rotate:0,duration:.7,ease:'back.out(1.6)',stagger:.08},.45);
+  const pts=q('.pts li'), gap=Math.max(1.2,(s.dur-5)/Math.max(pts.length,1));
+  pts.forEach((li,k)=>{t.fromTo(li,{opacity:0,x:-30},{opacity:1,x:0,duration:.5},2+k*gap*.55);t.call(SFX.pop,null,2+k*gap*.55)});
+  t.fromTo(q('.sub'),{opacity:0,y:20},{opacity:1,y:0,duration:.8},2.2);
+  // lent mouvement de caméra sur les captures
+  q('.phone img').forEach((im,k)=>t.fromTo(im,{scale:1},{scale:1.06,duration:s.dur,ease:'none'},0));
+  if(s.layout==='duo'||q('.phone').length>1){t.to(q('.phone'),{rotateY:0,duration:s.dur*.5,ease:'sine.inOut'},1.5)}
+  if(s.layout==='lock'){t.fromTo(q('.pulse'),{opacity:.9,scale:.9},{opacity:0,scale:1.15,duration:1.6,repeat:Math.floor(s.dur/1.8),ease:'power1.out'},1.5)}
+  if(s.layout==='scan'){
+    t.to(q('.finder'),{opacity:1,duration:.4},2.5).call(SFX.scan,null,2.5)
+     .fromTo(q('.beam'),{top:'0%'},{top:'98%',duration:.8,repeat:1,yoyo:true,ease:'sine.inOut'},2.6)
+     .call(SFX.ok,null,4.3).to(q('.finder b'),{borderColor:'#FFFFFF',duration:.2},4.3)
+     .to(q('.term'),{opacity:1,duration:.4},4.6);
+    q('.term div:not(.hdr)').forEach((d,k)=>{t.fromTo(d,{opacity:0,x:20},{opacity:1,x:0,duration:.35},5+k*1.4);t.call(SFX.tick,null,5+k*1.4)});
+    t.set(q('.term .hdr'),{opacity:1},4.6);
+  }
+  if(s.layout==='end'){t.to(q('.url'),{opacity:1,duration:.8},3).to(q('.credit'),{opacity:1,duration:.8},5)}
+  t.to(el,{opacity:0,duration:.5},s.dur-.5);
+  return t;
+}
+function show(i,offset=0){
+  if(tl)tl.kill(); document.querySelectorAll('.scene').forEach(e=>e.style.opacity=0);
+  cur=i; tl=buildTL(i); const s=SCENES[i];
+  voice.pause(); voice.src='audio/'+s.id+'.mp3'; voice.currentTime=0;
+  base=s.t0; t0=performance.now()/1000-offset;
+  if(playing){tl.play(offset); setTimeout(()=>{if(cur===i&&playing){voice.currentTime=Math.max(0,offset-s.lead);voice.play().catch(()=>{})}},Math.max(0,(s.lead-offset)*1000))}
+  else tl.seek(offset);
+}
+function loop(){
+  if(playing){const s=SCENES[cur],el=performance.now()/1000-t0;
+    if(el>=s.dur && (voice.ended||voice.paused||el>s.dur+15)){ if(cur<SCENES.length-1)show(cur+1); else {playing=false;document.getElementById('bPlay').textContent='▶ Lecture'} }
+    const g=Math.min(total,base+Math.min(el,s.dur));
+    document.getElementById('fill').style.width=(g/total*100)+'%';
+    document.getElementById('clock').textContent=fmt(g)+' / '+fmt(total);}
+  requestAnimationFrame(loop)}
+const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+let pausedAt=0;
+function toggle(){
+  if(playing){playing=false;pausedAt=performance.now()/1000-t0;tl.pause();voice.pause();document.getElementById('bPlay').textContent='▶ Lecture'}
+  else{playing=true;t0=performance.now()/1000-pausedAt;tl.play();if(pausedAt>=SCENES[cur].lead)voice.play().catch(()=>{});document.getElementById('bPlay').textContent='⏸ Pause'}}
+document.getElementById('go').onclick=()=>{A();document.getElementById('start').remove();playing=true;show(0);
+  try{document.documentElement.requestFullscreen?.()}catch(e){}};
+document.getElementById('bPlay').onclick=toggle;
+document.getElementById('bNext').onclick=()=>{if(cur<SCENES.length-1){pausedAt=0;show(cur+1)}};
+document.getElementById('bPrev').onclick=()=>{pausedAt=0;show(Math.max(0,cur-1))};
+document.getElementById('bMute').onclick=e=>{sfxOn=!sfxOn;e.target.textContent=sfxOn?'🔊 Effets':'🔈 Effets coupés'};
+document.getElementById('bFs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+addEventListener('keydown',e=>{if(document.getElementById('start'))return;
+  if(e.key===' '){e.preventDefault();toggle()} if(e.key==='ArrowRight')document.getElementById('bNext').click(); if(e.key==='ArrowLeft')document.getElementById('bPrev').click(); if(e.key==='f')document.getElementById('bFs').click()});
+// image de départ : première scène posée
+cur=0;tl=buildTL(0);tl.seek(3);loop();
+</script>
+</body>
+</html>
