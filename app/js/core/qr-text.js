@@ -45,6 +45,8 @@ export function emptyDossier() {
     implantsOther: '',
     conditions: [],
     conditionsOther: '',
+    rareDisease: '', // maladie rare (texte libre)
+    pregnancy: '', // grossesse en cours (texte libre)
     meds: [], // [{ name, dose }]
     bloodGroup: '',
     weight: '',
@@ -304,6 +306,10 @@ export function buildQrText(d, ascii = true) {
   const conditions = [...(d.conditions || []), ...splitOther(d.conditionsOther).map(up)];
   add('CONDITION', conditions.join('; '));
 
+  // Maladie rare et grossesse en cours (textes libres) : juste après les maladies
+  add('RARE DISEASE', up(d.rareDisease));
+  add('PREGNANCY', up(d.pregnancy));
+
   // Handicap
   const disabilities = [...(d.disabilities || []), ...splitOther(d.disabilitiesOther).map(up)];
   add('DISABILITY', disabilities.join('; '));
@@ -513,6 +519,12 @@ export function parseQrText(text) {
         d.gpPhone = g[2] || '';
         break;
       }
+      case 'RARE DISEASE':
+        d.rareDisease = v.trim();
+        break;
+      case 'PREGNANCY':
+        d.pregnancy = v.trim();
+        break;
       case 'DISABILITY': {
         const other = [];
         for (const it of items(v)) (isCode(DISABILITIES, it) ? d.disabilities : other).push(it);
