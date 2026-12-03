@@ -444,14 +444,14 @@ export default {
   'insurancetype.OTHER': 'Altro',
   // Documents médicaux (photos)
   'docs.title': '📁 I miei documenti medici',
-  'docs.hint': 'Radiografie, ECG, analisi, referti… Le foto restano su questo telefono: non vanno nel codice QR.',
+  'docs.hint': 'Radiografie, ECG, analisi, referti… Le foto restano su questo telefono e nel tuo backup 💾: non vanno nel codice QR.',
   'docs.photo': '📷 Fotografa un documento',
   'docs.import': '🖼️ Importa un’immagine',
   'docs.empty': 'Ancora nessun documento.',
   'docs.folderSave': '📁 Salva in una cartella QREDO (scheda + documenti)',
   'docs.folderRestore': '📂 Ripristina da una cartella QREDO',
   'docs.folderSet': '✓ Backup: cartella QREDO scelta. Il pulsante 💾 vi salva la scheda e le foto.',
-  'docs.folderNone': 'Per non perdere le foto, salvale in una cartella QREDO: tocca il pulsante qui sotto, apri «Documents», poi «Usa questa cartella» (Android rifiuta la radice e Download).',
+  'docs.folderNone': 'Le tue foto sono incluse nel backup 💾 (file QREDO-sauvegarde.json). La cartella QREDO conserva inoltre ogni foto come file separato (QREDO_photo_001…): apri «Documents», poi «Usa questa cartella».',
   'docs.folderUnsupported': 'Questo browser non può salvare una cartella: le foto restano nell’app. Usa Chrome aggiornato per salvarle.',
   'docs.folderNotFound': 'Nessun backup QREDO in questa cartella. Scegli la cartella QREDO (o quella che la contiene).',
   'docs.editTitle': 'Documento medico',
@@ -520,4 +520,8 @@ export default {
   'savehint.file': 'Android aprirà la finestra «Salva». Se QREDO-sauvegarde.json esiste già nella cartella, TOCCA QUEL FILE nell’elenco e conferma «Sostituisci». Altrimenti Android crea una copia «(1)» e avrai due backup diversi.',
   'savehint.folder': 'Android aprirà la scelta di una cartella. Apri «Documents», poi tocca «Usa questa cartella»: QREDO vi crea (o ritrova) la sua cartella QREDO. Android rifiuta la radice del telefono e la cartella Download.',
   'transfer.chromeWarning': '⚠️ In Chrome, «Cancella dati di navigazione» con la casella <strong>Cookie e dati dei siti</strong> cancella anche la tua scheda QREDO. Togli quella spunta, o tieni un backup aggiornato.',
+  // Sauvegarde avec photos (fichier maître v2)
+  'save.doneWithPhotos': '💾 Salvato in «{name}»: scheda + {count} foto',
+  'save.inProgress': 'Salvataggio in corso (scheda + foto)…',
+  'import.doneWithPhotos': 'Scheda ripristinata ✅: scheda + {count} foto',
 };

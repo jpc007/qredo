@@ -446,14 +446,14 @@ export default {
   'insurancetype.OTHER': 'Otro',
   // Documents médicaux (photos)
   'docs.title': '📁 Mis documentos médicos',
-  'docs.hint': 'Radiografías, ECG, análisis, informes… Las fotos se quedan en este teléfono: no van en el código QR.',
+  'docs.hint': 'Radiografías, ECG, análisis, informes… Las fotos se quedan en este teléfono y en su copia 💾: no van en el código QR.',
   'docs.photo': '📷 Fotografiar un documento',
   'docs.import': '🖼️ Importar una imagen',
   'docs.empty': 'Todavía no hay documentos.',
   'docs.folderSave': '📁 Guardar en una carpeta QREDO (ficha + documentos)',
   'docs.folderRestore': '📂 Restaurar desde una carpeta QREDO',
   'docs.folderSet': '✓ Copia de seguridad: carpeta QREDO elegida. El botón 💾 guarda allí la ficha y las fotos.',
-  'docs.folderNone': 'Para no perder sus fotos, guárdelas en una carpeta QREDO: toque el botón de abajo, abra «Documents» y luego «Usar esta carpeta» (Android rechaza la raíz y Download).',
+  'docs.folderNone': 'Sus fotos están incluidas en la copia 💾 (archivo QREDO-sauvegarde.json). La carpeta QREDO guarda además cada foto en un archivo aparte (QREDO_photo_001…): abra «Documents» y luego «Usar esta carpeta».',
   'docs.folderUnsupported': 'Este navegador no puede guardar una carpeta: las fotos se quedan en la aplicación. Use Chrome actualizado para guardarlas.',
   'docs.folderNotFound': 'No hay copia QREDO en esta carpeta. Elija la carpeta QREDO (o la que la contiene).',
   'docs.editTitle': 'Documento médico',
@@ -522,4 +522,8 @@ export default {
   'savehint.file': 'Android abrirá la ventana «Guardar». Si QREDO-sauvegarde.json ya existe en la carpeta, TOQUE ESE ARCHIVO en la lista y confirme «Reemplazar». Si no, Android crea una copia «(1)» y tendrá dos copias diferentes.',
   'savehint.folder': 'Android abrirá la elección de una carpeta. Abra «Documents» y toque «Usar esta carpeta»: QREDO crea (o encuentra) allí su carpeta QREDO. Android rechaza la raíz del teléfono y la carpeta Download.',
   'transfer.chromeWarning': '⚠️ En Chrome, «Borrar datos de navegación» con la casilla <strong>Cookies y datos de sitios</strong> también borra su ficha QREDO. Desmarque esa casilla, o mantenga una copia actualizada.',
+  // Sauvegarde avec photos (fichier maître v2)
+  'save.doneWithPhotos': '💾 Guardado en «{name}»: ficha + {count} foto(s)',
+  'save.inProgress': 'Guardando (ficha + fotos)…',
+  'import.doneWithPhotos': 'Ficha restaurada ✅: ficha + {count} foto(s)',
 };

@@ -444,14 +444,14 @@ export default {
   'insurancetype.OTHER': 'Other',
   // Documents médicaux (photos)
   'docs.title': '📁 My medical documents',
-  'docs.hint': 'X-rays, ECGs, lab results, reports… Photos stay on this phone: they are not put in the QR code.',
+  'docs.hint': 'X-rays, ECGs, lab results, reports… Photos stay on this phone and in your 💾 backup: they are not put in the QR code.',
   'docs.photo': '📷 Photograph a document',
   'docs.import': '🖼️ Import an image',
   'docs.empty': 'No documents yet.',
   'docs.folderSave': '📁 Save to a QREDO folder (record + documents)',
   'docs.folderRestore': '📂 Restore from a QREDO folder',
   'docs.folderSet': '✓ Backup: QREDO folder chosen. The 💾 button saves the record and photos there.',
-  'docs.folderNone': 'To avoid losing your photos, save them to a QREDO folder: tap the button below, open “Documents”, then “Use this folder” (Android refuses the root and Download).',
+  'docs.folderNone': 'Your photos are included in the 💾 backup (file QREDO-sauvegarde.json). The QREDO folder also keeps each photo as a separate file (QREDO_photo_001…): open “Documents”, then “Use this folder”.',
   'docs.folderUnsupported': 'This browser cannot save a folder: photos stay in the app. Use an up-to-date Chrome to back them up.',
   'docs.folderNotFound': 'No QREDO backup in this folder. Choose the QREDO folder (or the one containing it).',
   'docs.editTitle': 'Medical document',
@@ -520,4 +520,8 @@ export default {
   'savehint.file': 'Android will open the “Save” window. If QREDO-sauvegarde.json already exists in the folder, TAP THAT FILE in the list and confirm “Replace”. Otherwise Android creates a “(1)” copy and you will have two different backups.',
   'savehint.folder': 'Android will open a folder chooser. Open “Documents”, then tap “Use this folder”: QREDO creates (or finds) its QREDO folder there. Android refuses the phone’s root and the Download folder.',
   'transfer.chromeWarning': '⚠️ In Chrome, “Clear browsing data” with the <strong>Cookies and site data</strong> box ticked also erases your QREDO record. Untick that box, or keep an up-to-date backup.',
+  // Sauvegarde avec photos (fichier maître v2)
+  'save.doneWithPhotos': '💾 Saved to “{name}”: record + {count} photo(s)',
+  'save.inProgress': 'Saving (record + photos)…',
+  'import.doneWithPhotos': 'Record restored ✅: record + {count} photo(s)',
 };

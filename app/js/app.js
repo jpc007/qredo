@@ -11,7 +11,7 @@ import {
   clearDossier,
   backupFingerprint,
   downloadBlob,
-  importDossierFile,
+  importBackupFile,
   lastBackup,
   loadDossier,
   normalizeDossier,
@@ -42,7 +42,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.2.2';
+export const APP_VERSION = '1.3.0';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -343,6 +343,7 @@ $('file-image').addEventListener('change', async (e) => {
  */
 async function backupToFile(opts = {}) {
   onFormChange.flush();
+  if (listDocuments().length) toast(t('save.inProgress')); // fichier plus gros avec les photos
   let res;
   try {
     res = await saveBackupFile(state, { ...opts, documents: listDocuments(), getImages: getDocumentImages });
@@ -352,8 +353,9 @@ async function backupToFile(opts = {}) {
   }
   if (!res) return null;
   renderUpdatedBanner();
+  const count = listDocuments().length;
   if (res.mode === 'folder') toast(t('save.doneFolder', { name: res.name, count: res.count }));
-  else if (listDocuments().length) toast(t('docs.notInFile')); // fichier unique : sans les photos
+  else if (count) toast(t('save.doneWithPhotos', { name: res.name, count })); // les photos sont DANS le fichier
   else toast(t(res.mode === 'file' ? 'save.doneFile' : 'save.done', { name: res.name }));
   return res;
 }
@@ -393,17 +395,27 @@ async function restoreFromFile() {
     $('file-import').click(); // anciens navigateurs : choix de fichier classique
     return;
   }
-  let d;
+  let backup;
   try {
-    d = await openBackupFile();
+    backup = await openBackupFile();
   } catch (err) {
     toast(err.message || t('docs.error'));
     return;
   }
-  if (!d) return;
+  if (backup) await applyBackup(backup);
+}
+
+/** Remet la fiche ET les photos d'un fichier de sauvegarde. */
+async function applyBackup(backup) {
   if (hasData(state) && !confirm(t('import.confirmFile'))) return;
-  loadIntoForm(d);
-  toast(t('import.doneFile'));
+  loadIntoForm(backup.dossier);
+  // Fichier avec photos (version 2) : elles remplacent celles de l'appareil.
+  // Ancien fichier sans photos : on garde celles qui sont déjà là.
+  if (backup.hasPhotos) {
+    toast(t('docs.processing'));
+    await replaceAllDocuments(backup.items);
+  }
+  toast(backup.hasPhotos ? t('import.doneWithPhotos', { count: backup.items.length }) : t('import.doneFile'));
 }
 $('btn-import').addEventListener('click', restoreFromFile);
 
@@ -442,10 +454,7 @@ $('file-import').addEventListener('change', async (e) => {
   e.target.value = '';
   if (!file) return;
   try {
-    const d = await importDossierFile(file);
-    if (hasData(state) && !confirm(t('import.confirmFile'))) return;
-    loadIntoForm(d);
-    toast(t('import.doneFile'));
+    await applyBackup(await importBackupFile(file));
   } catch (err) {
     toast(err.message);
   }

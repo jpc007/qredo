@@ -111,20 +111,51 @@ export const canWriteSameFile = () => typeof window !== 'undefined' && 'showSave
 export const canUseFolder = () => typeof window !== 'undefined' && 'showDirectoryPicker' in window;
 export const FOLDER_NAME = 'QREDO';
 
-/** Ce qu'on garde d'un document dans le fichier (pas l'image elle-même). */
-const docMeta = ({ id, type, date, note, file, w, h, added }) => ({ id, type, date, note, file, w, h, added });
+/** Ce qu'on garde d'un document dans le fichier, en plus de l'image. */
+const docMeta = ({ id, num, type, date, note, file, w, h, added }) => ({ id, num, type, date, note, file, w, h, added });
 
-/** Contenu du fichier : le dossier complet + le texte du QR (lisible) + la liste des documents. */
-function backupBlob(d, documents = []) {
+/** Image -> texte base64 : copie EXACTE des octets du JPEG (aucune perte de qualité ni de couleur). */
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+/** Texte base64 -> image (restauration). */
+async function base64ToBlob(data, mime = 'image/jpeg') {
+  return (await fetch(`data:${mime};base64,${data}`)).blob();
+}
+
+/**
+ * Contenu du fichier de sauvegarde (FICHIER MAÎTRE, version 2) :
+ * le dossier complet + le texte du QR (lisible) + les documents AVEC leurs photos.
+ * Les photos sont dans le fichier : une restauration remet tout, sans autre question.
+ * @param {object} d dossier
+ * @param {object[]} documents liste des documents
+ * @param {Function} [getImages] (id) -> { image: Blob }
+ */
+async function backupBlob(d, documents = [], getImages) {
+  const docs = [];
+  for (const doc of documents) {
+    const imgs = getImages ? await getImages(doc.id) : null;
+    const entry = docMeta(doc);
+    if (imgs?.image) {
+      entry.mime = imgs.image.type || 'image/jpeg';
+      entry.data = await blobToBase64(imgs.image); // une photo à la fois (petits téléphones)
+    }
+    docs.push(entry);
+  }
   const payload = {
     format: FILE_FORMAT,
-    version: 1,
+    version: 2,
     exported: new Date().toISOString(),
     qrText: buildQrText(d).split(/\r?\n/),
     dossier: d,
-    documents: documents.map(docMeta),
+    documents: docs,
   };
-  return new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  return new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
 }
 
 // Consigne affichée juste avant une fenêtre de choix d'Android (voir setBeforePick)
@@ -202,7 +233,7 @@ async function saveToFolder(d, documents, getImages, choose) {
     const imgs = await getImages(doc.id);
     if (imgs?.image) await writeFile(docsDir, doc.file, imgs.image);
   }
-  await writeFile(dir, BACKUP_FILE_NAME, backupBlob(d, documents));
+  await writeFile(dir, BACKUP_FILE_NAME, await backupBlob(d, documents, getImages));
   const name = `${FOLDER_NAME}/${BACKUP_FILE_NAME}`;
   markBackup(d, documents, name);
   return { mode: 'folder', name, count: documents.length };
@@ -236,7 +267,7 @@ export async function saveBackupFile(d, { choose = false, folder = false, docume
     if (err?.name === 'AbortError') return null; // l'utilisateur a annulé
     /* dossier inaccessible : fichier unique ci-dessous */
   }
-  const blob = backupBlob(d, documents);
+  const blob = await backupBlob(d, documents, getImages);
   if (canWriteSameFile()) {
     try {
       let h = choose ? null : await getHandle('backupHandle');
@@ -301,7 +332,8 @@ export async function readBackupFolder() {
   const docsDir = await dir.getDirectoryHandle('documents').catch(() => null);
   for (const meta of metas) {
     try {
-      const blob = await (await docsDir.getFileHandle(meta.file)).getFile();
+      // Photo intégrée au fichier (version 2) ; sinon fichier du dossier documents/
+      const blob = meta.data ? await base64ToBlob(meta.data, meta.mime) : await (await docsDir.getFileHandle(meta.file)).getFile();
       items.push({ meta, blob });
     } catch {
       /* image absente : on continue avec les autres */
@@ -316,7 +348,7 @@ export const canOpenFile = () => typeof window !== 'undefined' && 'showOpenFileP
 /**
  * Choisir et relire un fichier de sauvegarde (Chrome 132+). Ce fichier devient
  * celui des sauvegardes suivantes : il sera RÉÉCRIT, sans créer de copie « (1) ».
- * @returns {Promise<object|null>} le dossier, ou null si l'utilisateur a annulé
+ * @returns {Promise<{dossier, items, hasPhotos, missing}|null>} null si l'utilisateur a annulé
  */
 export async function openBackupFile() {
   let h;
@@ -331,12 +363,37 @@ export async function openBackupFile() {
     if (err?.name === 'AbortError') return null;
     throw err;
   }
-  const dossier = await importDossierFile(await h.getFile());
+  const backup = await importBackupFile(await h.getFile());
   if (!(await getHandle('backupDir'))) await setHandle('backupHandle', h);
-  return dossier;
+  return backup;
 }
 
-/** Lit un fichier .json choisi par l'utilisateur. */
+/**
+ * Lit un fichier de sauvegarde complet : la fiche ET les photos qu'il contient.
+ * @returns {Promise<{dossier: object, items: Array<{meta, blob}>, hasPhotos: boolean, missing: number}>}
+ *   hasPhotos = le fichier contient des photos (version 2) : elles remplacent celles de l'appareil
+ */
+export async function importBackupFile(file) {
+  let data = null;
+  try {
+    data = JSON.parse(await file.text());
+  } catch {
+    /* pas du JSON : même message ci-dessous */
+  }
+  if (data?.format !== FILE_FORMAT || !data.dossier) throw new Error(t('import.notBackup'));
+  const withData = (Array.isArray(data.documents) ? data.documents : []).filter((m) => m.data);
+  const items = [];
+  for (const meta of withData) {
+    try {
+      items.push({ meta, blob: await base64ToBlob(meta.data, meta.mime) });
+    } catch {
+      /* photo illisible : on continue avec les autres */
+    }
+  }
+  return { dossier: normalizeDossier(data.dossier), items, hasPhotos: withData.length > 0, missing: withData.length - items.length };
+}
+
+/** Lit un fichier .json choisi par l'utilisateur (la fiche seulement). */
 export async function importDossierFile(file) {
   let data = null;
   try {

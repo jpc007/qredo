@@ -88,10 +88,47 @@ function todayIso() {
 }
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-/** Nom de fichier lisible dans le dossier : 2024-04-02_XRAY_k3j9.jpg */
-function fileNameFor(doc) {
-  return `${doc.date || doc.added.slice(0, 10)}_${doc.type}_${doc.id.slice(-4)}.jpg`;
+// Nom des photos : QREDO_photo_001_RX_2024-04-02.jpg
+// - « QREDO_photo » : on les repère d'un coup d'œil parmi les photos du téléphone ;
+// - numéro attribué à la création, jamais réutilisé ni changé ;
+// - type et date : on sait ce que c'est sans ouvrir le fichier.
+const COUNTER_KEY = 'qredo.docCounter';
+const TYPE_CODE = {
+  XRAY: 'RX',
+  CT_MRI: 'SCANNER-IRM',
+  ECG: 'ECG',
+  BLOOD_TEST: 'ANALYSE',
+  REPORT: 'RAPPORT',
+  PRESCRIPTION: 'ORDONNANCE',
+  BLOOD_CARD: 'GROUPE-SANGUIN',
+  VACCINATION: 'VACCINS',
+  INSURANCE: 'ASSURANCE',
+  OTHER: 'AUTRE',
+};
+function nextNumber(list) {
+  const used = Math.max(0, ...list.map((d) => d.num || 0), Number(localStorage.getItem(COUNTER_KEY)) || 0);
+  localStorage.setItem(COUNTER_KEY, String(used + 1));
+  return used + 1;
 }
+function fileNameFor(doc) {
+  const num = String(doc.num || 0).padStart(3, '0');
+  return `QREDO_photo_${num}_${TYPE_CODE[doc.type] || 'AUTRE'}_${doc.date || doc.added.slice(0, 10)}.jpg`;
+}
+
+// Documents créés avant la numérotation : on leur donne un numéro (du plus ancien au plus récent)
+(function numberOldDocuments() {
+  try {
+    const list = listDocuments();
+    if (!list.some((d) => !d.num)) return;
+    for (const d of [...list].sort((a, b) => String(a.added).localeCompare(String(b.added)))) {
+      if (!d.num) d.num = nextNumber(list);
+      d.file = fileNameFor(d);
+    }
+    localStorage.setItem(LIST_KEY, JSON.stringify(list));
+  } catch {
+    /* mémoire indisponible : rien à faire */
+  }
+})();
 
 /**
  * Ajoute un document à partir d'une image (photo, fichier, ou image recadrée).
@@ -103,8 +140,10 @@ export async function addDocument(source, info = {}) {
   const image = await toJpeg(img, MAX_SIDE, 0.85);
   const thumb = await toJpeg(img, THUMB_SIDE, 0.7);
   if (source instanceof Blob) img.close?.();
+  const list = listDocuments();
   const doc = {
     id: newId(),
+    num: nextNumber(list),
     type: DOC_TYPES.includes(info.type) ? info.type : 'OTHER',
     date: info.date || todayIso(),
     note: info.note || '',
@@ -114,7 +153,7 @@ export async function addDocument(source, info = {}) {
   };
   doc.file = fileNameFor(doc);
   await idbPut('docs', doc.id, { image: image.blob, thumb: thumb.blob });
-  saveList([doc, ...listDocuments()]);
+  saveList([doc, ...list]);
   return doc;
 }
 
@@ -153,7 +192,10 @@ export async function replaceAllDocuments(items) {
       continue; // image illisible : on passe aux suivantes
     }
     const doc = { ...meta, id: meta.id || newId(), type: DOC_TYPES.includes(meta.type) ? meta.type : 'OTHER' };
-    doc.file = meta.file || fileNameFor(doc);
+    delete doc.data; // l'image elle-même ne va pas dans la liste
+    delete doc.mime;
+    if (!doc.num) doc.num = nextNumber(list);
+    doc.file = fileNameFor(doc);
     await idbPut('docs', doc.id, { image: blob, thumb: thumb.blob });
     list.push(doc);
   }

@@ -102,6 +102,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.2.0 | **Liseré latéral** de raccourcis (icônes des rubriques, bulle + vibration en glissant, ≤ 14 % de la largeur, taille adaptée à l'écran) ; **rubriques repliables** avec résumé (« ✓ 3 » / « vide ») ; **cadenas** 🔒 (dossier en lecture seule, texte lisible) ; **date sécurisée** (flèches = vrai appui seulement, date verrouillée « ✏️ Modifier », « ↶ Annuler ») ; titres plus visibles (3 déc. 2026) |
 | 1.2.1 | **Cadrage des documents** : après la photo, 4 coins proposés sur les bords détectés (détecteur léger maison, quelques ms, sans bibliothèque), réglables au doigt avec loupe ; image redressée, option « contraste renforcé » ; « garder la photo entière » (3 déc. 2026) |
 | 1.2.2 | Suite à l'incident du Dr Bodson (données effacées par « Effacer les données de navigation » de Chrome) : **bandeau « fiche vide → restaurer »** au démarrage ; **consigne avant la fenêtre d'Android** (toucher le fichier existant → « Remplacer », ou choisir Documents) ; **restauration par fichier retenu** pour les sauvegardes suivantes (plus de copie « (1) ») ; **avertissement Chrome** dans l'appli et le mode d'emploi (3 déc. 2026) |
+| 1.3.0 | **Fichier maître v2** : `QREDO-sauvegarde.json` contient la fiche ET les photos (copie exacte des JPEG en base64, sans perte) → une restauration remet tout automatiquement ; photos nommées **`QREDO_photo_001_RX_2024-04-02.jpg`** (numéro fixe, type, date) ; anciennes sauvegardes toujours lisibles (3 déc. 2026) |
 
 ---
 

@@ -135,6 +135,8 @@ complet dépasse la limite de lisibilité (900 octets). Le patient de test Dupon
 
 ## 📋 À faire (POC)
 
+- [ ] **Dossier PDF complet** (idée du 3/12, Dr Bodson/utilisateur) : générer depuis le fichier maître JSON un PDF reprenant toutes les rubriques + toutes les photos (QREDO_photo_00X), à envoyer par e-mail à un médecin (hospitalisation) ou à imprimer (dossier papier). Point 7 du cahier des charges.
+
 - [ ] **Mode d’emploi** : ajouter les chapitres des v1.1–1.2 (documents médicaux + cadrage, dossier QREDO, liseré latéral, rubriques repliables, cadenas, date à flèches) et refaire les captures (`tools/manual/capture-screenshots.mjs`). La v1.2.2 n’y a ajouté que l’avertissement Chrome, la consigne « Remplacer » et la FAQ « fiche vide ».
 - [ ] **Publication GitHub Pages** : échecs intermittents « No artifacts named github-pages » (30/11 et 3/12) → mettre à jour `upload-pages-artifact` / `deploy-pages` dans `.github/workflows/pages.yml`.
 

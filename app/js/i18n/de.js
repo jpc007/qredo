@@ -447,14 +447,14 @@ export default {
   'insurancetype.OTHER': 'Andere',
   // Documents médicaux (photos)
   'docs.title': '📁 Meine medizinischen Dokumente',
-  'docs.hint': 'Röntgenbilder, EKG, Laborwerte, Berichte… Die Fotos bleiben auf diesem Telefon: Sie kommen nicht in den QR-Code.',
+  'docs.hint': 'Röntgenbilder, EKG, Laborwerte, Berichte… Die Fotos bleiben auf diesem Telefon und in Ihrer Sicherung 💾: Sie kommen nicht in den QR-Code.',
   'docs.photo': '📷 Dokument fotografieren',
   'docs.import': '🖼️ Bild importieren',
   'docs.empty': 'Noch keine Dokumente.',
   'docs.folderSave': '📁 In einem QREDO-Ordner sichern (Akte + Dokumente)',
   'docs.folderRestore': '📂 Aus einem QREDO-Ordner wiederherstellen',
   'docs.folderSet': '✓ Sicherung: QREDO-Ordner gewählt. Die Taste 💾 speichert dort Akte und Fotos.',
-  'docs.folderNone': 'Damit Ihre Fotos nicht verloren gehen, sichern Sie sie in einem QREDO-Ordner: Taste unten antippen, „Documents“ öffnen, dann „Diesen Ordner verwenden“ (Android lehnt das Hauptverzeichnis und Download ab).',
+  'docs.folderNone': 'Ihre Fotos sind in der Sicherung 💾 enthalten (Datei QREDO-sauvegarde.json). Der QREDO-Ordner speichert zusätzlich jedes Foto als eigene Datei (QREDO_photo_001…): „Documents“ öffnen, dann „Diesen Ordner verwenden“.',
   'docs.folderUnsupported': 'Dieser Browser kann keinen Ordner speichern: Die Fotos bleiben in der App. Nutzen Sie ein aktuelles Chrome zum Sichern.',
   'docs.folderNotFound': 'Keine QREDO-Sicherung in diesem Ordner. Wählen Sie den QREDO-Ordner (oder den übergeordneten).',
   'docs.editTitle': 'Medizinisches Dokument',
@@ -523,4 +523,8 @@ export default {
   'savehint.file': 'Android öffnet das Fenster „Speichern“. Wenn QREDO-sauvegarde.json im Ordner schon existiert, TIPPEN SIE AUF DIESE DATEI in der Liste und bestätigen Sie „Ersetzen“. Sonst erstellt Android eine Kopie „(1)“ und Sie haben zwei verschiedene Sicherungen.',
   'savehint.folder': 'Android öffnet die Ordnerauswahl. Öffnen Sie „Documents“ und tippen Sie auf „Diesen Ordner verwenden“: QREDO erstellt (oder findet) dort seinen Ordner QREDO. Android lehnt das Hauptverzeichnis und den Ordner Download ab.',
   'transfer.chromeWarning': '⚠️ In Chrome löscht „Browserdaten löschen“ mit dem Kästchen <strong>Cookies und Websitedaten</strong> auch Ihre QREDO-Akte. Entfernen Sie dieses Häkchen oder halten Sie eine aktuelle Sicherung bereit.',
+  // Sauvegarde avec photos (fichier maître v2)
+  'save.doneWithPhotos': '💾 Gesichert in „{name}“: Akte + {count} Foto(s)',
+  'save.inProgress': 'Sicherung läuft (Akte + Fotos)…',
+  'import.doneWithPhotos': 'Akte wiederhergestellt ✅: Akte + {count} Foto(s)',
 };

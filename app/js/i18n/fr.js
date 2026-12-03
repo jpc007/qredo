@@ -448,14 +448,14 @@ export default {
   'insurancetype.OTHER': 'Autre',
   // Documents médicaux (photos)
   'docs.title': '📁 Mes documents médicaux',
-  'docs.hint': 'Radiographies, ECG, analyses, comptes rendus… Les photos restent sur ce téléphone : elles ne vont pas dans le QR code.',
+  'docs.hint': 'Radiographies, ECG, analyses, comptes rendus… Les photos restent sur ce téléphone et dans votre sauvegarde 💾 : elles ne vont pas dans le QR code.',
   'docs.photo': '📷 Photographier un document',
   'docs.import': '🖼️ Importer une image',
   'docs.empty': 'Aucun document pour l’instant.',
   'docs.folderSave': '📁 Enregistrer dans un dossier QREDO (fiche + documents)',
   'docs.folderRestore': '📂 Restaurer depuis un dossier QREDO',
   'docs.folderSet': '✓ Sauvegarde : dossier QREDO choisi. Le bouton 💾 y enregistre la fiche et les photos.',
-  'docs.folderNone': 'Pour ne pas perdre vos photos, enregistrez-les dans un dossier QREDO : touchez le bouton ci-dessous, ouvrez « Documents », puis « Utiliser ce dossier » (Android refuse la racine et Download).',
+  'docs.folderNone': 'Vos photos sont comprises dans la sauvegarde 💾 (fichier QREDO-sauvegarde.json). Le dossier QREDO garde en plus chaque photo en fichier séparé (QREDO_photo_001…) : ouvrez « Documents », puis « Utiliser ce dossier ».',
   'docs.folderUnsupported': 'Ce navigateur ne sait pas enregistrer un dossier : les photos restent dans l’appli. Utilisez Chrome à jour pour les sauvegarder.',
   'docs.folderNotFound': 'Aucune sauvegarde QREDO dans ce dossier. Choisissez le dossier QREDO (ou celui qui le contient).',
   'docs.editTitle': 'Document médical',
@@ -524,4 +524,8 @@ export default {
   'savehint.file': 'Android va ouvrir la fenêtre « Enregistrer ». Si QREDO-sauvegarde.json existe déjà dans le dossier, TOUCHEZ CE FICHIER dans la liste puis confirmez « Remplacer ». Sinon Android crée une copie « (1) » et vous aurez deux sauvegardes différentes.',
   'savehint.folder': 'Android va ouvrir le choix d’un dossier. Ouvrez « Documents », puis touchez « Utiliser ce dossier » : QREDO y crée (ou retrouve) son dossier QREDO. Android refuse la racine du téléphone et le dossier Download.',
   'transfer.chromeWarning': '⚠️ Dans Chrome, « Effacer les données de navigation » avec la case <strong>Cookies et données des sites</strong> efface aussi votre fiche QREDO. Décochez cette case, ou gardez une sauvegarde à jour.',
+  // Sauvegarde avec photos (fichier maître v2)
+  'save.doneWithPhotos': '💾 Sauvegardé dans « {name} » : fiche + {count} photo(s)',
+  'save.inProgress': 'Sauvegarde en cours (fiche + photos)…',
+  'import.doneWithPhotos': 'Dossier restauré ✅ : fiche + {count} photo(s)',
 };

@@ -446,14 +446,14 @@ export default {
   'insurancetype.OTHER': 'Andere',
   // Documents médicaux (photos)
   'docs.title': '📁 Mijn medische documenten',
-  'docs.hint': 'Röntgenfoto’s, ECG’s, labo-uitslagen, verslagen… De foto’s blijven op deze telefoon: ze gaan niet in de QR-code.',
+  'docs.hint': 'Röntgenfoto’s, ECG’s, labo-uitslagen, verslagen… De foto’s blijven op deze telefoon en in uw back-up 💾: ze gaan niet in de QR-code.',
   'docs.photo': '📷 Een document fotograferen',
   'docs.import': '🖼️ Een afbeelding importeren',
   'docs.empty': 'Nog geen documenten.',
   'docs.folderSave': '📁 Opslaan in een QREDO-map (dossier + documenten)',
   'docs.folderRestore': '📂 Herstellen uit een QREDO-map',
   'docs.folderSet': '✓ Back-up: QREDO-map gekozen. De knop 💾 slaat daar het dossier en de foto’s op.',
-  'docs.folderNone': 'Om uw foto’s niet te verliezen, slaat u ze op in een QREDO-map: tik op de knop hieronder, open “Documents” en dan “Deze map gebruiken” (Android weigert de hoofdmap en Download).',
+  'docs.folderNone': 'Uw foto’s zitten in de back-up 💾 (bestand QREDO-sauvegarde.json). De QREDO-map bewaart daarnaast elke foto als apart bestand (QREDO_photo_001…): open “Documents” en dan “Deze map gebruiken”.',
   'docs.folderUnsupported': 'Deze browser kan geen map opslaan: de foto’s blijven in de app. Gebruik een recente Chrome om ze te back-uppen.',
   'docs.folderNotFound': 'Geen QREDO-back-up in deze map. Kies de QREDO-map (of de map waarin ze staat).',
   'docs.editTitle': 'Medisch document',
@@ -522,4 +522,8 @@ export default {
   'savehint.file': 'Android opent het venster “Opslaan”. Als QREDO-sauvegarde.json al in de map staat, TIK OP DAT BESTAND in de lijst en bevestig “Vervangen”. Anders maakt Android een kopie “(1)” en hebt u twee verschillende back-ups.',
   'savehint.folder': 'Android opent een mapkeuze. Open “Documents” en tik op “Deze map gebruiken”: QREDO maakt (of vindt) daar zijn map QREDO. Android weigert de hoofdmap van de telefoon en de map Download.',
   'transfer.chromeWarning': '⚠️ In Chrome wist “Browsegegevens wissen” met het vakje <strong>Cookies en sitegegevens</strong> ook uw QREDO-dossier. Vink dat vakje uit, of houd een recente back-up bij.',
+  // Sauvegarde avec photos (fichier maître v2)
+  'save.doneWithPhotos': '💾 Opgeslagen in “{name}”: dossier + {count} foto(’s)',
+  'save.inProgress': 'Bezig met opslaan (dossier + foto’s)…',
+  'import.doneWithPhotos': 'Dossier hersteld ✅: dossier + {count} foto(’s)',
 };
