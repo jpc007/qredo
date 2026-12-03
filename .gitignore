@@ -10,6 +10,9 @@ qredo-*.png
 app/data/medicaments-be.json
 app/data/medicaments-be-codes.json
 
+# Fichiers source Orphanet téléchargés (~50 Mo par langue) : seule la liste compacte app/data/orpha/ est gardée
+tools/orpha/source/
+
 # Document de tiers (cahier des charges du Dr Bodson) : reste sur ce PC
 MinimumlRequierement/
 

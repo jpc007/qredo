@@ -45,7 +45,9 @@ export function emptyDossier() {
     implantsOther: '',
     conditions: [],
     conditionsOther: '',
-    rareDisease: '', // maladie rare (texte libre)
+    rareDisease: '', // maladie rare (texte libre ou nom Orphanet)
+    rareOrpha: '', // code ORPHA si la maladie est reconnue (ex. 558 = syndrome de Marfan)
+    rareOrphaName: '', // nom anglais officiel Orphanet (pour le QR)
     pregnancy: '', // grossesse en cours (texte libre)
     meds: [], // [{ name, dose }]
     bloodGroup: '',
@@ -307,7 +309,12 @@ export function buildQrText(d, ascii = true) {
   add('CONDITION', conditions.join('; '));
 
   // Maladie rare et grossesse en cours (textes libres) : juste après les maladies
-  add('RARE DISEASE', up(d.rareDisease));
+  // Maladie reconnue par Orphanet : nom anglais officiel + code ORPHA (le médecin retrouve la fiche)
+  if (d.rareOrpha) {
+    let name = up(d.rareOrphaName || d.rareDisease).replace(/[()]/g, '');
+    if (name.length > 60) name = name.slice(0, 57).replace(/\s+\S*$/, '') + '...';
+    add('RARE DISEASE', `${name} (ORPHA:${d.rareOrpha})`);
+  } else add('RARE DISEASE', up(d.rareDisease));
   add('PREGNANCY', up(d.pregnancy));
 
   // Handicap
@@ -519,9 +526,15 @@ export function parseQrText(text) {
         d.gpPhone = g[2] || '';
         break;
       }
-      case 'RARE DISEASE':
-        d.rareDisease = v.trim();
+      case 'RARE DISEASE': {
+        const r = v.trim().match(/^(.*?)\s*\(ORPHA:(\d+)\)$/);
+        d.rareDisease = r ? r[1] : v.trim();
+        if (r) {
+          d.rareOrpha = r[2];
+          d.rareOrphaName = r[1];
+        }
         break;
+      }
       case 'PREGNANCY':
         d.pregnancy = v.trim();
         break;

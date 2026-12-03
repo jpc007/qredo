@@ -98,7 +98,7 @@ function filledCount(s) {
   if (s.key === 'docs') return s.card.querySelectorAll('.doc-thumb').length;
   let n = 0;
   for (const el of s.body.querySelectorAll('input, select, textarea')) {
-    if (el.closest('.dspin')) continue; // les cases internes du sélecteur de date
+    if (el.closest('.dspin') || el.hasAttribute('data-no-count')) continue; // cases internes (date, code ORPHA…)
     if (el.type === 'checkbox') n += el.checked ? 1 : 0;
     else if (el.type === 'file' || el.type === 'button') continue;
     else if (String(el.value || '').trim()) n++;

@@ -172,10 +172,23 @@
 
         <section class="card">
           <h2 data-i18n="rare.title">🧬 Maladie rare</h2>
+          <!-- Code ORPHA et nom anglais officiel (pour le QR), remplis par ui/rare-disease.js -->
+          <input data-field="rareOrpha" type="hidden" data-no-count />
+          <input data-field="rareOrphaName" type="hidden" data-no-count />
           <label
             ><span data-i18n="rare.label">Nom de la maladie rare</span>
-            <input data-field="rareDisease" type="text" maxlength="120" data-i18n-placeholder="rare.placeholder" />
+            <input
+              data-field="rareDisease"
+              type="text"
+              maxlength="120"
+              list="dl-orpha"
+              autocomplete="off"
+              data-i18n-placeholder="rare.placeholder"
+            />
           </label>
+          <datalist id="dl-orpha"></datalist>
+          <p id="rare-status" class="rare-status" aria-live="polite"></p>
+          <p id="rare-source" class="hint hint--source"></p>
         </section>
 
         <section class="card">

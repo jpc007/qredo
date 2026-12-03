@@ -1483,3 +1483,9 @@ html[dir='rtl'] #overlay-scan { direction: ltr; }
 
 /* Chinois : un peu plus d'interligne pour les idéogrammes */
 html[lang='zh'] body { line-height: 1.55; }
+
+/* Maladie rare reconnue par Orphanet (ui/rare-disease.js) */
+.rare-status { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+.rare-status:empty { display: none; }
+.rare-status__ok { color: var(--ok); font-weight: 700; }
+.rare-status a { color: #1565c0; font-weight: 600; }
