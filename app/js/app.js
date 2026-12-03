@@ -9,18 +9,21 @@ import { buildQrText, byteLength, BYTE_TARGET, emptyDossier, isQredoText, parseQ
 import { makeQr, qrInfo, renderQrToCanvas } from './core/qr-render.js';
 import {
   clearDossier,
-  dossierFingerprint,
+  backupFingerprint,
   downloadBlob,
   importDossierFile,
   lastBackup,
   loadDossier,
   normalizeDossier,
+  readBackupFolder,
   requestPersistentStorage,
   saveBackupFile,
   saveDossier,
   today,
 } from './core/storage.js';
 import { SAMPLES } from './data/sample-dossier.js';
+import { clearDocuments, getDocumentImages, listDocuments, onDocumentsChange, replaceAllDocuments } from './core/documents.js';
+import { setupDocuments } from './ui/documents.js';
 import { addMedRow, fillForm, readForm, refreshMedRows, setupForm } from './ui/form.js';
 import { setupMedCamera } from './ui/med-camera.js';
 import { drugDbMeta, loadDrugDb } from './core/drug-db.js';
@@ -33,7 +36,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.0.8';
+export const APP_VERSION = '1.1.0';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -74,7 +77,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => (el.hidden = true), 3500);
 }
 
-const hasData = (d) => !!(d.lastName || d.firstName || d.allergies.length || d.meds.length);
+const hasData = (d) => !!(d.lastName || d.firstName || d.allergies.length || d.meds.length || listDocuments().length);
 
 // ---------------------------------------------------------------------
 // Mise à jour du QR code et des statistiques
@@ -159,7 +162,7 @@ function backupInfo() {
 }
 function backupUpToDate() {
   const b = lastBackup();
-  return !!b && b.fp === dossierFingerprint(state);
+  return !!b && b.fp === backupFingerprint(state, listDocuments());
 }
 
 let persistAsked = false;
@@ -330,14 +333,46 @@ $('file-image').addEventListener('change', async (e) => {
  * Écrit le dossier dans le fichier de sauvegarde UNIQUE (réécrit à chaque fois).
  * @returns {Promise<{mode, name}|null>} null si l'utilisateur a annulé
  */
-async function backupToFile(opts) {
+async function backupToFile(opts = {}) {
   onFormChange.flush();
-  const res = await saveBackupFile(state, opts);
+  let res;
+  try {
+    res = await saveBackupFile(state, { ...opts, documents: listDocuments(), getImages: getDocumentImages });
+  } catch {
+    toast(t('docs.error'));
+    return null;
+  }
   if (!res) return null;
   renderUpdatedBanner();
-  toast(t(res.mode === 'file' ? 'save.doneFile' : 'save.done', { name: res.name }));
+  if (res.mode === 'folder') toast(t('save.doneFolder', { name: res.name, count: res.count }));
+  else if (listDocuments().length) toast(t('docs.notInFile')); // fichier unique : sans les photos
+  else toast(t(res.mode === 'file' ? 'save.doneFile' : 'save.done', { name: res.name }));
   return res;
 }
+
+// Restauration complète depuis un dossier QREDO (fiche + photos)
+async function restoreFromFolder() {
+  if (hasData(state) && !confirm(t('docs.confirmRestore'))) return;
+  let res;
+  try {
+    res = await readBackupFolder();
+  } catch (err) {
+    toast(err.message || t('docs.error'));
+    return;
+  }
+  if (!res) return;
+  toast(t('docs.processing'));
+  loadIntoForm(res.dossier);
+  await replaceAllDocuments(res.items);
+  toast(t(res.missing ? 'docs.restoredMissing' : 'docs.restored', { count: res.items.length, missing: res.missing }));
+}
+
+setupDocuments({
+  toast,
+  onSaveFolder: () => backupToFile({ folder: true }),
+  onRestoreFolder: restoreFromFolder,
+});
+onDocumentsChange(() => renderUpdatedBanner()); // "sauvegarde à jour / modifiée depuis"
 $('btn-export').addEventListener('click', () => backupToFile());
 $('btn-save').addEventListener('click', () => backupToFile());
 $('btn-backup-where').addEventListener('click', () => backupToFile({ choose: true }));
@@ -383,6 +418,7 @@ $('btn-sample').addEventListener('click', () => {
 $('btn-clear').addEventListener('click', () => {
   if (!confirm(t('demo.confirmClear'))) return;
   clearDossier();
+  clearDocuments();
   loadIntoForm(emptyDossier());
 });
 
@@ -555,7 +591,7 @@ function armBackTrap() {
 function closeOpenOverlay() {
   const ov = [...document.querySelectorAll('.overlay')].find((o) => !o.hidden);
   if (!ov) return false;
-  (ov.querySelector('#btn-scan-close, #btn-medscan-close') || ov).click();
+  (ov.querySelector('#btn-scan-close, #btn-medscan-close, #btn-doc-close') || ov).click();
   return true;
 }
 

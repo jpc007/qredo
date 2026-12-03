@@ -338,6 +338,36 @@
             />
           </label>
         </section>
+
+        <!-- ============ DOCUMENTS MÉDICAUX (photos, hors QR code) ============ -->
+        <section id="docs-card" class="card">
+          <h2 data-i18n="docs.title">📁 Mes documents médicaux</h2>
+          <p class="hint" data-i18n="docs.hint">
+            Radiographies, ECG, analyses, comptes rendus… Les photos restent sur ce téléphone : elles ne vont pas
+            dans le QR code.
+          </p>
+          <div class="btn-row">
+            <button id="btn-doc-photo" class="btn btn--primary" type="button" data-i18n="docs.photo">
+              📷 Photographier un document
+            </button>
+            <button id="btn-doc-import" class="btn" type="button" data-i18n="docs.import">🖼️ Importer une image</button>
+          </div>
+          <input id="doc-file-camera" type="file" accept="image/*" capture="environment" hidden />
+          <input id="doc-file-import" type="file" accept="image/*" hidden />
+          <p id="doc-empty" class="hint" data-i18n="docs.empty">Aucun document pour l’instant.</p>
+          <div id="doc-list" class="doc-list"></div>
+          <div class="doc-folder">
+            <p id="doc-folder-info" class="hint"></p>
+            <div class="btn-col">
+              <button id="btn-doc-folder-save" class="btn" type="button" data-i18n="docs.folderSave">
+                📁 Enregistrer dans un dossier QREDO (fiche + documents)
+              </button>
+              <button id="btn-doc-folder-restore" class="btn" type="button" data-i18n="docs.folderRestore">
+                📂 Restaurer depuis un dossier QREDO
+              </button>
+            </div>
+          </div>
+        </section>
       </form>
 
       <!-- ========================= PANNEAU QR ========================= -->
@@ -539,6 +569,39 @@
         <button id="btn-exit-stay" class="btn" type="button" data-i18n="exit.stay">Rester dans QREDO</button>
       </div>
     </dialog>
+
+    <!-- ================= FICHE D'UN DOCUMENT (type, date, note) ================= -->
+    <dialog id="dlg-doc" class="dialog" aria-labelledby="dlg-doc-title">
+      <h2 id="dlg-doc-title" data-i18n="docs.editTitle">Document médical</h2>
+      <img id="doc-preview" class="doc-preview" alt="" />
+      <label
+        ><span data-i18n="docs.type">Type de document</span>
+        <select id="doc-type"></select>
+      </label>
+      <div class="field" role="group" aria-labelledby="lbl-doc-date">
+        <span id="lbl-doc-date" data-i18n="docs.date">Date du document</span>
+        <input id="doc-date" type="hidden" />
+      </div>
+      <label
+        ><span data-i18n="docs.note">Note (facultative)</span>
+        <input id="doc-note" type="text" maxlength="120" data-i18n-placeholder="docs.notePlaceholder" />
+      </label>
+      <div class="dialog__actions">
+        <button id="btn-doc-save" class="btn btn--primary" type="button" data-i18n="docs.save">✓ Enregistrer</button>
+        <button id="btn-doc-cancel" class="btn" type="button" data-i18n="common.cancel">Annuler</button>
+      </div>
+    </dialog>
+
+    <!-- ===================== DOCUMENT EN PLEIN ÉCRAN ===================== -->
+    <div id="overlay-doc" class="overlay overlay--dark overlay-doc" hidden>
+      <div class="doc-view"><img id="doc-view-img" alt="" /></div>
+      <p id="doc-view-title" class="doc-view__title"></p>
+      <div class="btn-row doc-view__bar">
+        <button id="btn-doc-edit" class="btn btn--light" type="button" data-i18n="docs.edit">✏️ Modifier</button>
+        <button id="btn-doc-delete" class="btn btn--light" type="button" data-i18n="docs.delete">🗑️ Supprimer</button>
+        <button id="btn-doc-close" class="btn btn--light" type="button" data-i18n="common.close">Fermer</button>
+      </div>
+    </div>
 
     <!-- Message temporaire -->
     <div id="toast" class="toast" role="status" hidden></div>

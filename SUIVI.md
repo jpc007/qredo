@@ -97,6 +97,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.0.6 | **Date de mise à jour UTC**, personne de confiance, handicap, hospitalisation, vaccins, assurances |
 | 1.0.7 | **Fichier de sauvegarde unique** `QREDO-sauvegarde.json` réécrit à chaque sauvegarde (Android : dossier Download / Téléchargements, sans droits admin), bouton 💾, question **« Quitter QREDO ? »** au bouton Retour, mémoire du navigateur protégée contre l'effacement automatique (3 déc. 2026) |
 | 1.0.8 | **Date de naissance à flèches** ▲/▼ (jour, mois, année) au lieu du calendrier du téléphone : départ en 1960, appui maintenu = défilement rapide, jour et année tapables, âge affiché (3 déc. 2026) |
+| 1.1.0 | **Mes documents médicaux** : photographier (appareil photo du téléphone) ou importer radios, ECG, analyses… ; type, date, note ; vignettes, plein écran avec zoom ; photos réduites (2000 px, ~100–600 Ko) gardées dans l'appli (IndexedDB) ; **dossier QREDO** sur le téléphone (fiche + `documents/*.jpg`) pour sauvegarder et **restaurer** (3 déc. 2026). Étape suivante : détection du cadre + coins réglables |
 
 ---
 

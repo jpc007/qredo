@@ -1041,3 +1041,103 @@ select:focus {
     margin-top: 4mm;
   }
 }
+
+/* ------------------- Documents médicaux (photos) ------------------- */
+.doc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.doc-thumb {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.doc-thumb img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #1d2433;
+}
+.doc-thumb__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.doc-thumb small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.doc-folder {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.doc-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  background: #1d2433;
+}
+.doc-preview:not([src]) {
+  display: none;
+}
+#dlg-doc label,
+#dlg-doc .field {
+  margin-bottom: 10px;
+}
+#dlg-doc select,
+#dlg-doc input[type='text'] {
+  width: 100%;
+}
+
+/* Plein écran : image ajustée ; double appui = taille réelle (défilement) */
+.overlay-doc {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: env(safe-area-inset-top) 0 calc(12px + env(safe-area-inset-bottom));
+}
+.doc-view {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.doc-view img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  touch-action: manipulation;
+}
+.overlay-doc.is-zoomed .doc-view {
+  display: block;
+}
+.overlay-doc.is-zoomed .doc-view img {
+  max-width: none;
+  max-height: none;
+}
+.doc-view__title {
+  margin: 0;
+  padding: 0 16px;
+  color: #eee;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.doc-view__bar {
+  justify-content: center;
+}

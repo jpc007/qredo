@@ -8,6 +8,8 @@
 
 import { buildQrText, emptyDossier, medToEn } from './qr-text.js';
 import { t } from '../i18n/i18n.js';
+import { idbGet, idbPut } from './idb.js';
+import { documentsSignature } from './documents.js';
 
 const STORAGE_KEY = 'qredo.dossier.v1';
 const FILE_FORMAT = 'QREDO-DOSSIER';
@@ -97,50 +99,99 @@ export function lastBackup() {
 }
 
 // ---------------------------------------------------------------------
-// Fichier de sauvegarde UNIQUE
-// Chrome Android (version 132 et plus) et Chrome / Edge sur ordinateur :
-// l'utilisateur choisit UNE fois l'emplacement (ex. Documents ou Download,
-// dans la mémoire partagée du téléphone, sans droits administrateur) ;
-// ensuite chaque sauvegarde RÉÉCRIT ce même fichier.
-// Autres navigateurs : téléchargement classique (dossier Download).
+// Sauvegarde sur le téléphone, sans droits administrateur
+// 1. DOSSIER "QREDO" (Chrome Android 132+, Chrome / Edge ordinateur) :
+//      QREDO/QREDO-sauvegarde.json   la fiche + la liste des documents
+//      QREDO/documents/*.jpg         les photos (radios, ECG…)
+//    Choisi une fois (ex. dans Documents) ; ensuite réécrit à chaque fois.
+// 2. Sinon FICHIER UNIQUE QREDO-sauvegarde.json (sans les photos).
+// 3. Sinon téléchargement classique (dossier Download).
 // ---------------------------------------------------------------------
 export const canWriteSameFile = () => typeof window !== 'undefined' && 'showSaveFilePicker' in window;
+export const canUseFolder = () => typeof window !== 'undefined' && 'showDirectoryPicker' in window;
+export const FOLDER_NAME = 'QREDO';
 
-/** Contenu du fichier : le dossier complet + le texte du QR (lisible par un humain). */
-function backupBlob(d) {
+/** Ce qu'on garde d'un document dans le fichier (pas l'image elle-même). */
+const docMeta = ({ id, type, date, note, file, w, h, added }) => ({ id, type, date, note, file, w, h, added });
+
+/** Contenu du fichier : le dossier complet + le texte du QR (lisible) + la liste des documents. */
+function backupBlob(d, documents = []) {
   const payload = {
     format: FILE_FORMAT,
     version: 1,
     exported: new Date().toISOString(),
     qrText: buildQrText(d).split(/\r?\n/),
     dossier: d,
+    documents: documents.map(docMeta),
   };
   return new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
 }
 
-// Petit coffre IndexedDB : garde le "lien" vers le fichier choisi
-function idb(mode, fn) {
-  return new Promise((resolve, reject) => {
-    const open = indexedDB.open('qredo', 1);
-    open.onupgradeneeded = () => open.result.createObjectStore('kv');
-    open.onerror = () => reject(open.error);
-    open.onsuccess = () => {
-      const tx = open.result.transaction('kv', mode);
-      const req = fn(tx.objectStore('kv'));
-      tx.oncomplete = () => resolve(req?.result);
-      tx.onerror = () => reject(tx.error);
-    };
-  });
-}
-const getBackupHandle = () => idb('readonly', (st) => st.get('backupHandle')).catch(() => null);
-const setBackupHandle = (h) => idb('readwrite', (st) => st.put(h, 'backupHandle')).catch(() => {});
+// "Liens" vers le fichier ou le dossier choisi, gardés dans la base interne
+const getHandle = (key) => idbGet('kv', key).catch(() => null);
+const setHandle = (key, h) => idbPut('kv', key, h).catch(() => {});
 
-function markBackup(d, name) {
+/** Empreinte fiche + documents : la sauvegarde est-elle à jour ? */
+export function backupFingerprint(d, documents = []) {
+  return `${dossierFingerprint(d)}#${documentsSignature(documents)}`;
+}
+
+function markBackup(d, documents, name) {
   try {
-    localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: new Date().toISOString(), fp: dossierFingerprint(d), name }));
+    localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: new Date().toISOString(), fp: backupFingerprint(d, documents), name }));
   } catch {
     /* mémoire indisponible : le fichier est quand même créé */
   }
+}
+
+/** Autorisation d'écrire (Chrome la redemande d'une séance à l'autre). Doit suivre un clic. */
+async function ensurePermission(h) {
+  if ((await h.queryPermission({ mode: 'readwrite' })) === 'granted') return true;
+  return (await h.requestPermission({ mode: 'readwrite' })) === 'granted';
+}
+
+async function writeFile(dir, name, blob) {
+  const fh = await dir.getFileHandle(name, { create: true });
+  const w = await fh.createWritable(); // remplace tout le contenu
+  await w.write(blob);
+  await w.close();
+}
+
+/** Le dossier QREDO choisi (ou à choisir). Si l'utilisateur choisit "Documents", on y crée "QREDO". */
+async function qredoFolder(choose) {
+  let dir = choose ? null : await getHandle('backupDir');
+  if (dir && !(await ensurePermission(dir))) dir = null;
+  if (!dir) {
+    const picked = await window.showDirectoryPicker({ id: 'qredo', mode: 'readwrite', startIn: 'documents' });
+    dir = picked.name === FOLDER_NAME ? picked : await picked.getDirectoryHandle(FOLDER_NAME, { create: true });
+    await setHandle('backupDir', dir);
+  }
+  return dir;
+}
+
+/** Un dossier QREDO a-t-il déjà été choisi ? (sans rien demander) */
+export async function hasBackupFolder() {
+  return canUseFolder() && !!(await getHandle('backupDir'));
+}
+
+async function saveToFolder(d, documents, getImages, choose) {
+  const dir = await qredoFolder(choose);
+  const docsDir = await dir.getDirectoryHandle('documents', { create: true });
+  for (const doc of documents) {
+    // Les images ne changent jamais : on n'écrit que celles qui manquent
+    try {
+      await docsDir.getFileHandle(doc.file);
+      continue;
+    } catch {
+      /* absente : on l'écrit */
+    }
+    const imgs = await getImages(doc.id);
+    if (imgs?.image) await writeFile(docsDir, doc.file, imgs.image);
+  }
+  await writeFile(dir, BACKUP_FILE_NAME, backupBlob(d, documents));
+  const name = `${FOLDER_NAME}/${BACKUP_FILE_NAME}`;
+  markBackup(d, documents, name);
+  return { mode: 'folder', name, count: documents.length };
 }
 
 async function pickBackupFile() {
@@ -149,32 +200,39 @@ async function pickBackupFile() {
     startIn: 'documents',
     types: [{ description: 'QREDO', accept: { 'application/json': ['.json'] } }],
   });
-  await setBackupHandle(h);
+  await setHandle('backupHandle', h);
   return h;
 }
 
 /**
- * Enregistre le dossier dans le fichier de sauvegarde unique.
- * À appeler depuis un clic (le navigateur l'exige pour choisir / autoriser le fichier).
+ * Enregistre la sauvegarde : dans le dossier QREDO s'il est choisi (ou si folder=true),
+ * sinon dans le fichier unique. À appeler depuis un clic.
  * @param {object} d dossier
- * @param {{choose?: boolean}} opts choose = choisir un autre emplacement
- * @returns {Promise<{mode: 'file'|'download', name: string}|null>} null = annulé par l'utilisateur
+ * @param {{choose?: boolean, folder?: boolean, documents?: object[], getImages?: Function}} opts
+ *   choose = choisir un autre emplacement ; folder = utiliser / créer le dossier QREDO
+ * @returns {Promise<{mode: 'folder'|'file'|'download', name: string, count?: number}|null>} null = annulé
  */
-export async function saveBackupFile(d, { choose = false } = {}) {
-  const blob = backupBlob(d);
+export async function saveBackupFile(d, { choose = false, folder = false, documents = [], getImages } = {}) {
+  try {
+    if (canUseFolder() && (folder || (await getHandle('backupDir')))) {
+      return await saveToFolder(d, documents, getImages, choose || (folder && !(await getHandle('backupDir'))));
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError') return null; // l'utilisateur a annulé
+    /* dossier inaccessible : fichier unique ci-dessous */
+  }
+  const blob = backupBlob(d, documents);
   if (canWriteSameFile()) {
     try {
-      let h = choose ? null : await getBackupHandle();
-      if (h && (await h.queryPermission({ mode: 'readwrite' })) !== 'granted') {
-        if ((await h.requestPermission({ mode: 'readwrite' })) !== 'granted') h = null;
-      }
+      let h = choose ? null : await getHandle('backupHandle');
+      if (h && !(await ensurePermission(h))) h = null;
       for (let attempt = 0; attempt < 2; attempt++) {
         if (!h) h = await pickBackupFile();
         try {
-          const w = await h.createWritable(); // remplace tout le contenu du fichier
+          const w = await h.createWritable();
           await w.write(blob);
           await w.close();
-          markBackup(d, h.name);
+          markBackup(d, documents, h.name);
           return { mode: 'file', name: h.name };
         } catch (err) {
           if (err?.name === 'AbortError') throw err;
@@ -182,13 +240,60 @@ export async function saveBackupFile(d, { choose = false } = {}) {
         }
       }
     } catch (err) {
-      if (err?.name === 'AbortError') return null; // l'utilisateur a annulé
+      if (err?.name === 'AbortError') return null;
       /* autre problème : téléchargement classique ci-dessous */
     }
   }
   downloadBlob(blob, BACKUP_FILE_NAME);
-  markBackup(d, BACKUP_FILE_NAME);
+  markBackup(d, documents, BACKUP_FILE_NAME);
   return { mode: 'download', name: BACKUP_FILE_NAME };
+}
+
+/**
+ * Relit un dossier QREDO (nouveau téléphone, données effacées…).
+ * L'utilisateur peut choisir le dossier QREDO lui-même ou celui qui le contient.
+ * @returns {Promise<{dossier: object, items: Array<{meta, blob}>, missing: number}|null>} null = annulé
+ */
+export async function readBackupFolder() {
+  let picked;
+  try {
+    picked = await window.showDirectoryPicker({ id: 'qredo', mode: 'readwrite', startIn: 'documents' });
+  } catch (err) {
+    if (err?.name === 'AbortError') return null;
+    throw err;
+  }
+  let dir = picked;
+  let fileHandle;
+  try {
+    fileHandle = await dir.getFileHandle(BACKUP_FILE_NAME);
+  } catch {
+    try {
+      dir = await picked.getDirectoryHandle(FOLDER_NAME);
+      fileHandle = await dir.getFileHandle(BACKUP_FILE_NAME);
+    } catch {
+      throw new Error(t('docs.folderNotFound'));
+    }
+  }
+  let data = null;
+  try {
+    data = JSON.parse(await (await fileHandle.getFile()).text());
+  } catch {
+    /* fichier illisible : message ci-dessous */
+  }
+  if (data?.format !== FILE_FORMAT || !data.dossier) throw new Error(t('import.notBackup'));
+  const metas = Array.isArray(data.documents) ? data.documents : [];
+  const items = [];
+  const docsDir = await dir.getDirectoryHandle('documents').catch(() => null);
+  for (const meta of metas) {
+    try {
+      const blob = await (await docsDir.getFileHandle(meta.file)).getFile();
+      items.push({ meta, blob });
+    } catch {
+      /* image absente : on continue avec les autres */
+    }
+  }
+  await setHandle('backupDir', dir); // les prochaines sauvegardes iront dans ce dossier
+  return { dossier: normalizeDossier(data.dossier), items, missing: metas.length - items.length };
 }
 
 /** Lit un fichier .json choisi par l'utilisateur. */
