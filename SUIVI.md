@@ -40,9 +40,9 @@ tester, mais **pas pour durer** : on va passer **bientôt sur un serveur réel**
 | Application (code) | `app/` – HTML / CSS / JavaScript, sans compilation |
 | Base médicaments (génération) | `tools/sam/build-drug-db.py` (exécuté par GitHub Actions) |
 | Publication | `.github/workflows/pages.yml` (à chaque envoi + chaque lundi 04:00 UTC) |
-| Mode d'emploi FR (22 p.) | `documentation/QREDO-Mode-emploi.pdf` / `.docx` |
+| Modes d'emploi FR / EN / NL (29 p.) | `documentation/QREDO-Mode-emploi-FR.pdf` (et `-EN`, `-NL`, + `.docx`) |
 | Guide installation iPhone (4 p.) | `documentation/QREDO-Installation-iPhone.pdf` / `.docx` |
-| Génération des documents | `tools/manual/` (captures, Word, export PDF par Word) |
+| Génération des documents | `tools/manual/` : `capture-emulator.mjs` (captures sur l'émulateur Android `Louisia_Demo`), `content/<langue>.mjs` (texte), `build-manual-ml.mjs` (Word), `export-pdf.ps1` (PDF) |
 | Mémo des tâches | `TODO.md` |
 | Cahier des charges du Dr Bodson | `MinimumlRequierement/` – **sur le PC uniquement**, volontairement **hors dépôt** (document de tiers) : à sauvegarder à part |
 
@@ -112,6 +112,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.6.1 | Seconde langue **redemandée** quand on revient sur l'arabe ou le chinois depuis une langue à lettres latines (choix précédent présélectionné) ; pas entre arabe et chinois (3 déc. 2026) |
 | 1.7.0 | Deux rubriques repliables entre Maladies et Handicap : **🧬 Maladie rare** et **🤰 Grossesse en cours** (texte libre chacune) ; lignes QR `RARE DISEASE:` et `PREGNANCY:` juste après `CONDITION:`, relues à l'import ; 9 langues (3 déc. 2026) |
 | 1.8.0 | **Maladie rare reliée à Orphanet** : liste officielle intégrée (7 968 maladies actives, noms + synonymes en FR/EN/DE/NL/IT/PT/ES, CC BY 4.0), recherche **sans connexion** dans la langue des noms médicaux ; maladie reconnue → QR `RARE DISEASE: MARFAN SYNDROME (ORPHA:558)` (nom anglais officiel + code ORPHA, seulement si reconnue) ; lien vers la fiche Orphanet (conduite à tenir en urgence). Liste régénérée par `tools/orpha/build-orpha-db.py` (≈ 1 fois par an) (3 déc. 2026) |
+| 1.8.1 | Base interne (IndexedDB) libérée quand une autre page en a besoin (évitait un blocage de la sauvegarde) ; traduction automatique du navigateur désactivée. **Modes d'emploi FR / EN / NL** (Word + PDF, 29 p.) avec captures réelles sur émulateur Android (`tools/manual/capture-emulator.mjs`, `build-manual-ml.mjs`, `content/*.mjs`) (3 déc. 2026) |
 
 ---
 

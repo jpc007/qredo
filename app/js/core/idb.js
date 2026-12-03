@@ -21,7 +21,16 @@ function openDb() {
         if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
         if (!db.objectStoreNames.contains('docs')) db.createObjectStore('docs');
       };
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        const db = req.result;
+        // Une autre page (nouvelle version de QREDO, autre onglet…) doit modifier ou supprimer
+        // la base : on la libère tout de suite, sinon elle resterait bloquée indéfiniment.
+        db.onversionchange = () => {
+          db.close();
+          dbPromise = null;
+        };
+        resolve(db);
+      };
       req.onerror = () => reject(req.error);
     });
     dbPromise.catch(() => (dbPromise = null)); // nouvel essai la prochaine fois
