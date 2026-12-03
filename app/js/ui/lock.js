@@ -11,6 +11,14 @@
 import { onLanguageChange, t } from '../i18n/i18n.js';
 
 const KEY = 'qredo.locked';
+// Icônes dessinées (identiques sur tous les téléphones, contrairement aux emojis 🔒 🔓)
+const SHACKLE_CLOSED = 'M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3';
+const SHACKLE_OPEN = 'M7.5 10.5V7.5a4.5 4.5 0 0 1 8.7-1.6';
+const lockIcon = (closed) =>
+  `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">` +
+  `<path d="${closed ? SHACKLE_CLOSED : SHACKLE_OPEN}" fill="none" stroke="#9aa5b1" stroke-width="2.6" stroke-linecap="round"/>` +
+  `<rect x="4.5" y="10.5" width="15" height="11" rx="2.6" fill="#f9a825"/>` +
+  `<circle cx="12" cy="15.3" r="1.8" fill="#6d4c41"/><rect x="11.15" y="15.5" width="1.7" height="3.3" rx=".8" fill="#6d4c41"/></svg>`;
 const $ = (id) => document.getElementById(id);
 
 /**
@@ -40,7 +48,7 @@ export function setupLock({ form, toast }) {
 
   function render() {
     document.body.classList.toggle('is-locked', locked);
-    btn.textContent = locked ? '🔒' : '🔓';
+    btn.innerHTML = lockIcon(locked);
     btn.setAttribute('aria-pressed', String(locked));
     const label = t(locked ? 'lock.unlock' : 'lock.lock');
     btn.title = label;

@@ -42,7 +42,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.3.2';
+export const APP_VERSION = '1.4.0';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -562,6 +562,8 @@ if (!state.updated) state.updated = utcStamp();
 fillForm(form, state);
 refresh();
 window.addEventListener('resize', debounce(refresh, 200));
+// Police intégrée chargée : on redessine (fond d'écran) avec elle
+document.fonts?.ready.then(() => refresh());
 
 // Rubriques repliables + liseré latéral de raccourcis, puis cadenas (lecture seule)
 const panelCard = (key) => document.querySelector(`#panel h2[data-i18n="${key}"]`)?.closest('.card');

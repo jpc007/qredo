@@ -105,6 +105,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.3.0 | **Fichier maître v2** : `QREDO-sauvegarde.json` contient la fiche ET les photos (copie exacte des JPEG en base64, sans perte) → une restauration remet tout automatiquement ; photos nommées **`QREDO_photo_001_RX_2024-04-02.jpg`** (numéro fixe, type, date) ; anciennes sauvegardes toujours lisibles (3 déc. 2026) |
 | 1.3.1 | Maladies : « Cirrhose du foie » → **« Cirrhose »** (remarque du Dr Bodson) ; QR `CIRRHOSIS` ; anciens dossiers et anciens QR convertis automatiquement (3 déc. 2026) |
 | 1.3.2 | Bouton de sauvegarde : **la disquette seule** (plus de texte « Sauvegarder », qui débordait sur le titre), bouton carré comme le cadenas (3 déc. 2026) |
+| 1.4.0 | **Police intégrée Roboto** (OFL, 72 Ko, hors ligne) : même dessin et même taille de texte sur tous les téléphones (le Samsung prenait SamsungOne, plus large) ; **disquette et cadenas dessinés en SVG** (identiques partout, au lieu des emojis de chaque marque). Point de retour : étiquette Git `v1.3.2` (3 déc. 2026) |
 
 ---
 

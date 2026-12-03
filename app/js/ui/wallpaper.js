@@ -47,7 +47,7 @@ export function renderWallpaper(qr, { w, h }, updated) {
   c.width = w;
   c.height = h;
   const ctx = c.getContext('2d');
-  const font = (weight, px) => `${weight} ${Math.round(px)}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  const font = (weight, px) => `${weight} ${Math.round(px)}px "QREDO Roboto", Roboto, -apple-system, "Segoe UI", system-ui, sans-serif`;
 
   // Fond sombre (bon contraste avec le carré blanc du QR)
   const g = ctx.createLinearGradient(0, 0, 0, h);
