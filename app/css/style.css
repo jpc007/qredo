@@ -317,6 +317,85 @@ label small {
   font-weight: 400;
 }
 
+/* Champ sans <label> (groupe de boutons) : même apparence qu'un label */
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Sélecteur de date à flèches : ▲ / valeur / ▼ pour jour, mois, année */
+.dspin {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.5fr;
+  gap: 8px;
+  max-width: 340px;
+}
+.dspin__col {
+  display: grid;
+  gap: 4px;
+  justify-items: stretch;
+  text-align: center;
+}
+.dspin__arrow {
+  min-height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #f8f9fc;
+  color: var(--red);
+  font-size: 1.1rem;
+  cursor: pointer;
+  touch-action: manipulation; /* pas de zoom au double appui */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.dspin__arrow:active {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+.dspin .dspin__value {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dspin__label {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.dspin__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+}
+.dspin__age {
+  color: var(--ink);
+  font-weight: 600;
+}
+.dspin__clear {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 input[type='text'],
 input[type='tel'],
 input[type='date'],

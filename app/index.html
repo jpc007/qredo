@@ -84,7 +84,11 @@
               ><span data-i18n="identity.sex">Sexe</span>
               <select data-field="sex" id="sel-sex"></select>
             </label>
-            <label><span data-i18n="identity.dob">Date de naissance</span><input data-field="dob" type="date" /></label>
+            <!-- Date de naissance : sélecteur à flèches (ui/date-spinner.js), valeur dans le champ caché -->
+            <div class="field" role="group" aria-labelledby="lbl-dob">
+              <span id="lbl-dob" data-i18n="identity.dob">Date de naissance</span>
+              <input data-field="dob" type="hidden" />
+            </div>
           </div>
           <label
             ><span data-i18n="identity.address">Adresse</span>

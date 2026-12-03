@@ -9,6 +9,7 @@
 // de langue, seul le texte change ; valeurs et cases cochées restent.
 // =====================================================================
 
+import { setupDateSpinner } from './date-spinner.js';
 import {
   ALLERGENS,
   BLOOD_GROUPS,
@@ -70,6 +71,9 @@ function buildChecks(container, codes, group, prefix) {
 
 /** Prépare listes déroulantes, cases à cocher et suggestions. */
 export function setupForm(form, onChange) {
+  // Date de naissance : flèches jour / mois / année (au lieu du calendrier du téléphone)
+  setupDateSpinner($('[data-field="dob"]', form), { showAge: true });
+
   fillSelect($('#sel-sex'), null, SEXES, 'sex');
 
   const blood = $('#sel-blood');
@@ -365,6 +369,7 @@ export function fillForm(form, d) {
     const v = d[el.dataset.field];
     if (el.type === 'checkbox') el.checked = !!v;
     else el.value = v ?? '';
+    el.dispatchEvent(new Event('qredo:sync')); // sélecteurs (date à flèches) : réafficher
   }
   for (const el of $$('[data-group]', form)) {
     el.checked = (d[el.dataset.group] || []).includes(el.value);
