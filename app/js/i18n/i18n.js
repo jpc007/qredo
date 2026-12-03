@@ -1,5 +1,5 @@
 // =====================================================================
-// QREDO - Traduction de l'interface (8 langues, dont l'arabe)
+// QREDO - Traduction de l'interface (9 langues, dont l'arabe et le chinois)
 // ---------------------------------------------------------------------
 // Toutes les traductions sont écrites DANS l'application (js/i18n/*.js) :
 // aucun service en ligne, rien n'est téléchargé, tout marche hors ligne.
@@ -33,6 +33,7 @@ import it from './it.js';
 import pt from './pt.js';
 import es from './es.js';
 import ar from './ar.js';
+import zh from './zh.js';
 
 export const LANGUAGES = [
   { code: 'fr', name: 'Français', locale: 'fr-BE' },
@@ -44,13 +45,15 @@ export const LANGUAGES = [
   { code: 'es', name: 'Español', locale: 'es-ES' },
   // Arabe : écrit de droite à gauche ; chiffres occidentaux (0-9) pour les dates et les doses
   { code: 'ar', name: 'العربية', locale: 'ar-u-nu-latn', dir: 'rtl' },
+  // Chinois simplifié : police chinoise du téléphone (une police complète pèserait plusieurs Mo)
+  { code: 'zh', name: '中文', locale: 'zh-CN' },
 ];
 
 /** Langues possibles pour les noms médicaux (celles des médecins et pharmacies en Belgique, + anglais). */
 export const MED_LANGUAGES = ['fr', 'nl', 'de', 'en'];
 const MED_STORAGE_KEY = 'qredo.medLang';
 
-const DICTIONARIES = { fr, en, de, nl, it, pt, es, ar };
+const DICTIONARIES = { fr, en, de, nl, it, pt, es, ar, zh };
 const REFERENCE = 'fr'; // langue de référence (textes complets)
 const DEFAULT_LANGUAGE = 'en'; // si la langue du téléphone n'est pas proposée
 const STORAGE_KEY = 'qredo.lang';
@@ -123,10 +126,25 @@ export function hasChosenMedLanguage() {
   return !!savedMedLanguage();
 }
 
-/** Langue des noms médicaux : celle de l'interface si FR/NL/DE/EN, sinon le choix du patient (français par défaut). */
+/**
+ * Langue du PAYS proposée par défaut : la première des langues du téléphone qui
+ * soit FR / NL / DE / EN (ex. téléphone en chinois avec « nl-BE » en 2e langue
+ * -> néerlandais), sinon le français (Belgique).
+ */
+export function suggestedMedLanguage() {
+  const nav = globalThis.navigator;
+  const wanted = nav?.languages?.length ? nav.languages : [nav?.language];
+  for (const tag of wanted) {
+    const code = String(tag ?? '').slice(0, 2).toLowerCase();
+    if (MED_LANGUAGES.includes(code)) return code;
+  }
+  return 'fr';
+}
+
+/** Langue des noms médicaux : celle de l'interface si FR/NL/DE/EN, sinon le choix du patient (langue du pays par défaut). */
 export function getMedLanguage() {
   if (!needsMedLanguage()) return current;
-  return savedMedLanguage() || 'fr';
+  return savedMedLanguage() || suggestedMedLanguage();
 }
 
 export function setMedLanguage(code) {

@@ -19,6 +19,7 @@ import {
   onLanguageChange,
   setLanguage,
   setMedLanguage,
+  suggestedMedLanguage,
 } from '../i18n/i18n.js';
 
 const nameOf = (code) => LANGUAGES.find((l) => l.code === code).name;
@@ -125,16 +126,17 @@ export function setupLanguageMenu() {
   askMedLanguageOnce(); // première visite avec un téléphone en arabe, en italien…
 }
 
-/** Question posée UNE fois : « Dans quelle langue connaissez-vous vos médicaments ? » (français proposé). */
+/** Question posée UNE fois : « Dans quelle langue connaissez-vous vos médicaments ? » (langue du pays proposée). */
 function askMedLanguageOnce() {
   if (!needsMedLanguage() || hasChosenMedLanguage()) return;
   const dlg = $('dlg-medlang');
   const box = $('medlang-choices');
   box.innerHTML = '';
+  const proposed = suggestedMedLanguage();
   for (const code of MED_LANGUAGES) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `btn${code === 'fr' ? ' btn--primary' : ''}`;
+    b.className = `btn${code === proposed ? ' btn--primary' : ''}`;
     b.lang = code;
     b.textContent = nameOf(code);
     b.addEventListener('click', () => {
@@ -143,7 +145,7 @@ function askMedLanguageOnce() {
     });
     box.append(b);
   }
-  dlg.oncancel = () => setMedLanguage('fr'); // fermé sans choisir : français
+  dlg.oncancel = () => setMedLanguage(proposed); // fermé sans choisir : langue proposée
   applyTranslations(dlg);
   dlg.showModal();
 }

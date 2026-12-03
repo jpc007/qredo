@@ -1428,7 +1428,8 @@ body.is-locked .form :disabled { pointer-events: none; }
 
 /* Consigne « lettres latines » : affichée seulement en interface arabe */
 .latin-hint { display: none; }
-html[lang='ar'] .latin-hint { display: block; }
+html[lang='ar'] .latin-hint,
+html[lang='zh'] .latin-hint { display: block; }
 /* Champ contenant des lettres non latines (ui/latin-guard.js) */
 .form .is-nonlatin {
   border-color: var(--red) !important;
@@ -1479,3 +1480,6 @@ html[dir='rtl'] body.has-rail .fab { right: auto; left: calc(var(--rail-w, 0px) 
 html[dir='rtl'] .crop-overlay,
 html[dir='rtl'] #overlay-medscan,
 html[dir='rtl'] #overlay-scan { direction: ltr; }
+
+/* Chinois : un peu plus d'interligne pour les idéogrammes */
+html[lang='zh'] body { line-height: 1.55; }

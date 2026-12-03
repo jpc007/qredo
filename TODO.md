@@ -135,6 +135,7 @@ complet dépasse la limite de lisibilité (900 octets). Le patient de test Dupon
 
 ## 📋 À faire (POC)
 
+- [ ] **Relecture du chinois** (`app/js/i18n/zh.js`) par un sinophone du milieu médical : directives anticipées, DNR, personne de confiance, « molécule », AINS, morphiniques, valve de dérivation, BPCO, démence (痴呆 / 失智症), mutualité / rapatriement, sigles de vaccins (VRS, RRO) ; libellés Android/Chrome chinois à vérifier sur un vrai téléphone.
 - [ ] **Relecture de l'arabe** (`app/js/i18n/ar.js`) par un arabophone du milieu médical. Termes à vérifier en priorité : cirrhose (تشمّع / تليّف الكبد), AVC ancien (جلطة / سكتة دماغية), maladie coronaire, BPCO, drépanocytose, myasthénie, DAI, valve de dérivation, morphiniques, fruits de mer, pontage, stomie, trachéotomie, directives anticipées / DNR, mutualité, zona ; libellés Android/Chrome arabes (« Utiliser ce dossier », « Remplacer », « Effacer les données de navigation »…).
 - [ ] **Noms des médicaments en NL / DE** : la base SAM n'est extraite qu'en français (`Name/Fr` dans `tools/sam/build-drug-db.py`) ; ajouter `Name/Nl`, `Name/De` si la seconde langue NL / DE doit aussi changer les suggestions de médicaments (les noms de marque sont le plus souvent identiques).
 

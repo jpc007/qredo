@@ -12,8 +12,9 @@
 
 import { t } from '../i18n/i18n.js';
 
-// Arabe (+ formes de présentation), hébreu, syriaque, cyrillique, grec, idéogrammes CJK, coréen
-const NON_LATIN = /[Ͱ-ϿЀ-ԯ֐-ࣿיִ-﷿ﹰ-﻿぀-ヿ㐀-鿿가-힯]/;
+// Arabe (+ formes de présentation), hébreu, syriaque, cyrillique, grec, idéogrammes CJK, coréen,
+// ponctuation chinoise et caractères pleine largeur (，。：１２３) d'un clavier chinois
+const NON_LATIN = /[\u0370-\u03FF\u0400-\u052F\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF\u3000-\u30FF\u3400-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/;
 const TEXT_FIELD = 'input[type="text"], input[type="tel"], input:not([type]), textarea';
 
 /**
