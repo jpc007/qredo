@@ -497,7 +497,7 @@ export default {
   'lock.unlock': 'Déverrouiller pour modifier',
   'lock.lockedToast': '🔒 Dossier verrouillé : rien ne peut être modifié par erreur',
   'lock.unlockedToast': '🔓 Dossier déverrouillé : vous pouvez modifier',
-  'lock.hint': 'Dossier verrouillé : touchez 🔒 en haut pour modifier',
+  'lock.hint': '🔒 Dossier verrouillé. Pour modifier, touchez le cadenas en haut, à côté de QREDO.',
   'lock.banner': '🔒 Dossier verrouillé : touchez le cadenas en haut pour modifier.',
   'date.edit': '✏️ Modifier',
   'date.done': '✓ OK',

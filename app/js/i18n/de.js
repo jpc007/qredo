@@ -496,7 +496,7 @@ export default {
   'lock.unlock': 'Entsperren zum Ändern',
   'lock.lockedToast': '🔒 Akte gesperrt: nichts kann versehentlich geändert werden',
   'lock.unlockedToast': '🔓 Akte entsperrt: Sie können ändern',
-  'lock.hint': 'Akte gesperrt: oben auf 🔒 tippen, um zu ändern',
+  'lock.hint': '🔒 Akte gesperrt. Zum Ändern oben auf das Schloss neben QREDO tippen.',
   'lock.banner': '🔒 Akte gesperrt: oben auf das Schloss tippen, um zu ändern.',
   'date.edit': '✏️ Ändern',
   'date.done': '✓ OK',

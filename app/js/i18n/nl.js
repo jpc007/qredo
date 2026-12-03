@@ -495,7 +495,7 @@ export default {
   'lock.unlock': 'Ontgrendelen om te wijzigen',
   'lock.lockedToast': '🔒 Dossier vergrendeld: niets kan per ongeluk gewijzigd worden',
   'lock.unlockedToast': '🔓 Dossier ontgrendeld: u kunt wijzigen',
-  'lock.hint': 'Dossier vergrendeld: tik bovenaan op 🔒 om te wijzigen',
+  'lock.hint': '🔒 Dossier vergrendeld. Tik om te wijzigen bovenaan op het slotje naast QREDO.',
   'lock.banner': '🔒 Dossier vergrendeld: tik bovenaan op het slotje om te wijzigen.',
   'date.edit': '✏️ Wijzigen',
   'date.done': '✓ OK',

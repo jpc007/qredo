@@ -493,7 +493,7 @@ export default {
   'lock.unlock': 'Unlock to edit',
   'lock.lockedToast': '🔒 Record locked: nothing can be changed by mistake',
   'lock.unlockedToast': '🔓 Record unlocked: you can edit',
-  'lock.hint': 'Record locked: tap 🔒 at the top to edit',
+  'lock.hint': '🔒 Record locked. To edit, tap the padlock at the top, next to QREDO.',
   'lock.banner': '🔒 Record locked: tap the padlock at the top to edit.',
   'date.edit': '✏️ Edit',
   'date.done': '✓ OK',

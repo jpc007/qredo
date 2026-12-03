@@ -495,7 +495,7 @@ export default {
   'lock.unlock': 'Desbloquear para modificar',
   'lock.lockedToast': '🔒 Ficha bloqueada: nada puede modificarse por error',
   'lock.unlockedToast': '🔓 Ficha desbloqueada: puede modificar',
-  'lock.hint': 'Ficha bloqueada: toque 🔒 arriba para modificar',
+  'lock.hint': '🔒 Ficha bloqueada. Para modificar, toque el candado arriba, junto a QREDO.',
   'lock.banner': '🔒 Ficha bloqueada: toque el candado arriba para modificar.',
   'date.edit': '✏️ Modificar',
   'date.done': '✓ OK',

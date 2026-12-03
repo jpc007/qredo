@@ -77,20 +77,28 @@ export function setupLock({ form, toast }) {
     });
   }).observe(form, { childList: true, subtree: true });
 
-  // Appui sur un champ verrouillé : on explique comment déverrouiller (pas plus d'une fois toutes les 4 s)
-  let lastHint = 0;
-  form.addEventListener(
-    'click',
-    (e) => {
-      if (!locked || e.target.closest('.card__head, .doc-thumb, .sections-all')) return;
-      if (!e.target.closest('label, .row, .dspin-wrap, .check, .btn')) return;
-      if (Date.now() - lastHint > 4000) {
-        lastHint = Date.now();
-        toast(t('lock.hint'));
-      }
-    },
-    true,
-  );
+  // Appui sur un champ alors que le dossier est verrouillé : on attire l'attention sur le cadenas.
+  // TAPER ≠ FAIRE DÉFILER : on écoute l'événement « click », que le navigateur n'envoie QUE pour
+  // un appui bref sans déplacement. Un glissé du doigt (faire monter / descendre la page) ne
+  // produit jamais de « click » : il ne déclenche donc jamais ce rappel.
+  // (Les champs désactivés laissent passer l'appui à leur cadre grâce au CSS pointer-events.)
+  const FIELD = 'label, .row, .dspin-wrap, .field, .check, input, select, textarea, .btn';
+  let lastToast = 0;
+  form.addEventListener('click', (e) => {
+    if (!locked) return;
+    if (e.target.closest('.card__head, .doc-thumb, .doc-list, .sections-all, .hint')) return;
+    if (!e.target.closest(FIELD)) return;
+    // Le cadenas « appelle » : il pulse et s'entoure d'un halo, le téléphone vibre légèrement
+    btn.classList.remove('is-calling');
+    void btn.offsetWidth; // relance l'animation à chaque appui
+    btn.classList.add('is-calling');
+    navigator.vibrate?.(40);
+    if (Date.now() - lastToast > 2500) {
+      lastToast = Date.now();
+      toast(t('lock.hint'));
+    }
+  });
+  btn.addEventListener('animationend', () => btn.classList.remove('is-calling'));
 
   onLanguageChange(render);
   render();

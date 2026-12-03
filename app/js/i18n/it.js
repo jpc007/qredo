@@ -493,7 +493,7 @@ export default {
   'lock.unlock': 'Sblocca per modificare',
   'lock.lockedToast': '🔒 Scheda bloccata: niente può essere modificato per errore',
   'lock.unlockedToast': '🔓 Scheda sbloccata: puoi modificare',
-  'lock.hint': 'Scheda bloccata: tocca 🔒 in alto per modificare',
+  'lock.hint': '🔒 Scheda bloccata. Per modificare, tocca il lucchetto in alto, accanto a QREDO.',
   'lock.banner': '🔒 Scheda bloccata: tocca il lucchetto in alto per modificare.',
   'date.edit': '✏️ Modifica',
   'date.done': '✓ OK',
