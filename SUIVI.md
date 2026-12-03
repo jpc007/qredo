@@ -95,6 +95,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.0.3 | **Médecins spécialistes** |
 | 1.0.4 – 1.0.5 | Aide fond d'écran iPhone ; **opérations chirurgicales** |
 | 1.0.6 | **Date de mise à jour UTC**, personne de confiance, handicap, hospitalisation, vaccins, assurances |
+| 1.0.7 | **Fichier de sauvegarde unique** `QREDO-sauvegarde.json` réécrit à chaque sauvegarde (Android : dossier Download / Téléchargements, sans droits admin), bouton 💾, question **« Quitter QREDO ? »** au bouton Retour, mémoire du navigateur protégée contre l'effacement automatique (3 déc. 2026) |
 
 ---
 

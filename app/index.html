@@ -25,6 +25,19 @@
         <p data-i18n="app.tagline">Mon QR code médical d’urgence</p>
       </div>
       <button id="btn-install" class="btn btn--light" type="button" data-i18n="app.install" hidden>📲 Installer</button>
+      <!-- Sauvegarde dans un fichier (le dossier est déjà enregistré automatiquement sur l'appareil) -->
+      <button
+        id="btn-save"
+        class="topbar__save"
+        type="button"
+        data-i18n-title="save.hint"
+        data-i18n-aria-label="save.hint"
+        title="Créer un fichier de sauvegarde de mon dossier"
+        aria-label="Créer un fichier de sauvegarde de mon dossier"
+      >
+        <span aria-hidden="true">💾</span>
+        <span class="topbar__save-label" data-i18n="save.button">Sauvegarder</span>
+      </button>
       <!-- Menu "⋮" : choix de la langue -->
       <div class="menu">
         <button
@@ -422,6 +435,9 @@
             <button id="btn-export" class="btn" type="button" data-i18n="transfer.export">
               💾 Exporter mon dossier (fichier)
             </button>
+            <button id="btn-backup-where" class="btn" type="button" data-i18n="save.chooseFile">
+              📁 Choisir où enregistrer la sauvegarde
+            </button>
             <button id="btn-import" class="btn" type="button" data-i18n="transfer.import">
               📂 Importer un dossier (fichier)
             </button>
@@ -502,6 +518,23 @@
         </div>
       </div>
     </div>
+
+    <!-- =============== QUITTER (bouton Retour du téléphone) =============== -->
+    <dialog id="dlg-exit" class="dialog" aria-labelledby="dlg-exit-title">
+      <h2 id="dlg-exit-title" data-i18n="exit.title">Quitter QREDO ?</h2>
+      <p data-i18n="exit.text">
+        Vos informations sont déjà enregistrées automatiquement sur cet appareil. Pour ne rien perdre
+        (changement de téléphone, nettoyage du navigateur), gardez aussi un fichier de sauvegarde.
+      </p>
+      <p id="dlg-exit-backup" class="dialog__info"></p>
+      <div class="dialog__actions">
+        <button id="btn-exit-save" class="btn btn--primary" type="button" data-i18n="exit.save">
+          💾 Sauvegarder et quitter
+        </button>
+        <button id="btn-exit-quit" class="btn" type="button" data-i18n="exit.quit">Quitter sans fichier</button>
+        <button id="btn-exit-stay" class="btn" type="button" data-i18n="exit.stay">Rester dans QREDO</button>
+      </div>
+    </dialog>
 
     <!-- Message temporaire -->
     <div id="toast" class="toast" role="status" hidden></div>

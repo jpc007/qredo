@@ -9,11 +9,14 @@ import { buildQrText, byteLength, BYTE_TARGET, emptyDossier, isQredoText, parseQ
 import { makeQr, qrInfo, renderQrToCanvas } from './core/qr-render.js';
 import {
   clearDossier,
+  dossierFingerprint,
   downloadBlob,
-  exportDossierFile,
   importDossierFile,
+  lastBackup,
   loadDossier,
   normalizeDossier,
+  requestPersistentStorage,
+  saveBackupFile,
   saveDossier,
   today,
 } from './core/storage.js';
@@ -30,7 +33,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.0.6';
+export const APP_VERSION = '1.0.7';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -43,10 +46,23 @@ let currentQr = null; // le QR code courant
 // ---------------------------------------------------------------------
 function debounce(fn, ms) {
   let t;
-  return (...args) => {
-    clearTimeout(t);
-    t = setTimeout(() => fn(...args), ms);
+  let pending = null; // arguments de l'appel en attente
+  const run = () => {
+    const args = pending;
+    pending = null;
+    fn(...args);
   };
+  const debounced = (...args) => {
+    pending = args;
+    clearTimeout(t);
+    t = setTimeout(run, ms);
+  };
+  /** Exécute tout de suite l'appel en attente (ex. avant de quitter l'appli). */
+  debounced.flush = () => {
+    clearTimeout(t);
+    if (pending) run();
+  };
+  return debounced;
 }
 
 let toastTimer;
@@ -126,13 +142,37 @@ function renderUpdatedBanner() {
   const utc = document.createElement('small');
   utc.textContent = `${state.updated} · ${t(clockSource() === 'server' ? 'updated.server' : 'updated.device')}`;
   el.append('📅 ', title, when, document.createElement('br'), utc);
+  // Rassurer : le dossier est enregistré tout seul ; dire où en est le fichier de sauvegarde
+  const saved = document.createElement('span');
+  saved.className = 'saved-line';
+  saved.textContent = `✓ ${t('save.auto')} · ${backupInfo()}`;
+  el.append(saved);
 }
 
+/** "Dernière sauvegarde dans un fichier : …" (ou jamais / à jour). */
+function backupInfo() {
+  const b = lastBackup();
+  if (!b) return t('save.never');
+  const when = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(b.at));
+  const date = b.name ? `${b.name}, ${when}` : when;
+  return t(backupUpToDate() ? 'save.lastFileUpToDate' : 'save.lastFile', { date });
+}
+function backupUpToDate() {
+  const b = lastBackup();
+  return !!b && b.fp === dossierFingerprint(state);
+}
+
+let persistAsked = false;
 const onFormChange = debounce(() => {
   state = readForm(form);
   state.updated = utcStamp();
   saveDossier(state);
   refresh();
+  // Dès qu'il y a des données : demander que le navigateur ne les efface jamais
+  if (!persistAsked && hasData(state)) {
+    persistAsked = true;
+    requestPersistentStorage();
+  }
 }, 120);
 
 function loadIntoForm(d) {
@@ -286,7 +326,21 @@ $('file-image').addEventListener('change', async (e) => {
 // ---------------------------------------------------------------------
 // Fichier de sauvegarde, impression, démo
 // ---------------------------------------------------------------------
-$('btn-export').addEventListener('click', () => exportDossierFile(state));
+/**
+ * Écrit le dossier dans le fichier de sauvegarde UNIQUE (réécrit à chaque fois).
+ * @returns {Promise<{mode, name}|null>} null si l'utilisateur a annulé
+ */
+async function backupToFile(opts) {
+  onFormChange.flush();
+  const res = await saveBackupFile(state, opts);
+  if (!res) return null;
+  renderUpdatedBanner();
+  toast(t(res.mode === 'file' ? 'save.doneFile' : 'save.done', { name: res.name }));
+  return res;
+}
+$('btn-export').addEventListener('click', () => backupToFile());
+$('btn-save').addEventListener('click', () => backupToFile());
+$('btn-backup-where').addEventListener('click', () => backupToFile({ choose: true }));
 $('btn-import').addEventListener('click', () => $('file-import').click());
 $('file-import').addEventListener('change', async (e) => {
   const file = e.target.files[0];
@@ -468,3 +522,105 @@ onLanguageChange(() => {
   showDrugDbInfo();
   refresh(); // jauge, message d'erreur, aperçu du fond d'écran
 });
+
+// ---------------------------------------------------------------------
+// Ne rien perdre en quittant
+// - Le dossier est enregistré automatiquement sur l'appareil à chaque
+//   modification ; on force l'enregistrement quand l'appli passe en
+//   arrière-plan ou se ferme (sinon la toute dernière frappe pourrait
+//   manquer).
+// - Bouton "Retour" du téléphone : on ferme d'abord ce qui est ouvert
+//   (QR plein écran, scanner…), puis on propose de créer un fichier de
+//   sauvegarde avant de quitter.
+// ---------------------------------------------------------------------
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') onFormChange.flush();
+});
+window.addEventListener('pagehide', () => onFormChange.flush());
+
+if (hasData(state)) {
+  persistAsked = true;
+  requestPersistentStorage();
+}
+
+const exitDialog = $('dlg-exit');
+let leaving = false;
+
+/** Ajoute une étape dans l'historique : le prochain "Retour" reste dans QREDO. */
+function armBackTrap() {
+  if (!history.state?.qredoTrap) history.pushState({ qredoTrap: true }, '');
+}
+
+/** Ferme une fenêtre plein écran ouverte (QR, invitation, scanners). */
+function closeOpenOverlay() {
+  const ov = [...document.querySelectorAll('.overlay')].find((o) => !o.hidden);
+  if (!ov) return false;
+  (ov.querySelector('#btn-scan-close, #btn-medscan-close') || ov).click();
+  return true;
+}
+
+function leaveApp() {
+  if (history.state?.qredoTrap) {
+    // On retire d'abord l'étape ajoutée par QREDO, puis on recule vraiment
+    leaving = 'unwind';
+    history.back();
+    return;
+  }
+  leaving = true;
+  history.back();
+  // Appli installée : pas de page précédente, le prochain "Retour" ferme l'appli
+  setTimeout(() => {
+    leaving = false;
+    toast(t('exit.pressAgain'));
+  }, 400);
+}
+
+window.addEventListener('popstate', () => {
+  if (leaving === 'unwind') {
+    leaveApp();
+    return;
+  }
+  if (leaving) return;
+  if (exitDialog.open) {
+    exitDialog.close();
+    armBackTrap();
+    return;
+  }
+  if (closeOpenOverlay()) {
+    armBackTrap();
+    return;
+  }
+  onFormChange.flush();
+  // Rien à protéger, ou fichier de sauvegarde déjà à jour : on quitte sans rien demander
+  if (!hasData(state) || backupUpToDate()) {
+    leaveApp();
+    return;
+  }
+  $('dlg-exit-backup').textContent = backupInfo();
+  armBackTrap(); // un nouveau "Retour" pendant la question ferme la question, sans quitter
+  exitDialog.showModal();
+});
+
+$('btn-exit-save').addEventListener('click', async () => {
+  exitDialog.close();
+  const res = await backupToFile();
+  // Fichier réécrit : c'est fini, on quitte. Téléchargement (ancien navigateur) ou
+  // annulation : on reste, le temps que le fichier arrive ; "Retour" pour quitter.
+  if (res?.mode === 'file') leaveApp();
+  else armBackTrap();
+});
+$('btn-exit-quit').addEventListener('click', () => {
+  exitDialog.close();
+  leaveApp();
+});
+$('btn-exit-stay').addEventListener('click', () => {
+  exitDialog.close();
+  armBackTrap();
+});
+exitDialog.addEventListener('cancel', () => armBackTrap()); // touche Échap (ordinateur)
+
+// Retour sur la page depuis le cache du navigateur : on réarme
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) armBackTrap();
+});
+armBackTrap();
