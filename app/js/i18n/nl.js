@@ -526,4 +526,11 @@ export default {
   'save.doneWithPhotos': '💾 Opgeslagen in “{name}”: dossier + {count} foto(’s)',
   'save.inProgress': 'Bezig met opslaan (dossier + foto’s)…',
   'import.doneWithPhotos': 'Dossier hersteld ✅: dossier + {count} foto(’s)',
+  // Langue des noms médicaux (seconde langue), saisie en lettres latines
+  'medlang.title': '💊 Geneesmiddelen en lijsten in',
+  'medlang.question': 'In welke taal kent u uw geneesmiddelen en ziekten?',
+  'medlang.hint': 'De lijsten (allergieën, ziekten, operaties…) worden ook in deze taal getoond, die van uw arts en apotheek. De QR-code blijft in het Engels.',
+  'medlang.ok': 'Bevestigen',
+  'input.latinHint': 'Schrijf in Latijnse letters (zoals op uw identiteitskaart): elke hulpverlener moet de QR-code kunnen lezen.',
+  'input.latinOnly': '⚠️ Alleen Latijnse letters: deze tekst kan niet in de QR-code.',
 };

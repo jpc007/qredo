@@ -1,5 +1,5 @@
 // =====================================================================
-// QREDO - Traduction de l'interface (7 langues)
+// QREDO - Traduction de l'interface (8 langues, dont l'arabe)
 // ---------------------------------------------------------------------
 // Toutes les traductions sont écrites DANS l'application (js/i18n/*.js) :
 // aucun service en ligne, rien n'est téléchargé, tout marche hors ligne.
@@ -11,6 +11,18 @@
 //   data-i18n-html="cle"        -> texte avec mise en forme (<strong>, <em>)
 //   data-i18n-placeholder="cle" -> attribut placeholder
 //   (idem : -aria-label, -title, -alt, -content, -value)
+//   data-i18n-med="cle"         -> texte dans la LANGUE DES NOMS MÉDICAUX
+//                                  (caché si c'est la même que l'interface)
+//   data-i18n-med-value="cle"   -> attribut value dans cette langue (suggestions)
+//
+// DEUX LANGUES :
+// - la langue de l'INTERFACE (titres, boutons, messages), au choix ;
+// - la langue des NOMS MÉDICAUX : celle dans laquelle le patient connaît
+//   ses médicaments et ses maladies (son médecin, sa pharmacie : en
+//   Belgique, FR / NL / DE). Elle suit l'interface quand celle-ci est en
+//   FR, NL, DE ou EN ; sinon (arabe, italien, portugais, espagnol) le
+//   patient la choisit (français par défaut).
+// Ce que le patient TAPE reste toujours en lettres latines (QR en ASCII).
 // =====================================================================
 
 import fr from './fr.js';
@@ -20,6 +32,7 @@ import nl from './nl.js';
 import it from './it.js';
 import pt from './pt.js';
 import es from './es.js';
+import ar from './ar.js';
 
 export const LANGUAGES = [
   { code: 'fr', name: 'Français', locale: 'fr-BE' },
@@ -29,9 +42,15 @@ export const LANGUAGES = [
   { code: 'it', name: 'Italiano', locale: 'it-IT' },
   { code: 'pt', name: 'Português', locale: 'pt-PT' },
   { code: 'es', name: 'Español', locale: 'es-ES' },
+  // Arabe : écrit de droite à gauche ; chiffres occidentaux (0-9) pour les dates et les doses
+  { code: 'ar', name: 'العربية', locale: 'ar-u-nu-latn', dir: 'rtl' },
 ];
 
-const DICTIONARIES = { fr, en, de, nl, it, pt, es };
+/** Langues possibles pour les noms médicaux (celles des médecins et pharmacies en Belgique, + anglais). */
+export const MED_LANGUAGES = ['fr', 'nl', 'de', 'en'];
+const MED_STORAGE_KEY = 'qredo.medLang';
+
+const DICTIONARIES = { fr, en, de, nl, it, pt, es, ar };
 const REFERENCE = 'fr'; // langue de référence (textes complets)
 const DEFAULT_LANGUAGE = 'en'; // si la langue du téléphone n'est pas proposée
 const STORAGE_KEY = 'qredo.lang';
@@ -71,7 +90,63 @@ let current = detectLanguage();
 updateDocumentLang();
 
 function updateDocumentLang() {
-  if (globalThis.document?.documentElement) globalThis.document.documentElement.lang = current;
+  const root = globalThis.document?.documentElement;
+  if (!root) return;
+  root.lang = current;
+  root.dir = isRtl() ? 'rtl' : 'ltr'; // l'arabe retourne toute la mise en page
+}
+
+/** L'interface s'écrit-elle de droite à gauche (arabe) ? */
+export function isRtl() {
+  return LANGUAGES.find((l) => l.code === current)?.dir === 'rtl';
+}
+
+// ---------------------------------------------------------------------
+// Langue des noms médicaux (seconde langue)
+// ---------------------------------------------------------------------
+function savedMedLanguage() {
+  try {
+    const v = globalThis.localStorage?.getItem(MED_STORAGE_KEY);
+    return MED_LANGUAGES.includes(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Faut-il une seconde langue ? (interface hors FR / NL / DE / EN : arabe, italien…) */
+export function needsMedLanguage() {
+  return !MED_LANGUAGES.includes(current);
+}
+
+/** A-t-on déjà demandé au patient sa langue des noms médicaux ? */
+export function hasChosenMedLanguage() {
+  return !!savedMedLanguage();
+}
+
+/** Langue des noms médicaux : celle de l'interface si FR/NL/DE/EN, sinon le choix du patient (français par défaut). */
+export function getMedLanguage() {
+  if (!needsMedLanguage()) return current;
+  return savedMedLanguage() || 'fr';
+}
+
+export function setMedLanguage(code) {
+  if (!MED_LANGUAGES.includes(code)) return;
+  try {
+    globalThis.localStorage?.setItem(MED_STORAGE_KEY, code);
+  } catch {
+    /* mémoire indisponible : vaut pour cette visite */
+  }
+  medOverride = code;
+  listeners.forEach((fn) => fn(current));
+}
+let medOverride = null; // choix fait pendant cette visite (navigation privée)
+const medLanguage = () => (needsMedLanguage() ? medOverride || getMedLanguage() : current);
+
+/** Texte dans la langue des noms médicaux (listes, suggestions). */
+export function tm(key, params = {}) {
+  const lang = medLanguage();
+  const text = DICTIONARIES[lang][key] ?? DICTIONARIES[REFERENCE][key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match));
 }
 
 export function getLanguage() {
@@ -127,6 +202,14 @@ export function applyTranslations(root = globalThis.document) {
 
   for (const el of all('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   for (const el of all('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml);
+  // Langue des noms médicaux : 2e ligne des listes (cachée si même langue), valeurs des suggestions
+  const sameLang = medLanguage() === current;
+  for (const el of all('[data-i18n-med]')) {
+    el.textContent = tm(el.dataset.i18nMed);
+    el.lang = medLanguage();
+    el.hidden = sameLang;
+  }
+  for (const el of all('[data-i18n-med-value]')) el.setAttribute('value', tm(el.dataset.i18nMedValue));
   for (const attr of ATTRIBUTES) {
     const data = `data-i18n-${attr}`;
     for (const el of all(`[${data}]`)) el.setAttribute(attr, t(el.getAttribute(data)));

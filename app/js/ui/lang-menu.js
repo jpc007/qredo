@@ -1,12 +1,27 @@
 // =====================================================================
 // QREDO - Menu "⋮" de l'en-tête : choix de la langue
+// + langue des noms médicaux (seconde langue) quand l'interface n'est
+//   pas en FR / NL / DE / EN (arabe, italien…) : question posée une fois.
 // ---------------------------------------------------------------------
 // Gros boutons (personnes âgées), au doigt, à la souris ou au clavier :
 // Échap ou un toucher à côté pour fermer, flèches pour se déplacer.
 // Les noms des langues sont écrits dans leur propre langue.
 // =====================================================================
 
-import { getLanguage, LANGUAGES, onLanguageChange, setLanguage } from '../i18n/i18n.js';
+import {
+  applyTranslations,
+  getLanguage,
+  getMedLanguage,
+  hasChosenMedLanguage,
+  LANGUAGES,
+  MED_LANGUAGES,
+  needsMedLanguage,
+  onLanguageChange,
+  setLanguage,
+  setMedLanguage,
+} from '../i18n/i18n.js';
+
+const nameOf = (code) => LANGUAGES.find((l) => l.code === code).name;
 
 const $ = (id) => document.getElementById(id);
 
@@ -31,11 +46,33 @@ export function setupLanguageMenu() {
   const items = LANGUAGES.map(languageItem);
   list.append(...items);
 
+  // Seconde langue : noms des médicaments, maladies, allergies… (visible seulement si utile)
+  const medTitle = document.createElement('p');
+  medTitle.className = 'menu__title menu__title--med';
+  medTitle.setAttribute('aria-hidden', 'true');
+  medTitle.dataset.i18n = 'medlang.title';
+  const medItems = MED_LANGUAGES.map((code) => {
+    const item = languageItem({ code, name: nameOf(code) });
+    item.classList.add('menu__item--med');
+    item.dataset.med = code;
+    delete item.dataset.lang;
+    return item;
+  });
+  list.append(medTitle, ...medItems);
+  applyTranslations(medTitle);
+
   const isOpen = () => !list.hidden;
+  const allItems = () => [...items, ...(needsMedLanguage() ? medItems : [])];
   const currentItem = () => items.find((i) => i.dataset.lang === getLanguage()) ?? items[0];
 
   function markCurrent() {
     for (const item of items) item.setAttribute('aria-checked', String(item.dataset.lang === getLanguage()));
+    const showMed = needsMedLanguage();
+    medTitle.hidden = !showMed;
+    for (const item of medItems) {
+      item.hidden = !showMed;
+      item.setAttribute('aria-checked', String(item.dataset.med === getMedLanguage()));
+    }
   }
 
   function open() {
@@ -52,14 +89,22 @@ export function setupLanguageMenu() {
 
   /** Flèches haut / bas : passe à la langue précédente / suivante. */
   function moveFocus(step) {
-    const i = items.indexOf(document.activeElement);
-    items[(i + step + items.length) % items.length].focus();
+    const all = allItems();
+    const i = all.indexOf(document.activeElement);
+    all[(i + step + all.length) % all.length].focus();
   }
 
   button.addEventListener('click', () => (isOpen() ? close() : open()));
   for (const item of items) {
     item.addEventListener('click', () => {
       setLanguage(item.dataset.lang);
+      close({ focusButton: true });
+      askMedLanguageOnce();
+    });
+  }
+  for (const item of medItems) {
+    item.addEventListener('click', () => {
+      setMedLanguage(item.dataset.med);
       close({ focusButton: true });
     });
   }
@@ -77,4 +122,28 @@ export function setupLanguageMenu() {
 
   markCurrent();
   onLanguageChange(markCurrent);
+  askMedLanguageOnce(); // première visite avec un téléphone en arabe, en italien…
+}
+
+/** Question posée UNE fois : « Dans quelle langue connaissez-vous vos médicaments ? » (français proposé). */
+function askMedLanguageOnce() {
+  if (!needsMedLanguage() || hasChosenMedLanguage()) return;
+  const dlg = $('dlg-medlang');
+  const box = $('medlang-choices');
+  box.innerHTML = '';
+  for (const code of MED_LANGUAGES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `btn${code === 'fr' ? ' btn--primary' : ''}`;
+    b.lang = code;
+    b.textContent = nameOf(code);
+    b.addEventListener('click', () => {
+      setMedLanguage(code);
+      dlg.close();
+    });
+    box.append(b);
+  }
+  dlg.oncancel = () => setMedLanguage('fr'); // fermé sans choisir : français
+  applyTranslations(dlg);
+  dlg.showModal();
 }

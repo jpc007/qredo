@@ -528,4 +528,11 @@ export default {
   'save.doneWithPhotos': '💾 Sauvegardé dans « {name} » : fiche + {count} photo(s)',
   'save.inProgress': 'Sauvegarde en cours (fiche + photos)…',
   'import.doneWithPhotos': 'Dossier restauré ✅ : fiche + {count} photo(s)',
+  // Langue des noms médicaux (seconde langue), saisie en lettres latines
+  'medlang.title': '💊 Médicaments et listes en',
+  'medlang.question': 'Dans quelle langue connaissez-vous vos médicaments et vos maladies ?',
+  'medlang.hint': 'Les listes (allergies, maladies, opérations…) s’affichent aussi dans cette langue, celle de votre médecin et de votre pharmacie. Le QR code reste en anglais.',
+  'medlang.ok': 'Valider',
+  'input.latinHint': 'Écrivez en lettres latines (comme sur votre carte d’identité) : le QR code doit pouvoir être lu par tous les secouristes.',
+  'input.latinOnly': '⚠️ Lettres latines uniquement : ce texte ne pourrait pas aller dans le QR code.',
 };

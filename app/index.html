@@ -94,6 +94,7 @@
 
         <section class="card">
           <h2 data-i18n="identity.title">👤 Identité</h2>
+          <p class="hint hint--warn latin-hint" data-i18n="input.latinHint"></p>
           <div class="grid grid--2">
             <label
               ><span data-i18n="identity.lastName">Nom</span
@@ -641,6 +642,13 @@
         </button>
         <button id="btn-savehint-cancel" class="btn" type="button" data-i18n="common.cancel">Annuler</button>
       </div>
+    </dialog>
+
+    <!-- ====== LANGUE DES NOMS MÉDICAUX (interface en arabe, italien… : question posée une fois) ====== -->
+    <dialog id="dlg-medlang" class="dialog" aria-labelledby="dlg-medlang-title">
+      <h2 id="dlg-medlang-title" data-i18n="medlang.question">Dans quelle langue connaissez-vous vos médicaments et vos maladies ?</h2>
+      <p data-i18n="medlang.hint"></p>
+      <div id="medlang-choices" class="dialog__actions"></div>
     </dialog>
 
     <!-- Message temporaire -->

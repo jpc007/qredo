@@ -107,6 +107,7 @@ type) · Remarque. Bandeau **« Dernière mise à jour »** en tête (heure loca
 | 1.3.2 | Bouton de sauvegarde : **la disquette seule** (plus de texte « Sauvegarder », qui débordait sur le titre), bouton carré comme le cadenas (3 déc. 2026) |
 | 1.4.0 | **Police intégrée Roboto** (OFL, 72 Ko, hors ligne) : même dessin et même taille de texte sur tous les téléphones (le Samsung prenait SamsungOne, plus large) ; **disquette et cadenas dessinés en SVG** (identiques partout, au lieu des emojis de chaque marque). Point de retour : étiquette Git `v1.3.2` (3 déc. 2026) |
 | 1.4.1 | Dossier verrouillé : un **appui** sur un champ fait **pulser le cadenas** (halo, petite vibration) + message « touchez le cadenas en haut, à côté de QREDO » ; un **glissé** pour faire défiler ne déclenche jamais ce rappel (événement « click » = appui bref sans déplacement) (3 déc. 2026) |
+| 1.5.0 | **Arabe** (8e langue, intitulés seulement) : mise en page **de droite à gauche** (liseré à gauche), police Noto Sans Arabic intégrée, chiffres occidentaux ; **langue des noms médicaux** (seconde langue FR/NL/DE/EN, demandée une fois pour AR/IT/PT/ES, français par défaut) : listes **bilingues** (libellé + terme du médecin), suggestions dans cette langue ; **saisie en lettres latines** (champ signalé + message si lettres arabes, cyrilliques…) ; fond d'écran / carte : anglais + arabe pour les secouristes (3 déc. 2026) |
 
 ---
 

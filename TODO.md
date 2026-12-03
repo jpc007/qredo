@@ -135,6 +135,9 @@ complet dépasse la limite de lisibilité (900 octets). Le patient de test Dupon
 
 ## 📋 À faire (POC)
 
+- [ ] **Relecture de l'arabe** (`app/js/i18n/ar.js`) par un arabophone du milieu médical. Termes à vérifier en priorité : cirrhose (تشمّع / تليّف الكبد), AVC ancien (جلطة / سكتة دماغية), maladie coronaire, BPCO, drépanocytose, myasthénie, DAI, valve de dérivation, morphiniques, fruits de mer, pontage, stomie, trachéotomie, directives anticipées / DNR, mutualité, zona ; libellés Android/Chrome arabes (« Utiliser ce dossier », « Remplacer », « Effacer les données de navigation »…).
+- [ ] **Noms des médicaments en NL / DE** : la base SAM n'est extraite qu'en français (`Name/Fr` dans `tools/sam/build-drug-db.py`) ; ajouter `Name/Nl`, `Name/De` si la seconde langue NL / DE doit aussi changer les suggestions de médicaments (les noms de marque sont le plus souvent identiques).
+
 - [ ] **Dossier PDF complet** (idée du 3/12, Dr Bodson/utilisateur) : générer depuis le fichier maître JSON un PDF reprenant toutes les rubriques + toutes les photos (QREDO_photo_00X), à envoyer par e-mail à un médecin (hospitalisation) ou à imprimer (dossier papier). Point 7 du cahier des charges.
 
 - [ ] **Mode d’emploi** : ajouter les chapitres des v1.1–1.2 (documents médicaux + cadrage, dossier QREDO, liseré latéral, rubriques repliables, cadenas, date à flèches) et refaire les captures (`tools/manual/capture-screenshots.mjs`). La v1.2.2 n’y a ajouté que l’avertissement Chrome, la consigne « Remplacer » et la FAQ « fiche vide ».

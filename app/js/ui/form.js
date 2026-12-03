@@ -27,7 +27,7 @@ import {
 } from '../data/picklists.js';
 import { emptyDossier, medToEn } from '../core/qr-text.js';
 import { isDrugDbLoaded, resolveDrug, searchDrugs } from '../core/drug-db.js';
-import { applyTranslations, t } from '../i18n/i18n.js';
+import { applyTranslations, t, tm } from '../i18n/i18n.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -62,7 +62,14 @@ function buildChecks(container, codes, group, prefix) {
     input.dataset.group = group;
     input.value = code;
     const text = document.createElement('span');
-    text.dataset.i18n = `${prefix}.${code}`;
+    text.className = 'check__text';
+    const main = document.createElement('span');
+    main.dataset.i18n = `${prefix}.${code}`;
+    // 2e ligne : même maladie dans la langue du médecin / de la pharmacie (cachée si même langue)
+    const med = document.createElement('small');
+    med.className = 'check__med';
+    med.dataset.i18nMed = `${prefix}.${code}`;
+    text.append(main, med);
     label.append(input, ' ', text);
     container.append(label);
   }
@@ -89,8 +96,8 @@ export function setupForm(form, onChange) {
   // Suggestions d'allergènes : la valeur proposée est le libellé traduit
   const dlA = $('#dl-allergens');
   for (const code of ALLERGENS) {
-    const o = option(t(`allergen.${code}`), '');
-    o.dataset.i18nValue = `allergen.${code}`;
+    const o = option(tm(`allergen.${code}`), ''); // langue des noms médicaux
+    o.dataset.i18nMedValue = `allergen.${code}`;
     dlA.append(o);
   }
   // Suggestions de médicaments : base SAM (si chargée), sinon petite liste interne
@@ -122,8 +129,8 @@ export function setupForm(form, onChange) {
   // Opérations chirurgicales : suggestions traduites (non obligatoires)
   const dlO = $('#dl-surgeries');
   for (const code of SURGERIES) {
-    const o = option(t(`surgery.${code}`), '');
-    o.dataset.i18nValue = `surgery.${code}`;
+    const o = option(tm(`surgery.${code}`), ''); // langue des noms médicaux
+    o.dataset.i18nMedValue = `surgery.${code}`;
     dlO.append(o);
   }
   $('#btn-add-surgery').addEventListener('click', () => {
@@ -133,8 +140,8 @@ export function setupForm(form, onChange) {
   // Médecins spécialistes : suggestions de spécialités traduites
   const dlS = $('#dl-specialties');
   for (const code of SPECIALTIES) {
-    const o = option(t(`specialty.${code}`), '');
-    o.dataset.i18nValue = `specialty.${code}`;
+    const o = option(tm(`specialty.${code}`), ''); // langue des noms médicaux
+    o.dataset.i18nMedValue = `specialty.${code}`;
     dlS.append(o);
   }
   $('#btn-add-specialist').addEventListener('click', () => {
@@ -267,8 +274,8 @@ export function refreshMedRows() {
 /** Suggestions (datalist) : libellés traduits d'une liste de codes. */
 function fillSuggestions(datalist, codes, prefix) {
   for (const code of codes) {
-    const o = option(t(`${prefix}.${code}`), '');
-    o.dataset.i18nValue = `${prefix}.${code}`;
+    const o = option(tm(`${prefix}.${code}`), ''); // langue des noms médicaux
+    o.dataset.i18nMedValue = `${prefix}.${code}`;
     datalist.append(o);
   }
 }

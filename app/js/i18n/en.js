@@ -524,4 +524,11 @@ export default {
   'save.doneWithPhotos': '💾 Saved to “{name}”: record + {count} photo(s)',
   'save.inProgress': 'Saving (record + photos)…',
   'import.doneWithPhotos': 'Record restored ✅: record + {count} photo(s)',
+  // Langue des noms médicaux (seconde langue), saisie en lettres latines
+  'medlang.title': '💊 Medicines and lists in',
+  'medlang.question': 'In which language do you know your medicines and illnesses?',
+  'medlang.hint': 'The lists (allergies, illnesses, operations…) are also shown in this language, the one of your doctor and pharmacy. The QR code stays in English.',
+  'medlang.ok': 'Confirm',
+  'input.latinHint': 'Write in Latin letters (as on your identity card): every rescuer must be able to read the QR code.',
+  'input.latinOnly': '⚠️ Latin letters only: this text could not go into the QR code.',
 };

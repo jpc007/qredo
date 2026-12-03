@@ -30,6 +30,7 @@ import { clearDocuments, getDocumentImages, listDocuments, onDocumentsChange, re
 import { setupDocuments } from './ui/documents.js';
 import { refreshSections, setupSections } from './ui/sections.js';
 import { setupLock } from './ui/lock.js';
+import { setupLatinGuard } from './ui/latin-guard.js';
 import { addMedRow, fillForm, readForm, refreshMedRows, setupForm } from './ui/form.js';
 import { setupMedCamera } from './ui/med-camera.js';
 import { drugDbMeta, loadDrugDb } from './core/drug-db.js';
@@ -42,7 +43,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.4.1';
+export const APP_VERSION = '1.5.0';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -569,6 +570,9 @@ document.fonts?.ready.then(() => refresh());
 const panelCard = (key) => document.querySelector(`#panel h2[data-i18n="${key}"]`)?.closest('.card');
 setupSections({ form, panelCards: [panelCard('qr.title'), panelCard('wallpaper.title'), panelCard('transfer.title')] });
 setupLock({ form, toast });
+// Champs à taper : lettres latines uniquement (le QR est en ASCII)
+const latinGuard = setupLatinGuard({ form, toast });
+latinGuard.recheck();
 
 // Heure fiable : synchronisation avec l'heure UTC du serveur
 syncClock().then(() => renderUpdatedBanner());

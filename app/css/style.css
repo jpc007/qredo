@@ -30,6 +30,18 @@
     U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Lettres arabes (interface en arabe) : Noto Sans Arabic (OFL), même famille "QREDO Roboto",
+   chargée seulement si des caractères arabes s'affichent */
+@font-face {
+  font-family: 'QREDO Roboto';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/noto-sans-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F,
+    U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 :root {
   --red: #c62828;
   --red-dark: #8e0000;
@@ -81,7 +93,7 @@ h2 {
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 25; /* au-dessus du liseré (18) et du bouton QR (20) : le menu ⋮ s'ouvre par-dessus */
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1406,3 +1418,64 @@ body.is-locked .form :disabled { pointer-events: none; }
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
   50% { transform: scale(1.22); box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.75); }
 }
+
+/* =========================== Listes bilingues ===========================
+   Interface en arabe, italien… : sous le libellé, le même terme dans la
+   langue du médecin / de la pharmacie (data-i18n-med, i18n.js) */
+.check__text { display: inline-grid; gap: 1px; }
+.check__med { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+.check__med[hidden] { display: none; }
+
+/* Consigne « lettres latines » : affichée seulement en interface arabe */
+.latin-hint { display: none; }
+html[lang='ar'] .latin-hint { display: block; }
+/* Champ contenant des lettres non latines (ui/latin-guard.js) */
+.form .is-nonlatin {
+  border-color: var(--red) !important;
+  background: var(--red-soft) !important;
+}
+
+/* ==================== Arabe : mise en page de droite à gauche ====================
+   La page entière se retourne (dir="rtl" posé par i18n.js). Ce qui se tape
+   reste en lettres latines, donc de gauche à droite. */
+html[dir='rtl'] body { line-height: 1.55; }
+html[dir='rtl'] input[type='text'],
+html[dir='rtl'] input[type='tel'],
+html[dir='rtl'] input[type='number'],
+html[dir='rtl'] input:not([type]),
+html[dir='rtl'] textarea,
+html[dir='rtl'] .dspin__value,
+html[dir='rtl'] .dspin-locked__text,
+html[dir='rtl'] .check__med {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+html[dir='rtl'] .dspin-locked__text { text-align: right; }
+html[dir='rtl'] .check__med { text-align: right; }
+html[dir='rtl'] .menu__list { right: auto; left: 0; }
+html[dir='rtl'] .menu__item,
+html[dir='rtl'] .btn,
+html[dir='rtl'] .medscan-choice { text-align: right; }
+html[dir='rtl'] .card--alert,
+html[dir='rtl'] .updated-banner,
+html[dir='rtl'] .lock-banner {
+  border-left: none;
+  border-right: 5px solid var(--red);
+}
+html[dir='rtl'] .updated-banner { border-right-color: #1565c0; }
+html[dir='rtl'] .lock-banner { border-right-color: var(--warn); }
+html[dir='rtl'] .interactions__list { padding-left: 0; padding-right: 18px; }
+/* Rubrique fermée : la flèche pointe vers la gauche */
+html[dir='rtl'] .card.is-collapsed .card__chevron::before { transform: rotate(90deg); }
+/* Liseré des rubriques à GAUCHE, bulle à sa droite, bouton QR à gauche */
+html[dir='rtl'] .rail { right: auto; left: max(4px, env(safe-area-inset-left)); }
+html[dir='rtl'] .rail-bubble { right: auto; left: calc(var(--rail-w, 40px) + 18px); }
+html[dir='rtl'] body.has-rail .layout { padding-right: 16px; padding-left: calc(var(--rail-w, 0px) + 10px); }
+html[dir='rtl'] body.has-rail .privacy { margin-right: 16px; margin-left: calc(var(--rail-w, 0px) + 10px); }
+html[dir='rtl'] .fab,
+html[dir='rtl'] body.has-rail .fab { right: auto; left: calc(var(--rail-w, 0px) + 14px); }
+/* Écrans plein écran avec image (cadrage, scanner) : géométrie inchangée */
+html[dir='rtl'] .crop-overlay,
+html[dir='rtl'] #overlay-medscan,
+html[dir='rtl'] #overlay-scan { direction: ltr; }
