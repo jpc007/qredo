@@ -23,6 +23,9 @@ import {
 } from '../i18n/i18n.js';
 
 const nameOf = (code) => LANGUAGES.find((l) => l.code === code).name;
+// Interfaces écrites dans un autre alphabet : en y revenant depuis une langue à lettres latines,
+// on redemande la seconde langue (l'utilisateur ne l'a peut-être pas comprise la première fois)
+const NON_LATIN_UI = ['ar', 'zh'];
 
 const $ = (id) => document.getElementById(id);
 
@@ -98,9 +101,12 @@ export function setupLanguageMenu() {
   button.addEventListener('click', () => (isOpen() ? close() : open()));
   for (const item of items) {
     item.addEventListener('click', () => {
-      setLanguage(item.dataset.lang);
+      const previous = getLanguage();
+      const next = item.dataset.lang;
+      setLanguage(next);
       close({ focusButton: true });
-      askMedLanguageOnce();
+      const backToOtherAlphabet = NON_LATIN_UI.includes(next) && !NON_LATIN_UI.includes(previous);
+      askMedLanguageOnce({ force: backToOtherAlphabet });
     });
   }
   for (const item of medItems) {
@@ -126,13 +132,17 @@ export function setupLanguageMenu() {
   askMedLanguageOnce(); // première visite avec un téléphone en arabe, en italien…
 }
 
-/** Question posée UNE fois : « Dans quelle langue connaissez-vous vos médicaments ? » (langue du pays proposée). */
-function askMedLanguageOnce() {
-  if (!needsMedLanguage() || hasChosenMedLanguage()) return;
+/**
+ * « Dans quelle langue connaissez-vous vos médicaments ? »
+ * Posée une fois, ou à nouveau (force) quand on revient sur l'arabe / le chinois.
+ * Proposée : le choix déjà fait, sinon la langue du pays.
+ */
+function askMedLanguageOnce({ force = false } = {}) {
+  if (!needsMedLanguage() || (hasChosenMedLanguage() && !force)) return;
   const dlg = $('dlg-medlang');
   const box = $('medlang-choices');
   box.innerHTML = '';
-  const proposed = suggestedMedLanguage();
+  const proposed = hasChosenMedLanguage() ? getMedLanguage() : suggestedMedLanguage();
   for (const code of MED_LANGUAGES) {
     const b = document.createElement('button');
     b.type = 'button';
