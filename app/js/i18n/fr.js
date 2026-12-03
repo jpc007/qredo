@@ -101,7 +101,7 @@ export default {
   'condition.SLEEP APNEA': 'Apnée du sommeil',
   'condition.KIDNEY FAILURE': 'Insuffisance rénale',
   'condition.DIALYSIS': 'Dialyse',
-  'condition.LIVER CIRRHOSIS': 'Cirrhose du foie',
+  'condition.CIRRHOSIS': 'Cirrhose',
   'condition.BLEEDING DISORDER': 'Hémophilie / trouble de coagulation',
   'condition.SICKLE CELL DISEASE': 'Drépanocytose',
   'condition.ADRENAL INSUFFICIENCY': 'Insuffisance surrénalienne',

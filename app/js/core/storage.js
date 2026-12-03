@@ -25,6 +25,8 @@ export function normalizeDossier(d) {
     if (!Array.isArray(out[k])) out[k] = [];
   }
   // "Malentendant" / "Malvoyant" : passés des maladies au handicap
+  // "Cirrhose du foie" -> "Cirrhose" (remarque du Dr Bodson)
+  out.conditions = out.conditions.map((c) => (c === 'LIVER CIRRHOSIS' ? 'CIRRHOSIS' : c));
   for (const code of ['HEARING IMPAIRED', 'VISUALLY IMPAIRED']) {
     if (out.conditions.includes(code)) {
       out.conditions = out.conditions.filter((c) => c !== code);

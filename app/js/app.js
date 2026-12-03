@@ -42,7 +42,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '1.3.1';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');

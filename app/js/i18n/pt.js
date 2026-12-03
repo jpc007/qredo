@@ -99,7 +99,7 @@ export default {
   'condition.SLEEP APNEA': 'Apneia do sono',
   'condition.KIDNEY FAILURE': 'Insuficiência renal',
   'condition.DIALYSIS': 'Diálise',
-  'condition.LIVER CIRRHOSIS': 'Cirrose hepática',
+  'condition.CIRRHOSIS': 'Cirrose',
   'condition.BLEEDING DISORDER': 'Hemofilia / distúrbio da coagulação',
   'condition.SICKLE CELL DISEASE': 'Drepanocitose',
   'condition.ADRENAL INSUFFICIENCY': 'Insuficiência suprarrenal',

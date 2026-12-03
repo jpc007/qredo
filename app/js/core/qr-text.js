@@ -465,7 +465,8 @@ export function parseQrText(text) {
       }
       case 'CONDITION': {
         const other = [];
-        for (const it of items(v)) {
+        for (const raw of items(v)) {
+          const it = raw === 'LIVER CIRRHOSIS' ? 'CIRRHOSIS' : raw; // anciens QR
           if (isCode(CONDITIONS, it)) d.conditions.push(it);
           else if (isCode(DISABILITIES, it)) d.disabilities.push(it); // anciens QR (malentendant…)
           else other.push(it);

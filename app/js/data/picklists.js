@@ -67,7 +67,7 @@ export const CONDITIONS = [
   'SLEEP APNEA',
   'KIDNEY FAILURE',
   'DIALYSIS',
-  'LIVER CIRRHOSIS',
+  'CIRRHOSIS', // « cirrhose » tout court (remarque du Dr Bodson) ; ancien code LIVER CIRRHOSIS
   'BLEEDING DISORDER',
   'SICKLE CELL DISEASE',
   'ADRENAL INSUFFICIENCY',
