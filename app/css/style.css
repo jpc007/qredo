@@ -71,39 +71,26 @@ h2 {
   opacity: 0.9;
 }
 
-/* Bouton "Sauvegarder" (fichier) dans la barre du haut */
+/* Bouton "Sauvegarder" (fichier) dans la barre du haut : la disquette seule, carré comme le cadenas */
 .topbar__save {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 6px 12px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.12);
-  color: #fff;
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
   cursor: pointer;
-  white-space: nowrap;
 }
 .topbar__save:hover {
   background: rgba(255, 255, 255, 0.25);
 }
 .topbar__save span[aria-hidden] {
-  font-size: 1.2rem;
-}
-@media (max-width: 380px) {
-  .topbar__save-label {
-    display: none; /* très petit écran : l'icône seule */
-  }
-}
-@media (max-width: 520px) {
-  /* Téléphone, appli pas encore installée (bouton "Installer" visible) : l'icône seule */
-  .topbar:has(#btn-install:not([hidden])) .topbar__save-label {
-    display: none;
-  }
+  font-size: 1.25rem;
 }
 
 /* Fenêtre "Quitter QREDO ?" */
