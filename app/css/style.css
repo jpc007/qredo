@@ -1337,3 +1337,24 @@ body.has-rail .privacy { margin-right: calc(var(--rail-w, 0px) + 10px); }
 }
 /* Un champ ne s'étire pas en hauteur pour s'aligner sur son voisin (ex. Sexe à côté de la date) */
 label, .field { align-content: start; }
+
+/* Fiche vide au démarrage : proposer de restaurer une sauvegarde */
+.empty-banner {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 2px solid var(--red);
+  box-shadow: var(--shadow);
+}
+.empty-banner p { margin: 0; line-height: 1.45; }
+.empty-banner .btn { text-align: center; }
+.empty-banner .btn--small { justify-self: end; margin-top: 0; }
+.hint--warn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff8e1;
+  color: #5d4300;
+  font-size: 0.9rem;
+}

@@ -127,6 +127,19 @@ function backupBlob(d, documents = []) {
   return new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
 }
 
+// Consigne affichée juste avant une fenêtre de choix d'Android (voir setBeforePick)
+let beforePick = null;
+/**
+ * @param {(kind: 'file'|'folder') => Promise<boolean>} fn appelée avant d'ouvrir la fenêtre de choix ;
+ *   false = l'utilisateur renonce. Elle doit se terminer par un clic (le navigateur l'exige).
+ */
+export function setBeforePick(fn) {
+  beforePick = fn;
+}
+async function confirmPick(kind) {
+  if (beforePick && !(await beforePick(kind))) throw new DOMException('Annulé', 'AbortError');
+}
+
 // "Liens" vers le fichier ou le dossier choisi, gardés dans la base interne
 const getHandle = (key) => idbGet('kv', key).catch(() => null);
 const setHandle = (key, h) => idbPut('kv', key, h).catch(() => {});
@@ -162,6 +175,7 @@ async function qredoFolder(choose) {
   let dir = choose ? null : await getHandle('backupDir');
   if (dir && !(await ensurePermission(dir))) dir = null;
   if (!dir) {
+    await confirmPick('folder');
     const picked = await window.showDirectoryPicker({ id: 'qredo', mode: 'readwrite', startIn: 'documents' });
     dir = picked.name === FOLDER_NAME ? picked : await picked.getDirectoryHandle(FOLDER_NAME, { create: true });
     await setHandle('backupDir', dir);
@@ -195,6 +209,7 @@ async function saveToFolder(d, documents, getImages, choose) {
 }
 
 async function pickBackupFile() {
+  await confirmPick('file');
   const h = await window.showSaveFilePicker({
     suggestedName: BACKUP_FILE_NAME,
     startIn: 'documents',
@@ -294,6 +309,31 @@ export async function readBackupFolder() {
   }
   await setHandle('backupDir', dir); // les prochaines sauvegardes iront dans ce dossier
   return { dossier: normalizeDossier(data.dossier), items, missing: metas.length - items.length };
+}
+
+export const canOpenFile = () => typeof window !== 'undefined' && 'showOpenFilePicker' in window;
+
+/**
+ * Choisir et relire un fichier de sauvegarde (Chrome 132+). Ce fichier devient
+ * celui des sauvegardes suivantes : il sera RÉÉCRIT, sans créer de copie « (1) ».
+ * @returns {Promise<object|null>} le dossier, ou null si l'utilisateur a annulé
+ */
+export async function openBackupFile() {
+  let h;
+  try {
+    [h] = await window.showOpenFilePicker({
+      id: 'qredo-file',
+      startIn: 'downloads',
+      multiple: false,
+      types: [{ description: 'QREDO', accept: { 'application/json': ['.json'] } }],
+    });
+  } catch (err) {
+    if (err?.name === 'AbortError') return null;
+    throw err;
+  }
+  const dossier = await importDossierFile(await h.getFile());
+  if (!(await getHandle('backupDir'))) await setHandle('backupHandle', h);
+  return dossier;
 }
 
 /** Lit un fichier .json choisi par l'utilisateur. */

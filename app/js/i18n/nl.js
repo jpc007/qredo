@@ -511,4 +511,15 @@ export default {
   'crop.contrast': '◐ Sterker contrast',
   'crop.working': 'Afbeelding wordt voorbereid…',
   'crop.error': 'Het bijsnijden is niet gelukt. U kunt de hele foto behouden.',
+  // Restauration (fiche vide), consigne avant la fenêtre d’Android, avertissement Chrome
+  'empty.title': '👋 Uw dossier is leeg.',
+  'empty.text': 'Eerste keer? Vul de rubrieken hieronder in. Hebt u al een QREDO-back-up (nieuwe telefoon, Chrome-gegevens gewist…)? Haal hem terug:',
+  'empty.fromFile': '📂 Mijn back-up herstellen (bestand)',
+  'empty.fromFolder': '📁 Een QREDO-map herstellen (met foto’s)',
+  'empty.later': 'Later',
+  'savehint.title': '💾 Waar de back-up opslaan?',
+  'savehint.ok': 'Locatie kiezen',
+  'savehint.file': 'Android opent het venster “Opslaan”. Als QREDO-sauvegarde.json al in de map staat, TIK OP DAT BESTAND in de lijst en bevestig “Vervangen”. Anders maakt Android een kopie “(1)” en hebt u twee verschillende back-ups.',
+  'savehint.folder': 'Android opent een mapkeuze. Open “Documents” en tik op “Deze map gebruiken”: QREDO maakt (of vindt) daar zijn map QREDO. Android weigert de hoofdmap van de telefoon en de map Download.',
+  'transfer.chromeWarning': '⚠️ In Chrome wist “Browsegegevens wissen” met het vakje <strong>Cookies en sitegegevens</strong> ook uw QREDO-dossier. Vink dat vakje uit, of houd een recente back-up bij.',
 };

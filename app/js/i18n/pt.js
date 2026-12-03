@@ -511,4 +511,15 @@ export default {
   'crop.contrast': '◐ Contraste reforçado',
   'crop.working': 'A preparar a imagem…',
   'crop.error': 'Não foi possível fazer o enquadramento. Pode manter a foto inteira.',
+  // Restauration (fiche vide), consigne avant la fenêtre d’Android, avertissement Chrome
+  'empty.title': '👋 A sua ficha está vazia.',
+  'empty.text': 'Primeira utilização? Preencha as secções abaixo. Já tem uma cópia QREDO (telemóvel novo, dados do Chrome apagados…)? Recupere-a:',
+  'empty.fromFile': '📂 Restaurar a minha cópia (ficheiro)',
+  'empty.fromFolder': '📁 Restaurar uma pasta QREDO (com as fotos)',
+  'empty.later': 'Mais tarde',
+  'savehint.title': '💾 Onde guardar a cópia de segurança?',
+  'savehint.ok': 'Escolher o local',
+  'savehint.file': 'O Android vai abrir a janela «Guardar». Se QREDO-sauvegarde.json já existir na pasta, TOQUE NESSE FICHEIRO na lista e confirme «Substituir». Caso contrário, o Android cria uma cópia «(1)» e terá duas cópias diferentes.',
+  'savehint.folder': 'O Android vai abrir a escolha de uma pasta. Abra «Documents» e toque em «Utilizar esta pasta»: o QREDO cria (ou encontra) aí a sua pasta QREDO. O Android recusa a raiz do telemóvel e a pasta Download.',
+  'transfer.chromeWarning': '⚠️ No Chrome, «Limpar dados de navegação» com a caixa <strong>Cookies e dados de sites</strong> também apaga a sua ficha QREDO. Desmarque essa caixa, ou mantenha uma cópia atualizada.',
 };

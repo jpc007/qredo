@@ -37,7 +37,7 @@ const IMG = resolve(ROOT, 'documentation/images');
 const OUT = resolve(ROOT, 'documentation/QREDO-Mode-emploi.docx');
 
 const APP_URL = 'https://jpc007.github.io/qredo/';
-const VERSION = '1.0.6';
+const VERSION = '1.2.2';
 const DATE = 'novembre 2026';
 
 const CONTENT_W = 9638; // largeur utile A4 (marges 2 cm), en DXA
@@ -524,6 +524,22 @@ const ch7 = [
     'important',
     'Le fichier de sauvegarde contient vos données médicales **en clair**. Ne le laissez pas traîner et supprimez-le une fois le transfert fait.',
   ),
+  ...callout(
+    'important',
+    [
+      'QREDO garde votre dossier **dans la mémoire de Chrome**, même quand l’application est installée sur l’écran d’accueil. Dans Chrome, **« Effacer les données de navigation »** avec la case **« Cookies et données des sites »** cochée **efface aussi votre fiche QREDO**.',
+      'Décochez cette case quand vous nettoyez Chrome, et gardez toujours une **sauvegarde à jour** (bouton **💾** en haut de l’écran).',
+    ],
+    'Ne pas effacer les données de Chrome',
+  ),
+  ...callout(
+    'conseil',
+    [
+      'Quand Android ouvre la fenêtre **« Enregistrer »** et que **QREDO-sauvegarde.json** existe déjà, **touchez ce fichier** dans la liste puis confirmez **« Remplacer »**. Sinon Android crée une copie **« (1) »** et vous aurez deux sauvegardes différentes.',
+      'Pour un **dossier QREDO** (fiche + photos), ouvrez **Documents** puis **« Utiliser ce dossier »** : Android refuse la racine du téléphone et le dossier Download.',
+    ],
+    'Remplacer la sauvegarde existante',
+  ),
   figures([['16-transferer.png', 'La carte « Transférer / sauvegarder »']], 150),
 ];
 
@@ -609,6 +625,10 @@ const ch12 = [
   P('Non et non. QREDO est gratuit et ne demande aucune inscription.'),
   H2('Que se passe-t-il si je perds mon téléphone ?'),
   P('Votre dossier disparaît avec lui : faites de temps en temps une **sauvegarde en fichier** (chapitre 7) et gardez-la en lieu sûr.'),
+  H2('Ma fiche est vide alors que je l’avais remplie'),
+  P(
+    'Le plus souvent, les données de Chrome ont été effacées (« Effacer les données de navigation », case « Cookies et données des sites »). QREDO affiche alors un bandeau **« Votre fiche est vide »** : touchez **« Restaurer ma sauvegarde (fichier) »** et choisissez votre fichier **QREDO-sauvegarde.json** (s’il existe une copie « (1) », prenez la plus récente), ou **« Restaurer un dossier QREDO »** si vous sauvegardez aussi vos photos.',
+  ),
   H2('La jauge est orange ou rouge, mon dossier est trop long'),
   P(
     'Raccourcissez la remarque, retirez un contact, une assurance ou les mesures. Gardez en priorité : allergies, médicaments, implants, volontés, maladies graves.',

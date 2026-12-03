@@ -73,6 +73,25 @@
           🔒 Dossier verrouillé : touchez le cadenas en haut pour modifier.
         </div>
         <div id="updated-banner" class="updated-banner" role="status"></div>
+        <!-- Fiche vide au démarrage : proposer de restaurer une sauvegarde (nouveau téléphone, Chrome nettoyé…) -->
+        <div id="empty-banner" class="empty-banner" hidden>
+          <p>
+            <strong data-i18n="empty.title">👋 Votre fiche est vide.</strong>
+            <span data-i18n="empty.text"
+              >Première utilisation ? Remplissez les rubriques ci-dessous. Vous avez déjà une sauvegarde QREDO
+              (nouveau téléphone, données de Chrome effacées…) ? Récupérez-la :</span
+            >
+          </p>
+          <div class="btn-col">
+            <button id="btn-empty-file" class="btn btn--primary" type="button" data-i18n="empty.fromFile">
+              📂 Restaurer ma sauvegarde (fichier)
+            </button>
+            <button id="btn-empty-folder" class="btn" type="button" data-i18n="empty.fromFolder">
+              📁 Restaurer un dossier QREDO (avec les photos)
+            </button>
+            <button id="btn-empty-close" class="btn btn--small" type="button" data-i18n="empty.later">Plus tard</button>
+          </div>
+        </div>
 
         <section class="card">
           <h2 data-i18n="identity.title">👤 Identité</h2>
@@ -483,6 +502,10 @@
             </button>
           </div>
           <input id="file-import" type="file" accept=".json,application/json" hidden />
+          <p class="hint hint--warn" data-i18n-html="transfer.chromeWarning">
+            ⚠️ Dans Chrome, « Effacer les données de navigation » avec la case <strong>Cookies et données des sites</strong>
+            efface aussi votre fiche QREDO. Décochez cette case, ou gardez une sauvegarde à jour.
+          </p>
           <input id="file-image" type="file" accept="image/*" hidden />
         </section>
 
@@ -608,6 +631,18 @@
         <button id="btn-doc-close" class="btn btn--light" type="button" data-i18n="common.close">Fermer</button>
       </div>
     </div>
+
+    <!-- ============ CONSIGNE AVANT LA FENÊTRE « ENREGISTRER » D'ANDROID ============ -->
+    <dialog id="dlg-savehint" class="dialog" aria-labelledby="dlg-savehint-title">
+      <h2 id="dlg-savehint-title" data-i18n="savehint.title">💾 Où enregistrer la sauvegarde ?</h2>
+      <p id="savehint-text"></p>
+      <div class="dialog__actions">
+        <button id="btn-savehint-ok" class="btn btn--primary" type="button" data-i18n="savehint.ok">
+          Choisir l’emplacement
+        </button>
+        <button id="btn-savehint-cancel" class="btn" type="button" data-i18n="common.cancel">Annuler</button>
+      </div>
+    </dialog>
 
     <!-- Message temporaire -->
     <div id="toast" class="toast" role="status" hidden></div>

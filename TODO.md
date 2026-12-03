@@ -135,6 +135,9 @@ complet dépasse la limite de lisibilité (900 octets). Le patient de test Dupon
 
 ## 📋 À faire (POC)
 
+- [ ] **Mode d’emploi** : ajouter les chapitres des v1.1–1.2 (documents médicaux + cadrage, dossier QREDO, liseré latéral, rubriques repliables, cadenas, date à flèches) et refaire les captures (`tools/manual/capture-screenshots.mjs`). La v1.2.2 n’y a ajouté que l’avertissement Chrome, la consigne « Remplacer » et la FAQ « fiche vide ».
+- [ ] **Publication GitHub Pages** : échecs intermittents « No artifacts named github-pages » (30/11 et 3/12) → mettre à jour `upload-pages-artifact` / `deploy-pages` dans `.github/workflows/pages.yml`.
+
 - [ ] **Mode « lien »** : QR = `https://…/qredo/#<fiche compacte>` → fiche claire au scan
       (Android et iPhone). À valider avec le Dr Bodson (le texte simple à copier convient pour l'instant).
 - [ ] **iPhone** : encadré d'aide à l'installation (Safari → Partager → Sur l'écran d'accueil) et

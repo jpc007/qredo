@@ -513,4 +513,15 @@ export default {
   'crop.contrast': '◐ Contraste renforcé',
   'crop.working': 'Préparation de l’image…',
   'crop.error': 'Le cadrage n’a pas pu être fait. Vous pouvez garder la photo entière.',
+  // Restauration (fiche vide), consigne avant la fenêtre d’Android, avertissement Chrome
+  'empty.title': '👋 Votre fiche est vide.',
+  'empty.text': 'Première utilisation ? Remplissez les rubriques ci-dessous. Vous avez déjà une sauvegarde QREDO (nouveau téléphone, données de Chrome effacées…) ? Récupérez-la :',
+  'empty.fromFile': '📂 Restaurer ma sauvegarde (fichier)',
+  'empty.fromFolder': '📁 Restaurer un dossier QREDO (avec les photos)',
+  'empty.later': 'Plus tard',
+  'savehint.title': '💾 Où enregistrer la sauvegarde ?',
+  'savehint.ok': 'Choisir l’emplacement',
+  'savehint.file': 'Android va ouvrir la fenêtre « Enregistrer ». Si QREDO-sauvegarde.json existe déjà dans le dossier, TOUCHEZ CE FICHIER dans la liste puis confirmez « Remplacer ». Sinon Android crée une copie « (1) » et vous aurez deux sauvegardes différentes.',
+  'savehint.folder': 'Android va ouvrir le choix d’un dossier. Ouvrez « Documents », puis touchez « Utiliser ce dossier » : QREDO y crée (ou retrouve) son dossier QREDO. Android refuse la racine du téléphone et le dossier Download.',
+  'transfer.chromeWarning': '⚠️ Dans Chrome, « Effacer les données de navigation » avec la case <strong>Cookies et données des sites</strong> efface aussi votre fiche QREDO. Décochez cette case, ou gardez une sauvegarde à jour.',
 };

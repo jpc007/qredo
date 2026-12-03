@@ -512,4 +512,15 @@ export default {
   'crop.contrast': '◐ Stärkerer Kontrast',
   'crop.working': 'Bild wird vorbereitet…',
   'crop.error': 'Der Zuschnitt war nicht möglich. Sie können das ganze Foto behalten.',
+  // Restauration (fiche vide), consigne avant la fenêtre d’Android, avertissement Chrome
+  'empty.title': '👋 Ihre Akte ist leer.',
+  'empty.text': 'Zum ersten Mal hier? Füllen Sie die Rubriken unten aus. Sie haben schon eine QREDO-Sicherung (neues Telefon, Chrome-Daten gelöscht…)? Holen Sie sie zurück:',
+  'empty.fromFile': '📂 Meine Sicherung wiederherstellen (Datei)',
+  'empty.fromFolder': '📁 Einen QREDO-Ordner wiederherstellen (mit Fotos)',
+  'empty.later': 'Später',
+  'savehint.title': '💾 Wo soll die Sicherung gespeichert werden?',
+  'savehint.ok': 'Speicherort wählen',
+  'savehint.file': 'Android öffnet das Fenster „Speichern“. Wenn QREDO-sauvegarde.json im Ordner schon existiert, TIPPEN SIE AUF DIESE DATEI in der Liste und bestätigen Sie „Ersetzen“. Sonst erstellt Android eine Kopie „(1)“ und Sie haben zwei verschiedene Sicherungen.',
+  'savehint.folder': 'Android öffnet die Ordnerauswahl. Öffnen Sie „Documents“ und tippen Sie auf „Diesen Ordner verwenden“: QREDO erstellt (oder findet) dort seinen Ordner QREDO. Android lehnt das Hauptverzeichnis und den Ordner Download ab.',
+  'transfer.chromeWarning': '⚠️ In Chrome löscht „Browserdaten löschen“ mit dem Kästchen <strong>Cookies und Websitedaten</strong> auch Ihre QREDO-Akte. Entfernen Sie dieses Häkchen oder halten Sie eine aktuelle Sicherung bereit.',
 };

@@ -509,4 +509,15 @@ export default {
   'crop.contrast': '◐ Stronger contrast',
   'crop.working': 'Preparing the image…',
   'crop.error': 'The framing could not be done. You can keep the whole photo.',
+  // Restauration (fiche vide), consigne avant la fenêtre d’Android, avertissement Chrome
+  'empty.title': '👋 Your record is empty.',
+  'empty.text': 'First time? Fill in the sections below. Already have a QREDO backup (new phone, Chrome data cleared…)? Get it back:',
+  'empty.fromFile': '📂 Restore my backup (file)',
+  'empty.fromFolder': '📁 Restore a QREDO folder (with photos)',
+  'empty.later': 'Later',
+  'savehint.title': '💾 Where to save the backup?',
+  'savehint.ok': 'Choose the location',
+  'savehint.file': 'Android will open the “Save” window. If QREDO-sauvegarde.json already exists in the folder, TAP THAT FILE in the list and confirm “Replace”. Otherwise Android creates a “(1)” copy and you will have two different backups.',
+  'savehint.folder': 'Android will open a folder chooser. Open “Documents”, then tap “Use this folder”: QREDO creates (or finds) its QREDO folder there. Android refuses the phone’s root and the Download folder.',
+  'transfer.chromeWarning': '⚠️ In Chrome, “Clear browsing data” with the <strong>Cookies and site data</strong> box ticked also erases your QREDO record. Untick that box, or keep an up-to-date backup.',
 };

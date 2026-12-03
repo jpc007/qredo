@@ -15,7 +15,11 @@ import {
   lastBackup,
   loadDossier,
   normalizeDossier,
+  canOpenFile,
+  canUseFolder,
+  openBackupFile,
   readBackupFolder,
+  setBeforePick,
   requestPersistentStorage,
   saveBackupFile,
   saveDossier,
@@ -38,7 +42,7 @@ import { isIOS } from './core/device.js';
 import { clockSource, parseStamp, syncClock, syncClockIfStale, utcStamp } from './core/clock.js';
 import { applyTranslations, getLocale, onLanguageChange, t } from './i18n/i18n.js';
 
-export const APP_VERSION = '1.2.1';
+export const APP_VERSION = '1.2.2';
 
 const $ = (id) => document.getElementById(id);
 const form = $('dossier-form');
@@ -122,6 +126,7 @@ function refresh() {
     $('st-modules').textContent = '–';
   }
   renderUpdatedBanner();
+  renderEmptyBanner();
   // Avis au patient : interactions possibles entre ses médicaments
   renderInteractions($('med-interactions'), state.meds);
   updateWallpaperPreview();
@@ -382,7 +387,56 @@ onDocumentsChange(() => {
 $('btn-export').addEventListener('click', () => backupToFile());
 $('btn-save').addEventListener('click', () => backupToFile());
 $('btn-backup-where').addEventListener('click', () => backupToFile({ choose: true }));
-$('btn-import').addEventListener('click', () => $('file-import').click());
+/** Restaurer depuis un fichier : Chrome 132+ retient ce fichier (réécrit ensuite, pas de « (1) »). */
+async function restoreFromFile() {
+  if (!canOpenFile()) {
+    $('file-import').click(); // anciens navigateurs : choix de fichier classique
+    return;
+  }
+  let d;
+  try {
+    d = await openBackupFile();
+  } catch (err) {
+    toast(err.message || t('docs.error'));
+    return;
+  }
+  if (!d) return;
+  if (hasData(state) && !confirm(t('import.confirmFile'))) return;
+  loadIntoForm(d);
+  toast(t('import.doneFile'));
+}
+$('btn-import').addEventListener('click', restoreFromFile);
+
+// Consigne juste avant la fenêtre « Enregistrer » / « choix du dossier » d'Android
+setBeforePick(
+  (kind) =>
+    new Promise((resolve) => {
+      const dlg = $('dlg-savehint');
+      $('savehint-text').textContent = t(kind === 'folder' ? 'savehint.folder' : 'savehint.file');
+      const done = (ok) => {
+        $('btn-savehint-ok').onclick = $('btn-savehint-cancel').onclick = dlg.oncancel = null;
+        dlg.close();
+        resolve(ok);
+      };
+      $('btn-savehint-ok').onclick = () => done(true);
+      $('btn-savehint-cancel').onclick = () => done(false);
+      dlg.oncancel = () => done(false);
+      dlg.showModal();
+    }),
+);
+
+// Bandeau « fiche vide » : proposer de restaurer (masqué pour la séance si « Plus tard »)
+function renderEmptyBanner() {
+  const empty = !hasData(state) && sessionStorage.getItem('qredo.emptyLater') !== '1';
+  $('empty-banner').hidden = !empty;
+  $('btn-empty-folder').hidden = !canUseFolder();
+}
+$('btn-empty-file').addEventListener('click', restoreFromFile);
+$('btn-empty-folder').addEventListener('click', () => restoreFromFolder());
+$('btn-empty-close').addEventListener('click', () => {
+  sessionStorage.setItem('qredo.emptyLater', '1');
+  renderEmptyBanner();
+});
 $('file-import').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   e.target.value = '';
